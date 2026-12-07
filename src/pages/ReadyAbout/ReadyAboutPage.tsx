@@ -1,0 +1,730 @@
+// Ready About: Sailing — Ben's side project page (/ready-about), 2026-12-07.
+//
+// A realistic sailing sim on a real Texas lake, built by Ben directing AI
+// agents. The layout is the approved mockup (v9) with Ben's launch decisions
+// of Dec 5 applied (decisions.md 2026-12-07):
+//   - no real boat or club names: "keelboat", "Lakeside Yacht Club";
+//   - no "Get the game" yet — GitHub links top and bottom only;
+//   - no "What I'd do differently" section;
+//   - no AI cost or time-spent numbers;
+//   - first release Fri Dec 18.
+//
+// Built from existing components wherever one fits (NavBar, CaseStudyHero,
+// ImageCaption, RoleCallouts, ProcessSteps, StatGrid, Tag, Button). The five
+// pieces nothing in the system could do live in src/components/ReadyAbout/.
+//
+// Media is in public/ready-about/. The hero loop is not delivered yet: the
+// video element points at hero-1080.webm/.mp4 there, and until those files
+// exist the hero shows its poster (s01.jpg). Dropping the files in is the
+// whole swap — no code change.
+
+import { PageHead } from '../../seo/PageHead';
+import { READY_ABOUT_META } from '../../seo/pageMeta';
+import { NavBar } from '../../components/NavBar';
+import { Button } from '../../components/Button';
+import { Tag } from '../../components/Tag';
+import { CaseStudyHero } from '../../components/CaseStudyHero';
+import { ImageCaption } from '../../components/ImageCaption';
+import { RoleCallout, RoleCallouts } from '../../components/RoleCallout';
+import { ProcessStep, ProcessSteps } from '../../components/ProcessStep';
+import { StatBlock, StatGrid } from '../../components/StatBlock';
+import {
+  CompareSlider,
+  HeroReel,
+  LayerPeel,
+  RadarReplay,
+  StormScrub,
+} from '../../components/ReadyAbout';
+import studioSvg from './diagrams/studio.svg?raw';
+import physicsSvg from './diagrams/physics.svg?raw';
+import polarSvg from './diagrams/polar.svg?raw';
+import lakeSvg from './diagrams/lake.svg?raw';
+import birdsSvg from './diagrams/birds.svg?raw';
+import planSvg from './diagrams/plan.svg?raw';
+import timelineSvg from './diagrams/timeline.svg?raw';
+import styles from './ReadyAboutPage.module.css';
+
+const MEDIA = '/ready-about';
+const REPO_URL = 'https://github.com/benwmax/sailing-sim';
+
+/**
+ * An inline diagram. The SVGs are our own files from the page kit, imported as
+ * text so they can read the --ra-* tokens (an <img> can't see page CSS) and
+ * re-theme with the site. Each carries role="img" and an aria-label.
+ */
+function Diagram({ svg, className }: { svg: string; className?: string }) {
+  return (
+    <div
+      className={[styles.dia, className].filter(Boolean).join(' ')}
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
+  );
+}
+
+function Details({ summary, children }: { summary: string; children: string }) {
+  return (
+    <details className={styles.details}>
+      <summary>{summary}</summary>
+      <p>{children}</p>
+    </details>
+  );
+}
+
+const DAY = [
+  {
+    time: 'Overnight',
+    title: 'A soak test finds a bug',
+    body: 'An unattended hour on the PC: the demo boat runs aground and the game starts to stutter. Report #31 filed.',
+    who: 'PC agent',
+  },
+  {
+    time: '7:44 am',
+    title: 'Morning digest',
+    body: 'New reports, ranked, in one short list.',
+    who: 'Digest agent',
+  },
+  {
+    time: 'Morning',
+    title: '"Work all bugs"',
+    body: 'I pick what gets fixed. A fix thread starts for #31.',
+    who: 'Me',
+  },
+  {
+    time: '~10:00 am',
+    title: 'A fix, and its proof',
+    body: 'The autopilot reads the chart 90 s ahead and bears away. New tests, then gates on both machines.',
+    who: 'Fix agent',
+  },
+  {
+    time: '10:27 am',
+    title: 'Windows passes',
+    body: 'A 60-minute rerun: no grounding, stutters down from hundreds to a handful.',
+    who: 'PC agent',
+  },
+  {
+    time: '1:29 pm',
+    title: 'Merged, #31 closed',
+    body: 'Found overnight, fixed and merged by lunch.',
+    who: 'Me + gates',
+  },
+];
+
+const BIRD_RULES = [
+  { when: 'Rain', what: 'Half as many birds, a quarter in heavy rain. Swallows stay down.' },
+  { when: 'Wind over 20 kn', what: 'Fewer birds, down to a quarter by 35 kn.' },
+  {
+    when: 'Midday sun',
+    what: 'Vultures circle on thermals only from about 10 am to 5 pm, in sun and light wind.',
+  },
+  {
+    when: 'Dusk',
+    what: 'Cormorants stream to their roosts, swallows feed low, and by night the sky is empty.',
+  },
+  {
+    when: 'Your boat',
+    what: 'Herons and pelicans lift at 80 m, cormorants at 50, gulls at 30, and land again a few hundred metres on.',
+  },
+];
+
+export function ReadyAboutPage() {
+  return (
+    <div className={styles.wrapper}>
+      <PageHead meta={READY_ABOUT_META} />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <NavBar activePath="/ready-about" />
+
+      <main className={styles.main} id="main-content">
+        {/* ——— 0 · HERO ——— */}
+        <HeroReel
+          poster={`${MEDIA}/s01.jpg`}
+          alt="Sailboats moored at a club dock on a Texas lake, rendered in the game."
+          sources={[
+            { src: `${MEDIA}/hero-1080.webm`, type: 'video/webm' },
+            { src: `${MEDIA}/hero-1080.mp4`, type: 'video/mp4' },
+          ]}
+          cueTarget="brief"
+        >
+          <div className={styles.wrap}>
+            <div className={styles.heroCrumb}>Side project · 2026 · AI Collaboration</div>
+            <p className={styles.heroTitle}>
+              Ready About<span aria-hidden="true">_</span>
+              <span className="sr-only">: Sailing</span>
+            </p>
+            <p className={styles.heroLine}>
+              A realistic sailing simulator on a real Texas lake. One designer, directing AI
+              agents, in nine weeks.
+            </p>
+            <div className={`${styles.btns} ${styles.heroBtns}`}>
+              <Button variant="primary" href="#brief">
+                How it was built ↓
+              </Button>
+              <Button variant="secondary" href={REPO_URL}>
+                GitHub ↗<span className="sr-only"> (opens in new tab)</span>
+              </Button>
+            </div>
+          </div>
+        </HeroReel>
+
+        {/* ——— BRIEF ——— */}
+        <section className={styles.brief} id="brief">
+          <div className={styles.wrap}>
+            <CaseStudyHero
+              number=""
+              dateRange="2026"
+              crumb="Ready About · how it was built"
+              title="Building a sailing sim that teaches what my instructor teaches, without a studio."
+              subtitle="I'm learning to sail on Lake Ray Hubbard. I wanted a game with the same water, wind and boat, checked against reality. I had no game team, so I ran an experiment: could I direct AI agents to build it?"
+              meta={[
+                { label: 'Role', value: 'Director, designer, tester' },
+                { label: 'Team', value: 'Me + Claude agents' },
+                { label: 'Timeline', value: 'Oct 11 – Dec 18, 2026' },
+                { label: 'Speed vs the real keelboat', value: '30/30 within 10%', accent: true },
+                { label: 'Automated tests', value: '530', accent: true },
+              ]}
+            />
+            <ImageCaption
+              tabLabel="ready-about · week one vs now"
+              caption="Fig. 01 — The same boat, five weeks apart. On 18 October the lake showed through her hull (left, with the old on-screen panels). By the code freeze it was fixed (right, filmed without panels). Drag to compare."
+            >
+              <CompareSlider
+                ariaLabel="Compare the game on October 18 and November 27"
+                before={{
+                  src: `${MEDIA}/then-oct18.webp`,
+                  alt: 'October 18: the same boat from a similar angle, under a screen full of panels, with lake water showing through the hull.',
+                  label: 'Oct 18',
+                }}
+                after={{
+                  src: `${MEDIA}/now-nov27.webp`,
+                  alt: "November 27: the keelboat's hull close up on the water, clean waterline, no on-screen panels.",
+                  label: 'Nov 27',
+                }}
+              />
+            </ImageCaption>
+          </div>
+        </section>
+
+        {/* ——— 01 · STUDIO OF ONE ——— */}
+        <section className={styles.ch} id="studio" aria-labelledby="studio-h">
+          <div className={styles.wrap}>
+            <div className={styles.crumb}>01 · Studio of one</div>
+            <h2 className={styles.h2} id="studio-h">
+              A studio of one: I directed, AI agents built.
+            </h2>
+            <p className={styles.lede}>
+              Claude agents wrote the code, the 3D models and the tests, across a Mac for physics
+              and a Windows PC for graphics. I set direction, made the calls and checked every
+              result. Nothing merged without passing a gate.
+            </p>
+            <div className={styles.roles}>
+              <RoleCallouts>
+                <RoleCallout
+                  label="Owned"
+                  content="Direction, every merge, and every call on how the boat should feel."
+                />
+                <RoleCallout
+                  label="Agents did"
+                  content="The code, models, tests and builds, each in its own thread with its own brief."
+                />
+                <RoleCallout
+                  label="Agents couldn't"
+                  content="Tell whether it felt right on the water, decide what to cut, or see what a sailor sees. That stayed with me."
+                />
+              </RoleCallouts>
+            </div>
+            <ImageCaption
+              tabLabel="ready-about · studio map"
+              caption="Fig. 02 — Every task gets its own agent. Work reaches the game only through automated gates and my approval; testers' reports come back each morning."
+            >
+              <Diagram svg={studioSvg} />
+            </ImageCaption>
+
+            <h3 className={styles.sub}>A day in the studio · Wed 18 Nov</h3>
+            <ol className={styles.day} aria-label="One day in the studio, in order">
+              {DAY.map((d) => (
+                <li key={d.time} className={styles.dayCard}>
+                  <span className={styles.dayTime}>{d.time}</span>
+                  <h4 className={styles.dayTitle}>{d.title}</h4>
+                  <p className={styles.dayBody}>{d.body}</p>
+                  <span className={styles.dayWho}>{d.who}</span>
+                </li>
+              ))}
+            </ol>
+            <p className={styles.aside}>
+              This was an experiment in directing AI, not a claim that it replaces game designers
+              and developers. The best parts of this game lean on their published work, credited
+              at the end.
+            </p>
+            <Details summary="Go deeper: how the gates work">
+              Every change runs the automated suite (530 tests on 3 Dec), a frame-rate floor (60
+              fps at Medium, 45 at High) and screenshot checks on fixed views. Art, scripts and
+              settings also need my label before they merge.
+            </Details>
+          </div>
+        </section>
+
+        {/* ——— 02 · RESEARCH FIRST ——— */}
+        <section className={styles.ch} id="research" aria-labelledby="research-h">
+          <div className={styles.wrap}>
+            <div className={styles.crumb}>02 · Research first</div>
+            <h2 className={styles.h2} id="research-h">
+              Before building, I graded 190 videos of real sailing.
+            </h2>
+            <p className={styles.lede}>
+              Each clip was scored for wind, sea and light, then matched against the game frame by
+              frame. A blind test mixes real photos with game frames.
+            </p>
+            <ul className={styles.refs} aria-label="Game frames from three reference scenes">
+              {[
+                { src: 's14.jpg', alt: 'The keelboat sailing away from the camera under fair-weather cumulus, its wake trailing.' },
+                { src: 's19.jpg', alt: 'The keelboat close-hauled under a grey, rain-heavy sky.' },
+                { src: 's09.jpg', alt: "The keelboat's foredeck and mast from the cockpit, the lake shore beyond." },
+              ].map((r) => (
+                <li key={r.src} className={styles.ref}>
+                  <img src={`${MEDIA}/${r.src}`} alt={r.alt} loading="lazy" decoding="async" />
+                  <span className={styles.chip} aria-hidden="true">
+                    Game
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className={styles.tags}>
+              <Tag variant="green" label="190 clips graded" />
+              <Tag variant="green" label="12 reference scenes" />
+              <Tag variant="green" label="20-still blind test" />
+            </div>
+            <Details summary="Go deeper: how the clips were graded">
+              A (29), B (91) or C (70), by how much each clip lets you measure: wind, sea state, sun
+              angle, camera. Fixes were ranked by severity × visibility × teaching value ÷ cost.
+            </Details>
+          </div>
+        </section>
+
+        {/* ——— 03 · PHYSICS ——— */}
+        <section className={styles.ch} id="physics" aria-labelledby="physics-h">
+          <div className={styles.wrap}>
+            <div className={styles.crumb}>03 · Physics</div>
+            <h2 className={styles.h2} id="physics-h">
+              The boat sails because the physics says so.
+            </h2>
+            <p className={styles.lede}>
+              Sail and keel forces drive the keelboat, not canned animation. I checked its speed
+              against measured racing data: all 30 test points land within 10% of the real boat.
+            </p>
+            <div className={styles.phys}>
+              <ImageCaption
+                tabLabel="ready-about · forces"
+                caption="Fig. 03 — Forces on a close-hauled boat: the sail's lift splits into a little drive and a lot of heel, and the keel pushes back."
+              >
+                <Diagram svg={physicsSvg} className={styles.diaFit} />
+              </ImageCaption>
+              <ImageCaption
+                tabLabel="ready-about · polar"
+                caption="Fig. 03b — Speed at each wind angle in 6, 10 and 15 knots, game (solid) over measured (dashed). Largest gap: 8%, dead downwind in 15 knots."
+              >
+                <Diagram svg={polarSvg} className={`${styles.diaFit} ${styles.polar}`} />
+              </ImageCaption>
+            </div>
+            <Details summary="Go deeper: where the numbers come from">
+              The reference is the median of 13 race certificates for this 22-foot one-design
+              keelboat from the Offshore Racing Congress's prediction program. The physics is plain
+              C++ that builds outside Unreal, and a test fails the build if any point drifts past
+              10%.
+            </Details>
+          </div>
+        </section>
+
+        {/* ——— 04 · THE PLACE ——— */}
+        <section className={styles.ch} id="place" aria-labelledby="place-h">
+          <div className={`${styles.wrap} ${styles.split}`}>
+            <div>
+              <div className={styles.crumb}>04 · The place</div>
+              <h2 className={styles.h2} id="place-h">
+                A real lake, rebuilt from public data.
+              </h2>
+              <p className={styles.lede}>
+                Shoreline, depths, trees, docks and bridges come from government surveys and
+                OpenStreetMap, on one map centred on my sailing club. The shallows in the game are
+                the real shallows.
+              </p>
+              <Details summary="Go deeper: one map for everything">
+                Every source is projected to transverse Mercator with its origin at Lakeside Yacht
+                Club. Anything that must stay put is stored by latitude and longitude, so a rebuilt
+                map never moves it.
+              </Details>
+            </div>
+            <ImageCaption
+              tabLabel="ready-about · data layers"
+              caption="Fig. 04 — Four public data layers make one lake, each on the same 15 m grid. Sources: USGS, TWDB, © OpenStreetMap contributors."
+            >
+              <Diagram svg={lakeSvg} className={styles.diaFit} />
+            </ImageCaption>
+            <div className={styles.spanAll}>
+              <ImageCaption
+                tabLabel="ready-about · from above"
+                caption="Fig. 04b — The result in the game, from high above the lake."
+                src={`${MEDIA}/p4-topdown-only.webp`}
+                alt="The game's Lake Ray Hubbard seen from high above: the lake's arms, bridges and shoreline."
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ——— 05 · REAL WEATHER ——— */}
+        <section className={styles.ch} id="weather" aria-labelledby="weather-h">
+          <div className={styles.wrap}>
+            <div className={styles.crumb}>05 · Real weather</div>
+            <h2 className={styles.h2} id="weather-h">
+              The storms are replays of real ones.
+            </h2>
+            <p className={styles.lede}>
+              Pick a date and the game rebuilds that day's wind from NOAA models and radar. On 11
+              June 2023 a squall crossed the lake with 41-knot gusts; the game replays it.
+            </p>
+            <ImageCaption
+              tabLabel="ready-about · 2023-06-11 replay"
+              caption="Fig. 05 — The real radar for that evening, every 4 minutes, beside the game's replay of it. Radar: NOAA MRMS."
+            >
+              <RadarReplay
+                dataUrl={`${MEDIA}/radar-2023-06-11.json`}
+                radarLabel="NOAA MRMS radar over Lake Ray Hubbard, 11 June 2023, 4:30 to 8:30 pm: a line of storms crosses the lake from the west."
+                game={[
+                  {
+                    from: 0,
+                    src: `${MEDIA}/p3-realday-first.webp`,
+                    alt: 'The game before the squall: a keelboat off the club shore under a darkening sky.',
+                  },
+                  {
+                    from: 30,
+                    src: `${MEDIA}/p3-realday-mid.webp`,
+                    alt: 'The game during the replayed squall: rain and whitecaps on the lake.',
+                  },
+                  {
+                    from: 46,
+                    src: `${MEDIA}/p3-realday-last.webp`,
+                    alt: 'The game after the squall: rain easing over a grey, flattened lake.',
+                  },
+                ]}
+              />
+            </ImageCaption>
+            <div className={styles.tags}>
+              <Tag variant="green" label="41 kn peak gust" />
+              <Tag variant="green" label="6 °C cold pool" />
+              <Tag variant="green" label="HRRR · MRMS · ASOS" />
+            </div>
+            <Details summary="Go deeper: the storm model">
+              The downburst uses Vicroy's NASA model (1991), the one flight simulators use for wind
+              shear. The gust front moves as a current of cold air, its speed set by the outflow's
+              depth and coldness.
+            </Details>
+          </div>
+        </section>
+
+        {/* ——— 06 · WILDLIFE ——— */}
+        <section className={styles.ch} id="wildlife" aria-labelledby="wildlife-h">
+          <div className={styles.wrap}>
+            <div className={styles.crumb}>06 · Wildlife</div>
+            <h2 className={styles.h2} id="wildlife-h">
+              The birds keep the lake's real calendar.
+            </h2>
+            <p className={styles.lede}>
+              Every bird comes from public sighting records: the right species for the month, the
+              hour and the weather. White pelicans arrive in October, leave in April, and lift off
+              if you sail too close.
+            </p>
+            <ImageCaption
+              tabLabel="ready-about · pelicans lift"
+              caption="Fig. 06 — 24 white pelicans on Lake Ray Hubbard, late November. The video plays only when you press play."
+            >
+              <div className={styles.vid}>
+                <video
+                  src={`${MEDIA}/pelicans-lift.mp4`}
+                  poster={`${MEDIA}/pelicans-air.webp`}
+                  aria-label="A raft of 24 white pelicans runs across the water and takes off as a keelboat sails toward them."
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
+                />
+              </div>
+              <ul className={styles.strip} aria-label="The lift-off in three stills">
+                {[
+                  { src: 'pelicans-raft.webp', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
+                  { src: 'pelicans-run.webp', alt: 'The first pelicans run along the water and open their wings.', cap: 'The boat comes inside 80 m' },
+                  { src: 'pelicans-air.webp', alt: 'The flock flies low over the water toward the camera.', cap: 'Up and away' },
+                ].map((s) => (
+                  <li key={s.src}>
+                    <img src={`${MEDIA}/${s.src}`} alt={s.alt} loading="lazy" decoding="async" />
+                    <span className={styles.chip} aria-hidden="true">
+                      {s.cap}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </ImageCaption>
+            <div className={styles.wild}>
+              <ImageCaption
+                tabLabel="ready-about · bird calendar"
+                caption="Fig. 06b — The lake's 11 birds by month, from the game's own table. Records: GBIF (iNaturalist and others), CC0 and CC BY."
+              >
+                <Diagram svg={birdsSvg} className={`${styles.diaFit} ${styles.birds}`} />
+              </ImageCaption>
+              <ImageCaption
+                tabLabel="ready-about · how they behave"
+                caption="Fig. 06c — Five rules the birds follow in the game."
+              >
+                <ul className={styles.rules}>
+                  {BIRD_RULES.map((r) => (
+                    <li key={r.when}>
+                      <b>{r.when}</b>
+                      {r.what}
+                    </li>
+                  ))}
+                </ul>
+              </ImageCaption>
+            </div>
+            <div className={styles.tags}>
+              <Tag variant="green" label="11 lake birds" />
+              <Tag variant="green" label="5 sailing areas" />
+              <Tag variant="green" label="No eBird data" />
+            </div>
+            <Details summary="Go deeper: where the birds come from">
+              Each sailing area has its own table, built from public sighting records with licences
+              that allow a game to be sold. Birds are the first phase; more wildlife comes after
+              the first release.
+            </Details>
+          </div>
+        </section>
+
+        {/* ——— 07 · BOATS ——— */}
+        <section className={styles.ch} id="boats" aria-labelledby="boats-h">
+          <div className={`${styles.wrap} ${styles.split}`}>
+            <div>
+              <div className={styles.crumb}>07 · Boats</div>
+              <h2 className={styles.h2} id="boats-h">
+                Every boat goes through the same four passes.
+              </h2>
+              <p className={styles.lede}>
+                Plans and photos first, then shape, then light, then paint. Each pass has to pass
+                a check before the next starts. The last boat is a 1797 frigate.
+              </p>
+              <Details summary="Go deeper: budgets and checks">
+                Each boat has a triangle budget per quality level, a texture pass and screenshot
+                checks on fixed views. The frigate is walkable below decks and needed a lighter
+                copy to stay in the frame budget.
+              </Details>
+            </div>
+            <ImageCaption
+              tabLabel="ready-about · keelboat layers"
+              caption="Fig. 07 — Drag to peel back the layers: one frame of the keelboat rendered three ways, over the drawn plan. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing."
+            >
+              <LayerPeel
+                ariaLabel="Peel back the layers: final, light, wireframe, plan"
+                layers={[
+                  {
+                    label: 'Final',
+                    node: (
+                      <img
+                        src={`${MEDIA}/p1-final.webp`}
+                        alt="Final frame: the keelboat sailing on Lake Ray Hubbard."
+                        loading="lazy"
+                      />
+                    ),
+                  },
+                  {
+                    label: 'Light',
+                    node: (
+                      <img
+                        src={`${MEDIA}/p1-light.webp`}
+                        alt="Lighting pass: the same frame with plain materials, only light and shadow."
+                        loading="lazy"
+                      />
+                    ),
+                  },
+                  {
+                    label: 'Wireframe',
+                    node: (
+                      <img
+                        src={`${MEDIA}/p1-wire.webp`}
+                        alt="Wireframe pass: the keelboat's hull and rigging as mesh lines."
+                        loading="lazy"
+                      />
+                    ),
+                  },
+                  {
+                    label: 'Plan',
+                    node: <span className={styles.plan} dangerouslySetInnerHTML={{ __html: planSvg }} />,
+                  },
+                ]}
+              />
+            </ImageCaption>
+          </div>
+        </section>
+
+        {/* ——— 08 · WATER AND SKY ——— */}
+        <StormScrub
+          id="storm"
+          crumb="08 · Water and sky"
+          title="Calm to squall in one scroll."
+          stages={['light air, glassy', 'breeze fills in', 'shelf cloud', 'rain curtain, 30+ kn']}
+          frames={[
+            {
+              src: `${MEDIA}/p2-storm-first.webp`,
+              alt: 'Calm: a keelboat on a quiet lake under fair-weather cloud.',
+            },
+            {
+              src: `${MEDIA}/p3-realday-first.webp`,
+              alt: 'The front arrives: dark cloud over the club shore.',
+            },
+            {
+              src: `${MEDIA}/p2-storm-mid.webp`,
+              alt: 'Squall: rain and whitecaps across the lake.',
+            },
+          ]}
+        />
+
+        {/* ——— 09 · SHAPING THE GAME ——— */}
+        <section className={styles.ch} id="shaping" aria-labelledby="shaping-h">
+          <div className={styles.wrap}>
+            <div className={styles.crumb}>09 · Shaping the game</div>
+            <h2 className={styles.h2} id="shaping-h">
+              Testers report, agents fix, I decide.
+            </h2>
+            <p className={styles.lede}>
+              Feel and design changes wait for me, never for an agent. Everything else runs as a
+              loop.
+            </p>
+            <div className={styles.steps}>
+              <ProcessSteps>
+                <ProcessStep
+                  num={1}
+                  phase="Report"
+                  title="From inside the game"
+                  body="One key opens a form that attaches a screenshot and the game's state to a public feedback board."
+                  artifact="In-game form · Sentry"
+                />
+                <ProcessStep
+                  num={2}
+                  phase="Triage"
+                  title="A digest at 7:44 every morning"
+                  body="New reports, grouped and ranked. I pick what gets worked."
+                  artifact="Daily digest"
+                />
+                <ProcessStep
+                  num={3}
+                  phase="Fix"
+                  title="One agent per bug"
+                  body="It writes the fix and a test, then runs the gates on both machines."
+                  artifact="Tests · fps floor · screenshots"
+                />
+                <ProcessStep
+                  num={4}
+                  phase="Ship"
+                  title="A Friday build for testers"
+                  body="A packaged Windows build, with notes on what changed."
+                  artifact="Windows package"
+                />
+              </ProcessSteps>
+            </div>
+          </div>
+        </section>
+
+        {/* ——— 10 · NINE WEEKS ——— */}
+        <section className={styles.ch} id="timeline" aria-labelledby="timeline-h">
+          <div className={styles.wrap}>
+            <div className={styles.crumb}>10 · Nine weeks</div>
+            <h2 className={styles.h2} id="timeline-h">
+              Two days to a playable sim. Eight weeks of decisions to make it good.
+            </h2>
+            <p className={styles.lede}>
+              Agents made it fast to build a lot. The real work was choosing what to cut, what to
+              fix first, and when speed had stopped being progress.
+            </p>
+            <ImageCaption
+              tabLabel="ready-about · decisions"
+              caption="Fig. 08 — Decisions, 11 Oct to 18 Dec 2026. The amber band is the freeze before the first release."
+            >
+              <Diagram svg={timelineSvg} />
+            </ImageCaption>
+          </div>
+        </section>
+
+        {/* ——— 11 · OUTCOMES + CLOSE ——— */}
+        <section className={styles.ch} id="close" aria-labelledby="close-h">
+          <div className={styles.wrap}>
+            <div className={styles.crumb}>11 · Outcomes</div>
+            <h2 className="sr-only" id="close-h">
+              Outcomes
+            </h2>
+            <div className={styles.stats}>
+              <StatGrid cols={3}>
+                <StatBlock
+                  value="30/30"
+                  label="Polar points within 10%"
+                  body="Against 13 race certificates for this 22-foot one-design keelboat."
+                />
+                <StatBlock value="530" label="Automated tests" body="As of 3 Dec." />
+                <StatBlock value="190" label="Real clips graded" />
+                <StatBlock value="9" label="Public data sources" />
+                <StatBlock value="11" label="Lake birds" body="From public sighting records." />
+                <StatBlock value="Dec 18" label="First release" body="With the frigate." />
+              </StatGrid>
+            </div>
+            <p className={styles.closeHeading}>See the code, or ask the chat about it.</p>
+            <div className={styles.btns}>
+              <Button variant="primary" href={REPO_URL}>
+                View the code ↗<span className="sr-only"> (opens in new tab)</span>
+              </Button>
+              <Button variant="ghost" href="/">
+                Ask the chat about it ›
+              </Button>
+            </div>
+            <p className={styles.credits}>
+              Data: USGS 3DEP, Texas Water Development Board, OpenStreetMap contributors, NOAA
+              (HRRR, MRMS, ASOS, ENC, CO-OPS), Offshore Racing Congress; bird records from GBIF
+              (iNaturalist and others). Built with Unreal Engine.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className={styles.footer}>
+        <div className={styles.footerTop}>
+          <p className={styles.footerHeading}>
+            Building something experts can't get wrong
+            <span className={styles.footerQuestion}>?</span>
+          </p>
+          <div className={styles.footerLinks}>
+            <a href="mailto:ben@viewbens.work" className={styles.footerLink}>
+              ben@viewbens.work
+            </a>
+            <a
+              href="https://www.linkedin.com/in/benjaminwmaxwell/"
+              className={styles.footerLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+            <a
+              href="https://github.com/benwmax"
+              className={styles.footerLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+          </div>
+        </div>
+        <div className={styles.footerFine}>
+          <span>© 2026 Ben Maxwell · viewbens.work</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default ReadyAboutPage;

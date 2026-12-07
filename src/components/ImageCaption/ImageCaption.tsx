@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import styles from './ImageCaption.module.css';
 
 interface ImageCaptionBase {
@@ -24,6 +25,7 @@ export type ImageCaptionProps = ImageCaptionBase &
         src: string;
         alt: string;
         poster?: undefined;
+        children?: undefined;
         /**
          * Makes the image a button that opens it larger. The caller owns the
          * enlarged view (the chat gallery's lightbox) — this component only
@@ -38,8 +40,22 @@ export type ImageCaptionProps = ImageCaptionBase &
         /** First-frame image, shown until play. Required so a video never sits as a black box. */
         poster: string;
         onExpand?: undefined;
+        children?: undefined;
       }
-    | { src?: undefined; alt?: undefined; poster?: undefined; onExpand?: undefined }
+    | {
+        /**
+         * Custom media inside the same chrome — a diagram, a before/after slider,
+         * a canvas (the Ready About page, 2026-12-07). The child brings its own
+         * sizing and its own accessible name; the body drops the 16:9 ratio and
+         * the dot grid.
+         */
+        children: ReactNode;
+        src?: undefined;
+        alt?: undefined;
+        poster?: undefined;
+        onExpand?: undefined;
+      }
+    | { src?: undefined; alt?: undefined; poster?: undefined; onExpand?: undefined; children?: undefined }
   );
 
 export function ImageCaption({
@@ -50,13 +66,16 @@ export function ImageCaption({
   poster,
   onExpand,
   fit = 'cover',
+  children,
 }: ImageCaptionProps) {
   const mediaClass = [styles.image, fit === 'contain' ? styles.contain : '']
     .filter(Boolean)
     .join(' ');
 
   let media;
-  if (!src) {
+  if (children) {
+    media = children;
+  } else if (!src) {
     media = (
       <span className={styles.placeholder} aria-hidden="true">
         <span className={styles.placeholderPrompt}>› </span>
@@ -101,7 +120,7 @@ export function ImageCaption({
           <span className={`${styles.dot} ${styles.dotGreen}`} />
           <span className={styles.tabLabel}>{tabLabel}</span>
         </div>
-        <div className={styles.body}>{media}</div>
+        <div className={children ? `${styles.body} ${styles.custom}` : styles.body}>{media}</div>
       </div>
       <figcaption className={styles.caption}>{caption}</figcaption>
     </figure>

@@ -1,0 +1,43 @@
+<svg viewBox="0 0 760 440" role="img" aria-label="Close-hauled keelboat seen from above: the sail feels the apparent wind, its lift splits into a small forward drive and a large sideways heeling force, and the keel pushes back against the sideways part.">
+<defs>
+<marker id="ph-a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-acc"/></marker>
+<marker id="ph-b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-brass"/></marker>
+<marker id="ph-i" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker>
+</defs>
+<!-- hull, centreline heading up -->
+<path d="M360 110 C 398 150 402 250 392 380 L 328 380 C 318 250 322 150 360 110 Z" class="hull"/>
+<line x1="360" y1="120" x2="360" y2="372" class="s-rule" stroke-dasharray="3 5"/>
+<text x="360" y="100" class="t-muted" text-anchor="middle">heading</text>
+<!-- jib and main -->
+<path d="M360 122 Q 346 170 348 214" class="sail"/>
+<path d="M360 220 Q 340 270 346 330" class="sail"/>
+<circle cx="360" cy="220" r="4" class="f-ink"/>
+<!-- wind triangle, top right -->
+<line x1="640" y1="40" x2="555" y2="125" class="s-acc w" marker-end="url(#ph-a)"/>
+<line x1="555" y1="125" x2="555" y2="185" class="s-acc w" stroke-dasharray="6 5" marker-end="url(#ph-a)"/>
+<line x1="640" y1="40" x2="555" y2="185" class="s-acc w2" marker-end="url(#ph-a)"/>
+<text x="588" y="78" class="t-ink" text-anchor="end">true wind</text>
+<text x="545" y="160" class="t-muted" text-anchor="end">from boat speed</text>
+<text x="612" y="140" class="t-acc" text-anchor="start">apparent wind</text>
+<text x="612" y="156" class="t-muted" text-anchor="start">what the sail feels</text>
+<!-- sail forces from centre of effort -->
+<line x1="352" y1="240" x2="240" y2="174" class="s-brass f2" marker-end="url(#ph-b)"/>
+<line x1="352" y1="240" x2="334" y2="270" class="s-brass f2" marker-end="url(#ph-b)"/>
+<line x1="352" y1="240" x2="222" y2="204" class="s-brass f3" marker-end="url(#ph-b)"/>
+<line x1="222" y1="204" x2="222" y2="240" class="s-rule" stroke-dasharray="3 4"/>
+<line x1="222" y1="240" x2="352" y2="240" class="s-rule" stroke-dasharray="3 4"/>
+<text x="232" y="164" class="t-ink" text-anchor="middle">lift</text>
+<text x="318" y="288" class="t-ink" text-anchor="middle">drag</text>
+<text x="208" y="200" class="t-brass" text-anchor="end">sail force</text>
+<!-- components -->
+<line x1="110" y1="300" x2="110" y2="264" class="s-brass f2" marker-end="url(#ph-b)"/>
+<text x="124" y="286" class="t-ink">drive (small)</text>
+<line x1="240" y1="330" x2="110" y2="330" class="s-brass f2" marker-end="url(#ph-b)"/>
+<text x="175" y="352" class="t-ink" text-anchor="middle">heeling force (big)</text>
+<!-- keel -->
+<line x1="372" y1="300" x2="500" y2="300" class="s-ink f2" marker-end="url(#ph-i)"/>
+<text x="508" y="296" class="t-ink">keel pushes back</text>
+<text x="508" y="312" class="t-muted">so the boat goes forward,</text>
+<text x="508" y="328" class="t-muted">not sideways</text>
+<text x="30" y="420" class="t-muted">Keelboat close-hauled, seen from above. Arrows show direction; lengths are illustrative.</text>
+</svg>

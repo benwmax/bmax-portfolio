@@ -18,14 +18,24 @@ export interface CaseStudyHeroProps {
   subtitle: string;
   /** Role, method, and up to two headline outcome stats */
   meta: CaseStudyHeroMeta[];
+  /**
+   * Replaces the "Case study {number} · {dateRange}" eyebrow, for a page that
+   * isn't a numbered case study (the Ready About side project, 2026-12-07).
+   */
+  crumb?: string;
 }
 
-export function CaseStudyHero({ number, dateRange, title, subtitle, meta }: CaseStudyHeroProps) {
+export function CaseStudyHero({
+  number,
+  dateRange,
+  title,
+  subtitle,
+  meta,
+  crumb,
+}: CaseStudyHeroProps) {
   return (
     <header className={styles.hero}>
-      <div className={styles.crumb}>
-        Case study {number} · {dateRange}
-      </div>
+      <div className={styles.crumb}>{crumb ?? `Case study ${number} · ${dateRange}`}</div>
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.subtitle}>{subtitle}</p>
       {/* role="group": a plain div with aria-label isn't exposed as a labeled

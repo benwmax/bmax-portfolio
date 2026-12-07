@@ -340,6 +340,46 @@
   --prose-leading: var(--leading-prose);
   --prose-color: var(--color-text-primary);
   --prose-secondary: var(--color-text-secondary);
+
+  /* Ready About page (2026-12-07) — /ready-about.
+     The game's palette mapped onto the site for its diagrams, per the page
+     spec: everything is a site token except game sea aqua, the one new colour.
+     Green stays interactive-only. */
+  --ra-paper: var(--color-bg-surface);
+  --ra-surface: var(--color-bg-raised);
+  --ra-ink: var(--color-text-primary);
+  --ra-muted: var(--color-text-secondary);
+  --ra-rule: var(--color-border-strong);
+  --ra-brass: var(--color-amber-accent);
+  --ra-accent: #4fd1c9;
+  --ra-aqua: #4fd1c9;
+  --ra-onacc: #0e100f;
+  /* Text and controls laid over game footage (hero, storm, radar, slider
+     labels). Footage is dark in both themes, so these stay light-on-dark and
+     are restated, not aliased, so the Futuristic block can't flip them light. */
+  --ra-media-bg: #0e100f;
+  --ra-media-ink: #ccd4b0;
+  --ra-media-ink-strong: #e6ecd0;
+  --ra-media-ink-dim: #a3ac8e;
+  --ra-media-accent: #00e054;
+  --ra-media-accent-bg: #062010;
+  --ra-media-accent-border: #0e4a1e;
+  --ra-media-rule: #3d4035;
+  --ra-media-chip: rgba(14, 16, 15, 0.75);
+  --ra-media-scrim-top: rgba(14, 16, 15, 0.1);
+  --ra-media-scrim: rgba(14, 16, 15, 0.88);
+  /* The drawn plan under the layer peel is paper in both themes. */
+  --ra-plan-paper: #f0e8d2;
+  --ra-plan-grid: #ded3b5;
+  --ra-plan-ink: #15222c;
+  --ra-plan-line: #086068;
+  --ra-plan-dim: #4a5a64;
+  /* Radar rain-rate ramp, light rain to 200 mm/h. */
+  --ra-radar-1: #1f6b3a;
+  --ra-radar-2: #00e054;
+  --ra-radar-3: #c08820;
+  --ra-radar-4: #e04a2a;
+  --ra-radar-5: #ff9a86;
 }
 
 /* ============================================================
@@ -474,6 +514,26 @@
   --btn-primary-hover-bg: #021d3a;
   --btn-primary-hover-text: #ffffff;
   --btn-primary-hover-border: #021d3a;
+
+  /* Ready About page — game aqua darkens for a light page (spec: #086068). */
+  --ra-accent: #086068;
+  --ra-onacc: #fbfdfe;
+  --ra-media-bg: #17222c;
+  --ra-media-ink: #e9eef3;
+  --ra-media-ink-strong: #ffffff;
+  --ra-media-ink-dim: #c9d3dc;
+  --ra-media-accent: #8cc8f2;
+  --ra-media-accent-bg: #0b2a4a;
+  --ra-media-accent-border: #5b9fd1;
+  --ra-media-rule: #566677;
+  --ra-media-chip: rgba(23, 34, 44, 0.78);
+  --ra-media-scrim-top: rgba(23, 34, 44, 0.08);
+  --ra-media-scrim: rgba(23, 34, 44, 0.86);
+  --ra-radar-1: #1f5f8b;
+  --ra-radar-2: #3aa0e8;
+  --ra-radar-3: #d0a040;
+  --ra-radar-4: #e04a2a;
+  --ra-radar-5: #ff9a86;
 }
 
 /* ============================================================

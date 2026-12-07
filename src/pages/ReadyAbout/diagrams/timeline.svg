@@ -1,0 +1,49 @@
+<svg viewBox="0 0 920 330" role="img" aria-label="Timeline from 11 October to 18 December 2026: a playable sim with eight boats in the first two days, then eight weeks of decisions that cut scope and raised quality, ending in the first release with the frigate.">
+<line x1="40" y1="165" x2="40" y2="175" class="s-rule"/><text x="40" y="192" class="t-muted sm" text-anchor="middle">Oct 11</text>
+<line x1="123" y1="165" x2="123" y2="175" class="s-rule"/><text x="123" y="192" class="t-muted sm" text-anchor="middle">Oct 18</text>
+<line x1="205" y1="165" x2="205" y2="175" class="s-rule"/><text x="205" y="192" class="t-muted sm" text-anchor="middle">Oct 25</text>
+<line x1="288" y1="165" x2="288" y2="175" class="s-rule"/><text x="288" y="192" class="t-muted sm" text-anchor="middle">Nov 1</text>
+<line x1="370" y1="165" x2="370" y2="175" class="s-rule"/><text x="370" y="192" class="t-muted sm" text-anchor="middle">Nov 8</text>
+<line x1="453" y1="165" x2="453" y2="175" class="s-rule"/><text x="453" y="192" class="t-muted sm" text-anchor="middle">Nov 15</text>
+<line x1="536" y1="165" x2="536" y2="175" class="s-rule"/><text x="536" y="192" class="t-muted sm" text-anchor="middle">Nov 22</text>
+<line x1="618" y1="165" x2="618" y2="175" class="s-rule"/><text x="618" y="192" class="t-muted sm" text-anchor="middle">Nov 29</text>
+<line x1="701" y1="165" x2="701" y2="175" class="s-rule"/><text x="701" y="192" class="t-muted sm" text-anchor="middle">Dec 6</text>
+<line x1="783" y1="165" x2="783" y2="175" class="s-rule"/><text x="783" y="192" class="t-muted sm" text-anchor="middle">Dec 13</text>
+<line x1="40" y1="170" x2="842" y2="170" class="s-ink"/>
+<rect x="40" y="161" width="24" height="18" rx="3" class="bar"/>
+<rect x="595" y="164" width="248" height="12" rx="3" class="bar2"/>
+<line x1="52" y1="160" x2="52" y2="76" class="s-rule"/>
+<circle cx="52" cy="170" r="5" class="dot"/>
+<text x="58" y="36" class="t-acc sm b" text-anchor="start">Oct 11-12</text><text x="58" y="53" class="t-ink b" text-anchor="start">Playable in 2 days</text>
+<text x="58" y="69" class="t-muted" text-anchor="start">8 boats, one lake</text>
+<line x1="123" y1="160" x2="123" y2="136" class="s-rule"/>
+<circle cx="123" cy="170" r="5" class="dot"/>
+<text x="129" y="96" class="t-acc sm b" text-anchor="start">Oct 18</text><text x="129" y="113" class="t-ink b" text-anchor="start">"Not yet a game"</text>
+<text x="129" y="129" class="t-muted" text-anchor="start">add saves, a career</text>
+<line x1="264" y1="160" x2="264" y2="76" class="s-rule"/>
+<circle cx="264" cy="170" r="5" class="dot"/>
+<text x="270" y="36" class="t-acc sm b" text-anchor="start">Oct 30</text><text x="270" y="53" class="t-ink b" text-anchor="start">Speed is not progress</text>
+<text x="270" y="69" class="t-muted" text-anchor="start">398 PRs in 19 days: cut to one slice</text>
+<line x1="465" y1="160" x2="465" y2="136" class="s-rule"/>
+<circle cx="465" cy="170" r="5" class="dot"/>
+<text x="471" y="96" class="t-acc sm b" text-anchor="start">Nov 16</text><text x="471" y="113" class="t-ink b" text-anchor="start">The frigate goes in</text>
+<text x="471" y="129" class="t-muted" text-anchor="start">the date moves, not the quality</text>
+<line x1="842" y1="160" x2="842" y2="76" class="s-rule"/>
+<circle cx="842" cy="170" r="5" class="dot"/>
+<text x="836" y="36" class="t-acc sm b" text-anchor="end">Dec 18</text><text x="836" y="53" class="t-ink b" text-anchor="end">First release</text>
+<text x="836" y="69" class="t-muted" text-anchor="end">with the frigate</text>
+<line x1="52" y1="198" x2="52" y2="260" class="s-rule"/>
+<circle cx="52" cy="170" r="5" class="dot"/>
+<text x="58" y="274" class="t-acc sm b" text-anchor="start">Oct 12</text><text x="58" y="291" class="t-ink b" text-anchor="start">Check it against reality</text>
+<text x="58" y="307" class="t-muted" text-anchor="start">190 real clips graded</text>
+<line x1="146" y1="198" x2="146" y2="206" class="s-rule"/>
+<circle cx="146" cy="170" r="5" class="dot"/>
+<text x="152" y="220" class="t-acc sm b" text-anchor="start">Oct 20</text><text x="152" y="237" class="t-ink b" text-anchor="start">Quality before places</text>
+<text x="152" y="253" class="t-muted" text-anchor="start">boats, sails, water</text>
+<line x1="300" y1="198" x2="300" y2="260" class="s-rule"/>
+<circle cx="300" cy="170" r="5" class="dot"/>
+<text x="306" y="274" class="t-acc sm b" text-anchor="start">Nov 2</text><text x="306" y="291" class="t-ink b" text-anchor="start">A name: Ready About</text>
+<line x1="595" y1="198" x2="595" y2="206" class="s-rule"/>
+<circle cx="595" cy="170" r="5" class="dot"/>
+<text x="601" y="220" class="t-acc sm b" text-anchor="start">Nov 27</text><text x="601" y="237" class="t-ink b" text-anchor="start">Freeze</text>
+</svg>

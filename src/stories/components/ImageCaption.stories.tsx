@@ -201,3 +201,36 @@ export const Futuristic: Story = {
     caption: 'Fig 01 — The A/B pipeline that carried research insights into production.',
   },
 };
+
+export const CustomMedia: Story = {
+  name: 'Custom media (children)',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Children instead of src: interactive or drawn media in the same chrome (added for the ' +
+          'Ready About page, 2026-12-07). The body drops its 16:9 ratio and the placeholder dot ' +
+          'grid; the child sets its own size and carries its own accessible name.',
+      },
+    },
+    ai: {
+      guidance:
+        'Use children only for media an <img> or <video> cannot be: an inline diagram that reads tokens, a slider, a canvas. A plain screenshot still goes through src + alt.',
+      contentRules: [
+        'The child must name itself for screen readers (role="img" + aria-label on an SVG, alt on images inside it).',
+      ],
+      avoid: ["Don't pass children and src together — the type forbids it."],
+    },
+  },
+  args: {
+    tabLabel: 'ready-about · week one vs now',
+    caption: 'Fig. 01 — Custom media: a before/after slider inside the figure chrome.',
+    children: (
+      <img
+        src="/ready-about/now-nov27.webp"
+        alt="The keelboat's hull close up on the water."
+        style={{ display: 'block', width: '100%' }}
+      />
+    ),
+  },
+};

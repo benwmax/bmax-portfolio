@@ -1542,3 +1542,37 @@ against WCAG AA, tech debt criteria, and mobile readiness. Four decisions made:
 - How: token overrides in the `[data-theme='futuristic']` block of `src/tokens/tokens.css`, plus
   Plex Sans added to the Google Fonts link in `index.html` and `.storybook/preview-head.html`. No
   component changes; `--font-mono-ui` keeps its name and resolves to a sans in this theme.
+
+## 2026-12-07 — Ready About: Sailing gets its own page at /ready-about
+- Decision: (Ben, Nov 24 and Dec 5–7) Ben's side project, a sailing sim on Lake Ray Hubbard
+  built by directing AI agents, gets a long scroll page at `/ready-about`, a short chat tour
+  (`ready-about`), and the first entry in `SIDE_PROJECTS`, which un-hides the "What does Ben
+  build on his own?" topic. Built on branch `claude/ready-about-page` for a Vercel preview;
+  not merged.
+- Launch rules (Ben, Dec 5): no real boat or club names on the page ("keelboat", "Lakeside
+  Yacht Club"); no "Get the game" link until a sign-up exists (GitHub top and bottom only); no
+  "What I'd do differently" section; no AI cost or time-spent numbers; first release Fri Dec 18.
+- Reasoning: It's the clearest evidence of directing AI agents on something large, and the
+  page keeps the trust signal the case studies use: an "Agents couldn't" row, and a sentence
+  saying it does not replace game designers and developers.
+- How: existing components wherever one fits (NavBar, CaseStudyHero, ImageCaption,
+  RoleCallouts, ProcessSteps, StatGrid, Tag, Button). Two small additions to existing
+  components: ImageCaption takes `children` for custom media in the same chrome (diagrams, the
+  slider, the radar canvas), and CaseStudyHero takes an optional `crumb` for a page that isn't a
+  numbered case study. Five page pieces in `src/components/ReadyAbout/` (HeroReel,
+  CompareSlider, LayerPeel, StormScrub, RadarReplay). The page kit's diagrams are inline SVGs
+  that read new `--ra-*` tokens in `tokens.css`; game sea aqua is the one new colour. The page is
+  a lazy-loaded chunk so the chat homepage doesn't carry its diagrams.
+- Open question: the hero loop isn't delivered yet. The page shows the poster still and is
+  wired to `public/ready-about/hero-1080.webm` and `.mp4`; dropping those files in is the swap.
+  The outcome grid shows "11 lake birds" where the mockup had a merged-PR count from a
+  `metrics.json` that doesn't exist yet.
+
+## 2026-12-07 — Ready About may autoplay its hero reel and scroll-scrub one storm
+- Decision: (Ben's ask, in the page spec) The system's rule is "transitions on interactive
+  state changes only", and ImageCaption videos never autoplay. This page breaks it twice on
+  purpose: the hero reel autoplays (muted, looped, with a 44px pause button), and the "Calm to
+  squall" section cross-fades three stills as you scroll through it.
+- Guard rails: reduced motion or Save-Data gets no autoplay (a "Play reel" button instead) and
+  the storm becomes a grid of captioned stills; the scroll cue is hidden. Native scroll only, no
+  scroll-jacking. Everything else (slider, peel, radar, pelican video) waits for the visitor.
