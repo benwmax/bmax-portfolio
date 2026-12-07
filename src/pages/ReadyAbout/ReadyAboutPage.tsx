@@ -29,7 +29,6 @@ import { RoleCallout, RoleCallouts } from '../../components/RoleCallout';
 import { ProcessStep, ProcessSteps } from '../../components/ProcessStep';
 import { StatBlock, StatGrid } from '../../components/StatBlock';
 import {
-  CompareSlider,
   HeroReel,
   LayerPeel,
   RadarReplay,
@@ -184,24 +183,6 @@ export function ReadyAboutPage() {
                 { label: 'Automated tests', value: '572', accent: true },
               ]}
             />
-            <ImageCaption
-              tabLabel="ready-about · week one vs now"
-              caption="Fig. 01 — The same boat, five weeks apart. On 18 October the lake showed through her hull (left, with the old on-screen panels). By the code freeze it was fixed (right, filmed without panels). Drag to compare."
-            >
-              <CompareSlider
-                ariaLabel="Compare the game on October 18 and November 27"
-                before={{
-                  src: `${MEDIA}/then-oct18.webp`,
-                  alt: 'October 18: the same boat from a similar angle, under a screen full of panels, with lake water showing through the hull.',
-                  label: 'Oct 18',
-                }}
-                after={{
-                  src: `${MEDIA}/now-nov27.webp`,
-                  alt: "November 27: the keelboat's hull close up on the water, clean waterline, no on-screen panels.",
-                  label: 'Nov 27',
-                }}
-              />
-            </ImageCaption>
           </div>
         </section>
 
@@ -235,7 +216,7 @@ export function ReadyAboutPage() {
             </div>
             <ImageCaption
               tabLabel="ready-about · studio map"
-              caption="Fig. 02 — Every task gets its own agent. Work reaches the game only through automated gates and my approval; testers' reports come back each morning."
+              caption="Fig. 01 — Every task gets its own agent. Work reaches the game only through automated gates and my approval; testers' reports come back each morning."
             >
               <Diagram svg={studioSvg} />
             </ImageCaption>
@@ -315,13 +296,13 @@ export function ReadyAboutPage() {
             <div className={styles.phys}>
               <ImageCaption
                 tabLabel="ready-about · forces"
-                caption="Fig. 03 — Forces on a close-hauled boat: the sail's lift splits into a little drive and a lot of heel, and the keel pushes back."
+                caption="Fig. 02 — Forces on a close-hauled boat: the sail's lift splits into a little drive and a lot of heel, and the keel pushes back."
               >
                 <Diagram svg={physicsSvg} className={styles.diaFit} />
               </ImageCaption>
               <ImageCaption
                 tabLabel="ready-about · polar"
-                caption="Fig. 03b — Speed at each wind angle in 6, 10 and 15 knots, game (solid) over measured (dashed). Largest gap: 8%, dead downwind in 15 knots."
+                caption="Fig. 02b — Speed at each wind angle in 6, 10 and 15 knots, game (solid) over measured (dashed). Largest gap: 8%, dead downwind in 15 knots."
               >
                 <Diagram svg={polarSvg} className={`${styles.diaFit} ${styles.polar}`} />
               </ImageCaption>
@@ -356,14 +337,14 @@ export function ReadyAboutPage() {
             </div>
             <ImageCaption
               tabLabel="ready-about · data layers"
-              caption="Fig. 04 — Four public data layers make one lake, each on the same 15 m grid. Sources: USGS, TWDB, © OpenStreetMap contributors."
+              caption="Fig. 03 — Four public data layers make one lake, each on the same 15 m grid. Sources: USGS, TWDB, © OpenStreetMap contributors."
             >
               <Diagram svg={lakeSvg} className={styles.diaFit} />
             </ImageCaption>
             <div className={styles.spanAll}>
               <ImageCaption
                 tabLabel="ready-about · from above"
-                caption="Fig. 04b — The result in the game, from high above the lake."
+                caption="Fig. 03b — The result in the game, from high above the lake."
                 src={`${MEDIA}/p4-topdown-only.webp`}
                 alt="The game's Lake Ray Hubbard seen from high above: the lake's arms, bridges and shoreline."
               />
@@ -384,7 +365,7 @@ export function ReadyAboutPage() {
             </p>
             <ImageCaption
               tabLabel="ready-about · 2023-06-11 replay"
-              caption="Fig. 05 — The real radar for that evening, every 4 minutes, beside the game's replay of it. Radar: NOAA MRMS."
+              caption="Fig. 04 — The real radar for that evening, every 4 minutes, beside the game's replay of it. Radar: NOAA MRMS."
             >
               <RadarReplay
                 dataUrl={`${MEDIA}/radar-2023-06-11.json`}
@@ -435,7 +416,7 @@ export function ReadyAboutPage() {
             </p>
             <ImageCaption
               tabLabel="ready-about · pelicans lift"
-              caption="Fig. 06 — 24 white pelicans on Lake Ray Hubbard, late November. The video plays only when you press play."
+              caption="Fig. 05 — 24 white pelicans on Lake Ray Hubbard, late November. The video plays only when you press play."
             >
               <div className={styles.vid}>
                 <video
@@ -466,13 +447,13 @@ export function ReadyAboutPage() {
             <div className={styles.wild}>
               <ImageCaption
                 tabLabel="ready-about · bird calendar"
-                caption="Fig. 06b — The lake's 11 birds by month, from the game's own table. Records: GBIF (iNaturalist and others), CC0 and CC BY."
+                caption="Fig. 05b — The lake's 11 birds by month, from the game's own table. Records: GBIF (iNaturalist and others), CC0 and CC BY."
               >
                 <Diagram svg={birdsSvg} className={`${styles.diaFit} ${styles.birds}`} />
               </ImageCaption>
               <ImageCaption
                 tabLabel="ready-about · how they behave"
-                caption="Fig. 06c — Five rules the birds follow in the game."
+                caption="Fig. 05c — Five rules the birds follow in the game."
               >
                 <ul className={styles.rules}>
                   {BIRD_RULES.map((r) => (
@@ -517,7 +498,7 @@ export function ReadyAboutPage() {
             </div>
             <ImageCaption
               tabLabel="ready-about · keelboat layers"
-              caption="Fig. 07 — Drag to peel back the layers: one frame of the keelboat rendered three ways, over the drawn plan. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing."
+              caption="Fig. 06 — Drag to peel back the layers: one frame of the keelboat rendered three ways, over the drawn plan. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing."
             >
               <LayerPeel
                 ariaLabel="Peel back the layers: final, light, wireframe, plan"
@@ -643,7 +624,7 @@ export function ReadyAboutPage() {
             </p>
             <ImageCaption
               tabLabel="ready-about · decisions"
-              caption="Fig. 08 — Decisions, 11 Oct to 18 Dec 2026. The amber band is the freeze before the first release."
+              caption="Fig. 07 — Decisions, 11 Oct to 18 Dec 2026. The amber band is the freeze before the first release."
             >
               <Diagram svg={timelineSvg} />
             </ImageCaption>

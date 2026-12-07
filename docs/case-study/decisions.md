@@ -1576,3 +1576,7 @@ against WCAG AA, tech debt criteria, and mobile readiness. Four decisions made:
 - Guard rails: reduced motion or Save-Data gets no autoplay (a "Play reel" button instead) and
   the storm becomes a grid of captioned stills; the scroll cue is hidden. Native scroll only, no
   scroll-jacking. Everything else (slider, peel, radar, pelican video) waits for the visitor.
+
+## 2026-12-07 — Ready About: drop the week-one vs now slider
+- Decision: Fig. 01's Oct 18 vs Nov 27 drag-to-compare slider is removed from /ready-about; later figures renumbered.
+- Reasoning: Ben's review of the preview: the two frames don't line up (different camera, panels), so it isn't a fair comparison. The CompareSlider component and its stories stay for a matched pair later.
