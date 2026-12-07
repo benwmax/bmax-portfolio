@@ -18,7 +18,7 @@
 // exist the hero shows its poster (s01.jpg). Dropping the files in is the
 // whole swap — no code change.
 
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { PageHead } from '../../seo/PageHead';
 import { READY_ABOUT_META } from '../../seo/pageMeta';
@@ -268,6 +268,13 @@ const DAY = [
   },
 ];
 
+const LAKE_LAYERS = [
+  { i: 3, name: 'One map', what: 'all layers on one grid' },
+  { i: 2, name: 'OpenStreetMap', what: 'shoreline, docks, bridges, buildings' },
+  { i: 1, name: 'TWDB 2015 depth survey', what: 'deeper is darker, to 13 m' },
+  { i: 0, name: 'USGS 3DEP elevation', what: 'the land, as a hillshade' },
+];
+
 const BIRD_RULES = [
   { when: 'Rain', what: 'Half as many birds, a quarter in heavy rain. Swallows stay down.' },
   { when: 'Wind over 20 kn', what: 'Fewer birds, down to a quarter by 35 kn.' },
@@ -504,6 +511,19 @@ export function ReadyAboutPage() {
               caption="Fig. 03 — Four public data layers make one lake, each on the same 15 m grid. Sources: USGS, TWDB, © OpenStreetMap contributors."
             >
               <Diagram svg={lakeSvg} className={styles.diaFit} />
+              {/* Phone-width key: the SVG labels would be ~6 px there, so they
+                  are hidden in CSS and these appear in the same order instead. */}
+              <ol className={styles.layerKey} aria-hidden="true">
+                {LAKE_LAYERS.map((l) => (
+                  <li key={l.name} style={{ '--i': l.i } as CSSProperties}>
+                    <b>{l.name}</b> {l.what}
+                  </li>
+                ))}
+                <li className={styles.layerNote}>
+                  Brass dot: Lakeside Yacht Club, the map's origin. Every layer sits on the same 15 m
+                  grid.
+                </li>
+              </ol>
             </ImageCaption>
           </div>
           </LayerPin>

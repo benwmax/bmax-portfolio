@@ -791,15 +791,61 @@
   width: 100%;
 }
 
+/* --s: 0 stacked, 1 apart. While stacked (labels hidden) the stack also
+   sits further right, in the middle of the frame (145 = half the label
+   column), and slides back over the first half of the separation. */
 .pin[data-live='true'] .dia :global(.ly) {
-  transform: translateY(calc((1 - var(--s, 1)) * (var(--i) - 1.5) * 104px));
+  transform: translate(
+    calc((1 - min(1, var(--s, 1) * 2)) * 145px),
+    calc((1 - var(--s, 1)) * (var(--i) - 1.5) * 104px)
+  );
   will-change: transform;
 }
 
+/* Labels arrive with their layer, bottom first, once the stack is back on
+   the left (from 30% of the scroll). */
 .pin[data-live='true'] .dia :global(.ly line),
-.pin[data-live='true'] .dia :global(.ly text) {
-  opacity: clamp(0, calc((var(--p, 1) - 0.3 - var(--i) * 0.15) * 8), 1);
+.pin[data-live='true'] .dia :global(.ly text),
+.pin[data-live='true'] .layerKey li {
+  opacity: clamp(0, calc((var(--p, 1) - 0.3 - var(--i) * 0.12) * 6), 1);
   transition: opacity 0.15s linear;
+}
+
+.layerKey {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  /* Too small to read in the SVG: hide its labels and note, centre the
+     slabs, and show the HTML key under the drawing instead. */
+  .pin .dia :global(.ly line),
+  .pin .dia :global(.ly text),
+  .pin .dia :global(.note) {
+    display: none;
+  }
+  .pin .dia :global(.ly),
+  .pin[data-live='true'] .dia :global(.ly) {
+    transform: translate(
+      145px,
+      calc((1 - var(--s, 1)) * (var(--i) - 1.5) * 104px)
+    );
+  }
+  .layerKey {
+    display: grid;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--space-4) var(--space-4);
+    font: var(--text-sm) / 1.4 var(--font-mono-ui);
+    color: var(--color-text-secondary);
+    background: var(--color-bg-surface);
+  }
+  .layerKey b {
+    color: var(--color-text-primary);
+  }
+  .pin[data-live='true'] .layerKey .layerNote {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 860px) {
