@@ -4,7 +4,7 @@
 
 .crumb {
   font-family: var(--font-mono-display);
-  font-size: 11px;
+  font-size: var(--text-sm);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-green-accent);
@@ -14,17 +14,21 @@
 .title {
   font-family: var(--font-mono-display);
   font-weight: 700;
-  font-size: 28px;
+  font-size: var(--text-3xl);
   line-height: 1.18;
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
   margin: 0;
-  max-width: 22ch;
+  /* Was 22ch, which in wide Space Mono is ~20 letters a line — a one-sentence
+     title broke into four short lines. 32ch with balance gives two or three
+     even lines (2026-12-07). */
+  max-width: 32ch;
+  text-wrap: balance;
 }
 
 .subtitle {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-lg);
   line-height: 1.7;
   color: var(--color-text-secondary);
   margin: 22px 0 0;
@@ -55,7 +59,7 @@
 
 .metaLabel {
   font-family: var(--font-mono-display);
-  font-size: 9px;
+  font-size: var(--text-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-text-tertiary);
@@ -63,7 +67,7 @@
 
 .metaValue {
   font-family: var(--font-mono-ui);
-  font-size: 12px;
+  font-size: var(--text-base);
   color: var(--color-text-primary);
   line-height: 1.4;
 }
@@ -72,6 +76,6 @@
 .metaValueAccent {
   font-family: var(--font-mono-display);
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--text-md);
   color: var(--color-green-accent);
 }

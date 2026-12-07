@@ -71,7 +71,7 @@ export default {
       },
 
       // Type scale — overrides Tailwind's defaults with custom rem values.
-      // text-xs (10px) through text-3xl (28px). All values smaller than Tailwind's defaults.
+      // text-xs through text-3xl, plus prose. Fluid since 2026-12-07 — see tokens.css.
       fontSize: {
         'xs':   'var(--text-xs)',
         'sm':   'var(--text-sm)',
@@ -81,6 +81,7 @@ export default {
         'xl':   'var(--text-xl)',
         '2xl':  'var(--text-2xl)',
         '3xl':  'var(--text-3xl)',
+        'prose': 'var(--text-prose)',
       },
 
       // tracking-tight through tracking-ultra

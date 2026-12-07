@@ -11,7 +11,7 @@
 .value {
   font-family: var(--font-mono-display);
   font-weight: 700;
-  font-size: 26px;
+  font-size: var(--text-2xl);
   letter-spacing: -0.02em;
   color: var(--color-green-accent);
   line-height: 1;
@@ -20,7 +20,7 @@
 /* Short label — all-caps, ultra-wide tracking, tertiary */
 .label {
   font-family: var(--font-mono-display);
-  font-size: 9px;
+  font-size: var(--text-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-text-tertiary);
@@ -29,7 +29,7 @@
 /* Optional one-line context — subordinate, sans serif */
 .body {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--color-text-tertiary);
 }

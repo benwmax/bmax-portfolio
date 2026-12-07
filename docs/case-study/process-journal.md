@@ -1166,3 +1166,22 @@ site. Lighthouse found layout shift while a tour plays: `/work/sabre` scores 76 
 **Where I overrode or redirected Claude:** Removed a section Claude wrote, including a line
 that was its own inference about my process rather than something I'd said. Supplied the
 "why" for the pivot that the draft had only implied.
+
+
+## 2026-12-07 — Type scale
+**What I did:** Told Claude the text was too small on many pages: captions under images, and
+About and Resume on a 4K screen, where the page felt like wasted space. Asked for an
+assessment and a balanced fix that still works on phones. Mid-way, added a hero heading that
+wrapped into four short lines.
+**What I decided:** Approved the proposal as written: a fluid type scale, columns sized from
+the body text, bigger captions, and a wider, balanced heading cap.
+**Why:** The site was readable on a laptop and nowhere else, and the chat had already been
+enlarged on its own, so the pages no longer matched it.
+**What I'm uncertain about:** Whether 19px body text at 4K is enough, or whether the ceiling
+should go higher.
+**What Claude contributed:** Traced the problem to a fixed 10–28px scale plus about 40
+hard-coded sizes, and screenshotted the pages at phone, laptop, and 4K widths before and after.
+Traced the four-line heading to a 22ch cap, which is about 20 letters in Space Mono, and
+checked the fix on the Ready About branch where the heading lives. It also caught a regression
+of its own: the larger type wrapped a USAA diagram label onto two lines.
+**Where I overrode or redirected Claude:** Added the heading-wrap problem partway through.

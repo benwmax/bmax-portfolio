@@ -104,7 +104,7 @@ Three fonts, three roles — never mix them:
 | IBM Plex Mono | `--font-mono-ui` | Metadata, small labels, code, anything Space Mono makes too loud below ~13px |
 | System sans | `--font-sans` | Case study body copy and long-form prose **only** |
 
-Type scale tokens (never use arbitrary px values): `--text-xs` (10px) through `--text-3xl` (28px).
+Type scale tokens (never use arbitrary px values): `--text-xs` through `--text-3xl`, plus `--text-prose` for sans body copy. Since 2026-12-07 every step is fluid — it grows from its phone size at a 390px viewport to its large-screen size at 2560px (xs 11→12px, base 14→15px, prose 16→19px, 3xl 28→44px). Page columns that hold prose are sized from `--text-prose` so they widen with it. Inputs stay a fixed 16px (`--input-font-size`).
 
 ---
 
