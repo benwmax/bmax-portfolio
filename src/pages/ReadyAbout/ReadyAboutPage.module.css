@@ -787,3 +787,25 @@
     opacity: 1;
   }
 }
+
+/* Full-width clip (wildlife) */
+.bleedFig {
+  margin: var(--space-4, 24px) 0;
+  background: var(--ra-media-bg);
+}
+
+.bleedVideo {
+  display: block;
+  width: 100%;
+  max-height: 82vh;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--ra-media-bg);
+}
+
+.bleedCap {
+  padding-top: var(--space-2, 8px);
+  padding-bottom: var(--space-2, 8px);
+  color: var(--color-text-secondary, inherit);
+  font: 400 var(--text-sm) / 1.5 var(--font-mono-ui);
+}

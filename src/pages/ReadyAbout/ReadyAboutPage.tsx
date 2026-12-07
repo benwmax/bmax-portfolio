@@ -167,6 +167,47 @@ function Lightbox({ zoom, onClose }: { zoom: Zoom | null; onClose: () => void })
   );
 }
 
+/**
+ * Full-width, muted, looping clip that plays while it is on screen and pauses
+ * when it leaves. Reduced motion or Save-Data: no autoplay, native controls.
+ */
+function WildVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [still] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ?? false;
+    return reduced || save;
+  });
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || still || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [still]);
+  return (
+    <video
+      ref={ref}
+      className={styles.bleedVideo}
+      src={src}
+      poster={poster}
+      aria-label={label}
+      muted
+      loop
+      playsInline
+      controls={still}
+      preload={still ? 'none' : 'metadata'}
+    />
+  );
+}
+
 function Details({ summary, children }: { summary: string; children: string }) {
   return (
     <details className={styles.details}>
@@ -553,21 +594,23 @@ export function ReadyAboutPage() {
               hour and the weather. White pelicans arrive in October, leave in April, and lift off
               if you sail too close.
             </p>
+          </div>
+          <figure className={styles.bleedFig}>
+            <WildVideo
+              src={`${MEDIA}/pelicans-lift.mp4`}
+              poster={`${MEDIA}/pelicans-air.webp`}
+              label="A raft of 24 white pelicans runs across the water and takes off as a keelboat sails toward them."
+            />
+            <figcaption className={`${styles.wrap} ${styles.bleedCap}`}>
+              Fig. 05 — 24 white pelicans on Lake Ray Hubbard, late November. The video plays on its
+              own as you reach it, muted, and pauses when you scroll away.
+            </figcaption>
+          </figure>
+          <div className={styles.wrap}>
             <ImageCaption
-              tabLabel="ready-about · pelicans lift"
-              caption="Fig. 05 — 24 white pelicans on Lake Ray Hubbard, late November. The video plays only when you press play."
+              tabLabel="ready-about · the lift-off, frame by frame"
+              caption="Fig. 05a — Three frames from the same take."
             >
-              <div className={styles.vid}>
-                <video
-                  src={`${MEDIA}/pelicans-lift.mp4`}
-                  poster={`${MEDIA}/pelicans-air.webp`}
-                  aria-label="A raft of 24 white pelicans runs across the water and takes off as a keelboat sails toward them."
-                  controls
-                  muted
-                  playsInline
-                  preload="none"
-                />
-              </div>
               <ul className={styles.strip} aria-label="The lift-off in three stills">
                 {[
                   { src: 'pelicans-raft.webp', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
