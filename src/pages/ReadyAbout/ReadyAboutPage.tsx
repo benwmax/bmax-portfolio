@@ -18,6 +18,7 @@
 // exist the hero shows its poster (s01.jpg). Dropping the files in is the
 // whole swap — no code change.
 
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { PageHead } from '../../seo/PageHead';
 import { READY_ABOUT_META } from '../../seo/pageMeta';
 import { NavBar } from '../../components/NavBar';
@@ -51,12 +52,118 @@ const REPO_URL = 'https://github.com/benwmax/sailing-sim';
  * text so they can read the --ra-* tokens (an <img> can't see page CSS) and
  * re-theme with the site. Each carries role="img" and an aria-label.
  */
-function Diagram({ svg, className }: { svg: string; className?: string }) {
+type Zoom = { kind: 'img'; src: string; alt: string } | { kind: 'svg'; html: string; alt: string };
+const ZoomContext = createContext<(z: Zoom) => void>(() => {});
+
+function labelOf(svg: string) {
+  return /aria-label="([^"]*)"/.exec(svg)?.[1] ?? 'Diagram';
+}
+
+function Diagram({ svg, className, explode }: { svg: string; className?: string; explode?: boolean }) {
+  const open = useContext(ZoomContext);
+  const diaRef = useRef<HTMLDivElement>(null);
+  // Scroll-driven: --p runs 0 → 1 as the figure travels up the screen, and the
+  // layers (.ly) slide from a tight stack to their full spacing. Without JS or
+  // with reduced motion the CSS default (--p: 1) leaves them fully apart.
+  useEffect(() => {
+    const el = diaRef.current;
+    if (!explode || !el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const start = vh * 0.9; // figure's top edge as it enters
+      const end = Math.max(0, (vh - r.height) / 2); // fully apart when centred
+      const p = Math.max(0, Math.min(1, (start - r.top) / Math.max(1, start - end)));
+      el.style.setProperty('--p', p.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [explode]);
   return (
-    <div
-      className={[styles.dia, className].filter(Boolean).join(' ')}
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
+    <div className={styles.zoomHost}>
+      <div
+        ref={diaRef}
+        className={[styles.dia, className].filter(Boolean).join(' ')}
+        dangerouslySetInnerHTML={{ __html: svg }}
+      />
+      <button
+        type="button"
+        className={styles.zoomCorner}
+        onClick={() => open({ kind: 'svg', html: svg, alt: labelOf(svg) })}
+        aria-haspopup="dialog"
+        aria-label="Enlarge diagram"
+      >
+        <span aria-hidden="true">⤢</span>
+      </button>
+    </div>
+  );
+}
+
+/** A still that opens larger. The button covers the image; the alt text stays on the img. */
+function ZoomImg({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+  const open = useContext(ZoomContext);
+  return (
+    <>
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+      <button
+        type="button"
+        className={styles.zoomCover}
+        onClick={() => open({ kind: 'img', src, alt })}
+        aria-haspopup="dialog"
+        aria-label={`Enlarge: ${caption ?? alt}`}
+      >
+        <span className={styles.zoomHint} aria-hidden="true">
+          ⤢
+        </span>
+      </button>
+    </>
+  );
+}
+
+/** One modal for every enlargeable still and diagram. Esc, the backdrop and Close all dismiss it. */
+function Lightbox({ zoom, onClose }: { zoom: Zoom | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (zoom && !d.open) d.showModal();
+    if (!zoom && d.open) d.close();
+  }, [zoom]);
+  return (
+    <dialog
+      ref={ref}
+      className={styles.lightbox}
+      aria-label={zoom?.alt ?? 'Enlarged view'}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === ref.current) onClose();
+      }}
+    >
+      {zoom && (
+        <div className={styles.lbInner}>
+          <button type="button" className={styles.lbClose} onClick={onClose}>
+            Close ✕
+          </button>
+          {zoom.kind === 'img' ? (
+            <img className={styles.lbImg} src={zoom.src} alt={zoom.alt} />
+          ) : (
+            <div className={`${styles.dia} ${styles.lbDia}`} dangerouslySetInnerHTML={{ __html: zoom.html }} />
+          )}
+        </div>
+      )}
+    </dialog>
   );
 }
 
@@ -126,7 +233,10 @@ const BIRD_RULES = [
 ];
 
 export function ReadyAboutPage() {
+  const [zoom, setZoom] = useState<Zoom | null>(null);
+  const openZoom = useCallback((z: Zoom) => setZoom(z), []);
   return (
+    <ZoomContext.Provider value={openZoom}>
     <div className={styles.wrapper}>
       <PageHead meta={READY_ABOUT_META} />
       <a href="#main-content" className="skip-link">
@@ -263,7 +373,7 @@ export function ReadyAboutPage() {
                 { src: 's09.jpg', alt: "The keelboat's foredeck and mast from the cockpit, the lake shore beyond." },
               ].map((r) => (
                 <li key={r.src} className={styles.ref}>
-                  <img src={`${MEDIA}/${r.src}`} alt={r.alt} loading="lazy" decoding="async" />
+                  <ZoomImg src={`${MEDIA}/${r.src}`} alt={r.alt} />
                   <span className={styles.chip} aria-hidden="true">
                     Game
                   </span>
@@ -339,7 +449,7 @@ export function ReadyAboutPage() {
               tabLabel="ready-about · data layers"
               caption="Fig. 03 — Four public data layers make one lake, each on the same 15 m grid. Sources: USGS, TWDB, © OpenStreetMap contributors."
             >
-              <Diagram svg={lakeSvg} className={styles.diaFit} />
+              <Diagram svg={lakeSvg} className={styles.diaFit} explode />
             </ImageCaption>
             <div className={styles.spanAll}>
               <ImageCaption
@@ -347,6 +457,13 @@ export function ReadyAboutPage() {
                 caption="Fig. 03b — The result in the game, from high above the lake."
                 src={`${MEDIA}/p4-topdown-only.webp`}
                 alt="The game's Lake Ray Hubbard seen from high above: the lake's arms, bridges and shoreline."
+                onExpand={() =>
+                  openZoom({
+                    kind: 'img',
+                    src: `${MEDIA}/p4-topdown-only.webp`,
+                    alt: "The game's Lake Ray Hubbard seen from high above: the lake's arms, bridges and shoreline.",
+                  })
+                }
               />
             </div>
           </div>
@@ -402,10 +519,32 @@ export function ReadyAboutPage() {
           </div>
         </section>
 
-        {/* ——— 06 · WILDLIFE ——— */}
+        {/* ——— 06 · WATER AND SKY ——— */}
+        <StormScrub
+          id="storm"
+          crumb="06 · Water and sky"
+          title="Calm to squall in one scroll."
+          stages={['light air, glassy', 'breeze fills in', 'shelf cloud', 'rain curtain, 30+ kn']}
+          frames={[
+            {
+              src: `${MEDIA}/p2-storm-first.webp`,
+              alt: 'Calm: a keelboat on a quiet lake under fair-weather cloud.',
+            },
+            {
+              src: `${MEDIA}/p3-realday-first.webp`,
+              alt: 'The front arrives: dark cloud over the club shore.',
+            },
+            {
+              src: `${MEDIA}/p2-storm-mid.webp`,
+              alt: 'Squall: rain and whitecaps across the lake.',
+            },
+          ]}
+        />
+
+        {/* ——— 07 · WILDLIFE ——— */}
         <section className={styles.ch} id="wildlife" aria-labelledby="wildlife-h">
           <div className={styles.wrap}>
-            <div className={styles.crumb}>06 · Wildlife</div>
+            <div className={styles.crumb}>07 · Wildlife</div>
             <h2 className={styles.h2} id="wildlife-h">
               The birds keep the lake's real calendar.
             </h2>
@@ -436,7 +575,7 @@ export function ReadyAboutPage() {
                   { src: 'pelicans-air.webp', alt: 'The flock flies low over the water toward the camera.', cap: 'Up and away' },
                 ].map((s) => (
                   <li key={s.src}>
-                    <img src={`${MEDIA}/${s.src}`} alt={s.alt} loading="lazy" decoding="async" />
+                    <ZoomImg src={`${MEDIA}/${s.src}`} alt={s.alt} caption={s.cap} />
                     <span className={styles.chip} aria-hidden="true">
                       {s.cap}
                     </span>
@@ -478,11 +617,11 @@ export function ReadyAboutPage() {
           </div>
         </section>
 
-        {/* ——— 07 · BOATS ——— */}
+        {/* ——— 08 · BOATS ——— */}
         <section className={styles.ch} id="boats" aria-labelledby="boats-h">
           <div className={`${styles.wrap} ${styles.split}`}>
             <div>
-              <div className={styles.crumb}>07 · Boats</div>
+              <div className={styles.crumb}>08 · Boats</div>
               <h2 className={styles.h2} id="boats-h">
                 Every boat goes through the same four passes.
               </h2>
@@ -542,28 +681,6 @@ export function ReadyAboutPage() {
             </ImageCaption>
           </div>
         </section>
-
-        {/* ——— 08 · WATER AND SKY ——— */}
-        <StormScrub
-          id="storm"
-          crumb="08 · Water and sky"
-          title="Calm to squall in one scroll."
-          stages={['light air, glassy', 'breeze fills in', 'shelf cloud', 'rain curtain, 30+ kn']}
-          frames={[
-            {
-              src: `${MEDIA}/p2-storm-first.webp`,
-              alt: 'Calm: a keelboat on a quiet lake under fair-weather cloud.',
-            },
-            {
-              src: `${MEDIA}/p3-realday-first.webp`,
-              alt: 'The front arrives: dark cloud over the club shore.',
-            },
-            {
-              src: `${MEDIA}/p2-storm-mid.webp`,
-              alt: 'Squall: rain and whitecaps across the lake.',
-            },
-          ]}
-        />
 
         {/* ——— 09 · SHAPING THE GAME ——— */}
         <section className={styles.ch} id="shaping" aria-labelledby="shaping-h">
@@ -704,7 +821,9 @@ export function ReadyAboutPage() {
           <span>© 2026 Ben Maxwell · viewbens.work</span>
         </div>
       </footer>
+      <Lightbox zoom={zoom} onClose={() => setZoom(null)} />
     </div>
+    </ZoomContext.Provider>
   );
 }
 
