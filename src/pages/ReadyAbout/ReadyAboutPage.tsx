@@ -181,7 +181,7 @@ export function ReadyAboutPage() {
                 { label: 'Team', value: 'Me + Claude agents' },
                 { label: 'Timeline', value: 'Oct 11 – Dec 18, 2026' },
                 { label: 'Speed vs the real keelboat', value: '30/30 within 10%', accent: true },
-                { label: 'Automated tests', value: '530', accent: true },
+                { label: 'Automated tests', value: '572', accent: true },
               ]}
             />
             <ImageCaption
@@ -257,7 +257,7 @@ export function ReadyAboutPage() {
               at the end.
             </p>
             <Details summary="Go deeper: how the gates work">
-              Every change runs the automated suite (530 tests on 3 Dec), a frame-rate floor (60
+              Every change runs the automated suite (572 tests on 7 Dec), a frame-rate floor (60
               fps at Medium, 45 at High) and screenshot checks on fixed views. Art, scripts and
               settings also need my label before they merge.
             </Details>
@@ -664,7 +664,7 @@ export function ReadyAboutPage() {
                   label="Polar points within 10%"
                   body="Against 13 race certificates for this 22-foot one-design keelboat."
                 />
-                <StatBlock value="530" label="Automated tests" body="As of 3 Dec." />
+                <StatBlock value="572" label="Automated tests" body="As of 7 Dec." />
                 <StatBlock value="190" label="Real clips graded" />
                 <StatBlock value="9" label="Public data sources" />
                 <StatBlock value="11" label="Lake birds" body="From public sighting records." />
