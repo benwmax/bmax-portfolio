@@ -163,13 +163,17 @@
 }
 
 .row {
+  /* Label column in ems of the label type (was 120px) so "CURRENT SITE" stays
+     on one line as the fluid type scale grows. */
+  --row-label: calc(var(--text-base) * 9.5);
   display: grid;
-  grid-template-columns: 120px 1fr;
+  grid-template-columns: var(--row-label) 1fr;
   align-items: center;
   gap: var(--space-4);
 }
 
 .rowLabel {
+  white-space: nowrap;
   font-family: var(--font-mono-display);
   font-size: var(--text-base);
   letter-spacing: var(--tracking-wider);
@@ -221,7 +225,7 @@
 .feed {
   display: flex;
   justify-content: space-around;
-  margin-left: calc(120px + var(--space-4));
+  margin-left: calc(var(--text-base) * 9.5 + var(--space-4));
   font-family: var(--font-mono-display);
   font-size: var(--text-lg);
   color: var(--color-text-tertiary);
@@ -230,7 +234,7 @@
 .axis {
   display: flex;
   justify-content: space-between;
-  margin-left: calc(120px + var(--space-4));
+  margin-left: calc(var(--text-base) * 9.5 + var(--space-4));
   padding-inline: var(--space-2);
   font-family: var(--font-mono-ui);
   font-size: var(--text-base);
