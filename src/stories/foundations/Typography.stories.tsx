@@ -12,7 +12,7 @@ const meta = {
         'Space Mono (--font-mono-display): wordmark, nav, buttons, tags, ALL CAPS labels. Runs wide — use negative tracking at display sizes.',
         'IBM Plex Mono (--font-mono-ui): metadata, small labels, code, anything Space Mono makes too loud below ~13px.',
         'System sans (--font-sans): case study body copy and long-form prose ONLY. Never for UI chrome or labels.',
-        'Type scale is in rem — use token names (text-xs, text-sm, etc.), never arbitrary px values.',
+        'Type scale is fluid (clamp, rem floor and ceiling) — use token names (text-xs, text-sm, text-prose, etc.), never arbitrary px values.',
       ],
       avoid: [
         'Never use system sans for navigation, buttons, tags, or labels.',
@@ -95,15 +95,19 @@ const FONTS = [
   },
 ];
 
+// Fluid since 2026-12-07: each step grows from its phone size (390px viewport)
+// to its large-screen size (2560px viewport). Specimens render the live token,
+// so resizing the Storybook canvas shows the scale moving.
 const TYPE_SCALE = [
-  { token: '--text-xs', rem: '0.625rem', px: '10px', usage: 'Labels, timestamps, status' },
-  { token: '--text-sm', rem: '0.6875rem', px: '11px', usage: 'Nav links, tags, captions' },
-  { token: '--text-base', rem: '0.8125rem', px: '13px', usage: 'Body, chat input, card titles' },
-  { token: '--text-md', rem: '0.875rem', px: '14px', usage: 'Subheadings' },
-  { token: '--text-lg', rem: '1rem', px: '16px', usage: 'Section headings' },
-  { token: '--text-xl', rem: '1.125rem', px: '18px', usage: 'Page headings' },
-  { token: '--text-2xl', rem: '1.375rem', px: '22px', usage: 'Hero text' },
-  { token: '--text-3xl', rem: '1.75rem', px: '28px', usage: 'Large hero on wider viewports' },
+  { token: '--text-xs', px: '11 → 12px', usage: 'Uppercase kickers, timestamps' },
+  { token: '--text-sm', px: '12 → 13px', usage: 'Tags, meta, image captions' },
+  { token: '--text-base', px: '14 → 15px', usage: 'Mono UI text, card titles' },
+  { token: '--text-prose', px: '16 → 19px', usage: 'Sans body copy' },
+  { token: '--text-md', px: '15 → 17px', usage: 'Subheadings' },
+  { token: '--text-lg', px: '17 → 20px', usage: 'Section headings, ledes' },
+  { token: '--text-xl', px: '20 → 26px', usage: 'Page headings' },
+  { token: '--text-2xl', px: '24 → 32px', usage: 'Hero text' },
+  { token: '--text-3xl', px: '28 → 44px', usage: 'Large hero' },
 ];
 
 const TRACKING = [
@@ -236,12 +240,12 @@ export const Reference: Story = {
 
       {/* Type Scale */}
       <SectionTitle>Type Scale</SectionTitle>
-      {TYPE_SCALE.map(({ token, rem, px, usage }) => (
+      {TYPE_SCALE.map(({ token, px, usage }) => (
         <div
           key={token}
           style={{
             display: 'grid',
-            gridTemplateColumns: '150px 80px 1fr',
+            gridTemplateColumns: '150px 100px 1fr',
             gap: '0 16px',
             alignItems: 'center',
             padding: '7px 0',
@@ -252,12 +256,12 @@ export const Reference: Story = {
             {token}
           </span>
           <span style={{ fontFamily: s.fontMono, fontSize: '0.6875rem', color: s.textSecond }}>
-            {rem} / {px}
+            {px}
           </span>
           <span
             style={{
               fontFamily: s.fontMono,
-              fontSize: rem,
+              fontSize: `var(${token})`,
               color: s.textPrimary,
               letterSpacing: '-0.01em',
             }}

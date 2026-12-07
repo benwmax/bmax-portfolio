@@ -11,6 +11,15 @@
   padding-top: 72px;
 }
 
+/* The reading column is sized from the prose type, not a fixed 680px: as the
+   fluid type grows on big screens the column widens with it, so lines stay at
+   about 65–75 characters instead of a narrow strip in the middle of a 4K
+   monitor. 44 × the prose size = 704px on phones/laptops' floor, 836px at the
+   ceiling (2026-12-07). */
+.wrapper {
+  --about-measure: calc(var(--text-prose) * 44 + 2 * var(--gutter));
+}
+
 /* ——— INTRO HEADER ——— */
 .intro {
   position: relative;
@@ -22,7 +31,7 @@
 }
 
 .introInner {
-  max-width: 680px;
+  max-width: var(--about-measure);
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
@@ -53,7 +62,7 @@
 
 .lede {
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: var(--text-lg);
   line-height: var(--leading-prose);
   color: var(--color-text-secondary);
   max-width: 58ch;
@@ -62,7 +71,7 @@
 
 /* ——— CONTENT ——— */
 .contentInner {
-  max-width: 680px;
+  max-width: var(--about-measure);
   margin: 0 auto;
   padding: 0 var(--gutter) 80px;
 }
@@ -111,7 +120,7 @@
 
 .prose p {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-prose);
   line-height: var(--leading-prose);
   color: var(--color-text-secondary);
   margin: 0;
@@ -171,7 +180,7 @@
 
 .careerCompany {
   font-family: var(--font-mono-display);
-  font-size: var(--text-base);
+  font-size: var(--text-md);
   font-weight: 700;
   color: var(--color-text-primary);
   letter-spacing: var(--tracking-snug);
@@ -179,7 +188,7 @@
 
 .careerRole {
   font-family: var(--font-mono-ui);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
 }
 
@@ -203,7 +212,7 @@
 
 .careerOutcome {
   font-family: var(--font-mono-ui);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--color-text-tertiary);
   line-height: var(--leading-snug);
   padding-left: 14px;
@@ -238,11 +247,14 @@
 .footerHeading {
   font-family: var(--font-mono-display);
   font-weight: 700;
-  font-size: 28px;
+  font-size: var(--text-3xl);
   letter-spacing: var(--tracking-snug);
   color: var(--color-text-primary);
   margin: 0;
-  max-width: 20ch;
+  /* Was max-width: 20ch — Space Mono runs wide, so 20ch broke a short line
+     into three. balance evens the lines instead of capping them. */
+  max-width: 28ch;
+  text-wrap: balance;
 }
 
 .footerQuestion {
@@ -257,7 +269,7 @@
 
 .footerLink {
   font-family: var(--font-mono-ui);
-  font-size: 13px;
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
   text-decoration: none;
   padding: 6px 12px;

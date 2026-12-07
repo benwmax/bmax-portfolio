@@ -125,23 +125,50 @@
   --font-mono: var(--font-mono-display);
 
   /* ----------------------------------------------------------
-     TYPE SCALE
-     All values in rem. Base = 16px browser default.
+     TYPE SCALE — fluid (2026-12-07)
+     Each step has a phone size and a large-screen size and grows
+     linearly between a 390px and a 2560px-wide viewport (clamp()).
+     Phones get the floor; a 1440px laptop sits about a third of the
+     way up; a 4K monitor at 150% scaling reaches the ceiling.
+
+     Why: the old fixed scale (10–28px, 13px body) read as fine print
+     on large monitors and left most of a 4K screen empty, while the
+     chat had been bumped separately and drifted away from the pages.
+     The ratios between steps are kept, so the hierarchy keeps its
+     shape — it just reads at a sensible size everywhere.
+
+     The floor and ceiling are in rem so browser zoom and the user's
+     default font size still apply; only the slope is in vw.
      Space Mono runs wide — at small sizes use IBM Plex Mono.
      Anything below --text-sm should always use --font-mono-ui.
+     See decisions.md 2026-12-07.
   ---------------------------------------------------------- */
 
-  --text-xs: 0.625rem; /* 10px — labels, timestamps, status */
-  --text-sm: 0.6875rem; /* 11px — nav links, tags, captions */
-  --text-base: 0.8125rem; /* 13px — body, card titles */
+  /* 11 → 12px — uppercase kickers, timestamps */
+  --text-xs: clamp(0.6875rem, 0.6763rem + 0.0461vw, 0.75rem);
+  /* 12 → 13px — tags, meta, image captions */
+  --text-sm: clamp(0.75rem, 0.7388rem + 0.0461vw, 0.8125rem);
+  /* 14 → 15px — mono UI text, card titles */
+  --text-base: clamp(0.875rem, 0.8638rem + 0.0461vw, 0.9375rem);
+  /* 15 → 17px — subheadings */
+  --text-md: clamp(0.9375rem, 0.915rem + 0.0922vw, 1.0625rem);
+  /* 17 → 20px — section headings, ledes */
+  --text-lg: clamp(1.0625rem, 1.0288rem + 0.1382vw, 1.25rem);
+  /* 20 → 26px — page headings */
+  --text-xl: clamp(1.25rem, 1.1826rem + 0.2765vw, 1.625rem);
+  /* 24 → 32px — hero text */
+  --text-2xl: clamp(1.5rem, 1.4101rem + 0.3687vw, 2rem);
+  /* 28 → 44px — large hero */
+  --text-3xl: clamp(1.75rem, 1.5703rem + 0.7373vw, 2.75rem);
 
-  /* Input fields must be ≥ 16px to prevent iOS Safari auto-zoom on focus */
-  --input-font-size: 1rem; /* 16px — ChatInput, Input — do not go below this */
-  --text-md: 0.875rem; /* 14px — subheadings */
-  --text-lg: 1rem; /* 16px — section headings */
-  --text-xl: 1.125rem; /* 18px — page headings */
-  --text-2xl: 1.375rem; /* 22px — hero text */
-  --text-3xl: 1.75rem; /* 28px — large hero on wider viewports */
+  /* Sans body copy (About, Resume, case study prose).
+     Its own step because body text needs a higher floor than mono UI text
+     of the same rank: 16px on phones, 19px on large screens. */
+  --text-prose: clamp(1rem, 0.9663rem + 0.1382vw, 1.1875rem); /* 16 → 19px */
+
+  /* Input fields must be ≥ 16px to prevent iOS Safari auto-zoom on focus.
+     Deliberately NOT fluid — see ChatInput / Input. */
+  --input-font-size: 1rem; /* 16px — do not go below this */
 
   /* ----------------------------------------------------------
      LETTER SPACING
@@ -336,7 +363,7 @@
 
   /* Case study body prose */
   --prose-font: var(--font-sans);
-  --prose-size: var(--text-base);
+  --prose-size: var(--text-prose);
   --prose-leading: var(--leading-prose);
   --prose-color: var(--color-text-primary);
   --prose-secondary: var(--color-text-secondary);
@@ -468,7 +495,8 @@
 
   /* Surface texture — fine line grid instead of the terminal dot grid.
      V2: airier 32px cells; grid color now 2.5% (see --color-bg-dot). */
-  --dot-grid: linear-gradient(var(--color-bg-dot) 1px, transparent 1px),
+  --dot-grid:
+    linear-gradient(var(--color-bg-dot) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-bg-dot) 1px, transparent 1px);
   --dot-grid-size: 32px 32px;
 
@@ -617,7 +645,7 @@
 }
 .t-prose {
   font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-size: var(--text-prose);
   line-height: var(--leading-prose);
   color: var(--color-text-primary);
 }

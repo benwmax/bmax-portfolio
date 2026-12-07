@@ -195,7 +195,7 @@ textarea.input {
   right: 12px;
   bottom: 8px;
   font-family: var(--font-mono-ui);
-  font-size: 10px;
+  font-size: var(--text-xs);
   letter-spacing: 0.04em;
   color: var(--color-text-secondary);
   pointer-events: none;

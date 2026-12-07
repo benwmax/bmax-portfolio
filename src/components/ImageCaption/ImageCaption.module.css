@@ -35,7 +35,7 @@
 
 .tabLabel {
   font-family: var(--font-mono-ui);
-  font-size: 10px;
+  font-size: var(--text-xs);
   letter-spacing: 0.06em;
   color: var(--color-text-tertiary);
   margin-left: 8px;
@@ -67,7 +67,7 @@
 /* Placeholder text shown until a real screenshot is dropped in */
 .placeholder {
   font-family: var(--font-mono-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   letter-spacing: 0.03em;
   color: var(--color-text-muted);
 }
@@ -121,7 +121,7 @@
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border-default);
   font-family: var(--font-mono-ui);
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--color-text-secondary);
   opacity: 0;
   transition: opacity var(--duration-fast, 120ms) ease;
@@ -160,11 +160,15 @@
   inset: 0;
 }
 
-/* Fig caption — mono-ui, tertiary, below the chrome */
+/* Fig caption — mono-ui, below the chrome. Was 10px in the tertiary color,
+   the smallest, dimmest text on the site — but the caption is what explains
+   the work, so it reads at the tag/meta size in the secondary color
+   (2026-12-07). */
 .caption {
   font-family: var(--font-mono-ui);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  color: var(--color-text-tertiary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
   margin-top: 10px;
 }

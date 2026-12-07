@@ -1580,3 +1580,32 @@ against WCAG AA, tech debt criteria, and mobile readiness. Four decisions made:
 ## 2026-12-07 — Ready About: drop the week-one vs now slider
 - Decision: Fig. 01's Oct 18 vs Nov 27 drag-to-compare slider is removed from /ready-about; later figures renumbered.
 - Reasoning: Ben's review of the preview: the two frames don't line up (different camera, panels), so it isn't a fair comparison. The CompareSlider component and its stories stay for a matched pair later.
+
+## 2026-12-07 — Fluid type scale; wider reading columns; readable captions (Ben)
+- Decision: (Ben approved Claude's proposal) The type scale in `src/tokens/tokens.css` is now
+  fluid. Each step grows from a phone size at a 390px viewport to a large-screen size at 2560px
+  (xs 11→12px, sm 12→13, base 14→15, md 15→17, lg 17→20, xl 20→26, 2xl 24→32, 3xl 28→44), and
+  a new `--text-prose` step (16→19px) carries sans body copy. About and Resume size their
+  columns from `--text-prose`, so the columns widen as the type grows. Image captions moved from
+  10px tertiary to `--text-sm` secondary. `CaseStudyHero`'s title cap went from 22ch to 32ch
+  with `text-wrap: balance`.
+- Reasoning: Ben's report: captions were too small, and on a 4K screen About and Resume read as
+  fine print in a narrow strip. The old scale was fixed at 10–28px with 13px body text, so
+  nothing grew with the screen, and the chat had been bumped separately (18–20px replies), so
+  the older pages had drifted far below it. Body text was 13.5–15px and resume dates were 10px.
+  The 22ch heading cap is about 20 letters a line in Space Mono, so a one-sentence hero broke
+  into four lines.
+- Alternatives considered: Scaling the whole page from the root font size on large screens.
+  It's one line, but it also enlarges spacing and the nav, and it misses the ~40 hard-coded
+  pixel sizes, so those would have needed converting anyway.
+- How: floors and ceilings are in rem (browser zoom and the visitor's default size still
+  apply); only the slope is in vw. Inputs stay a fixed 16px (iOS zoom), and the nav and theme
+  toggle stay fixed so the row still fits at 360px. Hard-coded sizes on the live pages and
+  chat components became tokens: About, Resume, Contact, CaseStudyHero, ImageCaption,
+  ProcessStep, RoleCallout, StatBlock, and ChatInput's counter. The USAA diagram's label column
+  is now in ems so "CURRENT SITE" stays on one line. Verified at 360, 390, 1440, and 2560px:
+  no horizontal overflow on any route. The unrouted archive pages (`HomePage`,
+  `CaseStudyPage`, explorations) keep their old pixel sizes.
+- Open question: The Ready About branch has its own heading caps (`.h2` at 30ch and the footer
+  heading at 20ch in `ReadyAboutPage.module.css`) that break early in the same way. Fix them on
+  that branch. Its hero uses `CaseStudyHero`, so the hero gets this fix when the branch merges.
