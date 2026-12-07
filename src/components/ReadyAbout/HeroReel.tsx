@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import styles from './HeroReel.module.css';
 
@@ -50,6 +50,15 @@ export function HeroReel({ poster, alt, sources, cueTarget, children }: HeroReel
     setReady(true);
     if (!still) video.current?.play().catch(() => setPlaying(false));
   };
+
+  // The page is prerendered and then hydrated. If the video's metadata arrived
+  // before React attached onLoadedMetadata, that event is gone for good, so
+  // check the element's state once on mount.
+  useEffect(() => {
+    const v = video.current;
+    if (v && v.readyState >= 1) onReady();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const toggle = () => {
     const v = video.current;
