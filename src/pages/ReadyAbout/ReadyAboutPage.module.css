@@ -37,7 +37,7 @@
 
 .heroTitle {
   margin: var(--space-4) 0;
-  font: 700 clamp(36px, 6vw, 72px) / 1.05 var(--font-mono-display);
+  font: 700 clamp(2.25rem, 1.4rem + 3.5vw, 4.5rem) / 1.05 var(--font-mono-display);
   letter-spacing: -0.03em;
   color: var(--ra-media-ink-strong);
 }
@@ -49,7 +49,7 @@
 .heroLine {
   max-width: 46ch;
   margin: 0 0 var(--space-6);
-  font: 16px / 1.6 var(--font-sans);
+  font: var(--text-prose) / 1.6 var(--font-sans);
   color: var(--ra-media-ink);
 }
 
@@ -93,16 +93,18 @@
 
 .h2 {
   margin: var(--space-4) 0 var(--space-3);
-  max-width: 30ch;
-  font: 700 clamp(22px, 2.6vw, var(--text-3xl)) / 1.2 var(--font-mono-display);
+  /* Was 30ch: Space Mono runs wide, so one-sentence headings broke early.
+     Fluid type scale, 2026-12-07 (decisions.md). */
+  max-width: 36ch;
+  font: 700 var(--text-2xl) / 1.2 var(--font-mono-display);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
 
 .lede {
-  max-width: 60ch;
+  max-width: 64ch;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-prose);
   line-height: var(--leading-prose);
 }
 
@@ -546,7 +548,7 @@
   padding: 14px var(--space-4);
   display: grid;
   gap: var(--space-3);
-  font: var(--text-base) / 1.5 var(--font-sans);
+  font: var(--text-prose) / 1.5 var(--font-sans);
   color: var(--color-text-secondary);
 }
 
@@ -575,8 +577,10 @@
 /* ——— CLOSE ——— */
 .closeHeading {
   margin: 56px 0 var(--space-5);
-  font: 700 clamp(22px, 2.6vw, var(--text-3xl)) / 1.2 var(--font-mono-display);
+  max-width: 36ch;
+  font: 700 var(--text-2xl) / 1.2 var(--font-mono-display);
   letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
 }
 
 .credits {
@@ -606,7 +610,9 @@
 
 .footerHeading {
   margin: 0;
-  max-width: 20ch;
+  /* Was 20ch, as on About: balance instead of a tight cap (2026-12-07). */
+  max-width: 28ch;
+  text-wrap: balance;
   font-family: var(--font-mono-display);
   font-weight: 700;
   font-size: var(--text-3xl);

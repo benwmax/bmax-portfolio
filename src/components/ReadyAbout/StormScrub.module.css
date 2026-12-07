@@ -54,7 +54,7 @@
 
 .title {
   margin: var(--space-3) 0 0;
-  font: 700 clamp(24px, 3.6vw, 40px) / 1.15 var(--font-mono-display);
+  font: 700 var(--text-3xl) / 1.15 var(--font-mono-display);
   letter-spacing: var(--tracking-tight);
   text-shadow: 0 2px 14px var(--ra-media-scrim);
   text-wrap: balance;
@@ -133,7 +133,7 @@
 
   .title {
     text-shadow: none;
-    font-size: clamp(22px, 2.6vw, 28px);
+    font-size: var(--text-2xl);
   }
 
   .stage,

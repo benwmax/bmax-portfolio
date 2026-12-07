@@ -99,5 +99,5 @@
 }
 .layer :global(.dimt) {
   fill: var(--ra-plan-dim);
-  font: 12px var(--font-mono-ui);
+  font: var(--text-sm) var(--font-mono-ui);
 }
