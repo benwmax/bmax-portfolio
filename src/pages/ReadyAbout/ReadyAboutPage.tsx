@@ -18,6 +18,7 @@
 // exist the hero shows its poster (s01.jpg). Dropping the files in is the
 // whole swap — no code change.
 
+import type { ReactNode } from 'react';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { PageHead } from '../../seo/PageHead';
 import { READY_ABOUT_META } from '../../seo/pageMeta';
@@ -59,42 +60,11 @@ function labelOf(svg: string) {
   return /aria-label="([^"]*)"/.exec(svg)?.[1] ?? 'Diagram';
 }
 
-function Diagram({ svg, className, explode }: { svg: string; className?: string; explode?: boolean }) {
+function Diagram({ svg, className }: { svg: string; className?: string }) {
   const open = useContext(ZoomContext);
-  const diaRef = useRef<HTMLDivElement>(null);
-  // Scroll-driven: --p runs 0 → 1 as the figure travels up the screen, and the
-  // layers (.ly) slide from a tight stack to their full spacing. Without JS or
-  // with reduced motion the CSS default (--p: 1) leaves them fully apart.
-  useEffect(() => {
-    const el = diaRef.current;
-    if (!explode || !el) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const start = vh * 0.9; // figure's top edge as it enters
-      const end = Math.max(0, (vh - r.height) / 2); // fully apart when centred
-      const p = Math.max(0, Math.min(1, (start - r.top) / Math.max(1, start - end)));
-      el.style.setProperty('--p', p.toFixed(3));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [explode]);
   return (
     <div className={styles.zoomHost}>
       <div
-        ref={diaRef}
         className={[styles.dia, className].filter(Boolean).join(' ')}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
@@ -164,6 +134,48 @@ function Lightbox({ zoom, onClose }: { zoom: Zoom | null; onClose: () => void })
         </div>
       )}
     </dialog>
+  );
+}
+
+/**
+ * Pinned scroll stage for the lake layers. The section is tall; its inner
+ * panel sticks while you scroll through it, and the scroll position is written
+ * to --s (layers separate, 0 → 1 over the first 70%) and --p (labels appear
+ * one by one, bottom layer first). No scroll-jacking: it only reads where the
+ * page is. Reduced motion: no pin, layers shown apart (CSS defaults).
+ */
+function LayerPin({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    el.dataset.live = 'true';
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const travel = r.height - window.innerHeight;
+      const p = travel > 0 ? Math.max(0, Math.min(1, -r.top / travel)) : 1;
+      el.style.setProperty('--p', p.toFixed(3));
+      el.style.setProperty('--s', Math.min(1, p / 0.7).toFixed(3));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    <div ref={ref} className={styles.pin}>
+      <div className={styles.pinStage}>{children}</div>
+    </div>
   );
 }
 
@@ -469,6 +481,7 @@ export function ReadyAboutPage() {
 
         {/* ——— 04 · THE PLACE ——— */}
         <section className={styles.ch} id="place" aria-labelledby="place-h">
+          <LayerPin>
           <div className={`${styles.wrap} ${styles.split}`}>
             <div>
               <div className={styles.crumb}>04 · The place</div>
@@ -490,9 +503,12 @@ export function ReadyAboutPage() {
               tabLabel="ready-about · data layers"
               caption="Fig. 03 — Four public data layers make one lake, each on the same 15 m grid. Sources: USGS, TWDB, © OpenStreetMap contributors."
             >
-              <Diagram svg={lakeSvg} className={styles.diaFit} explode />
+              <Diagram svg={lakeSvg} className={styles.diaFit} />
             </ImageCaption>
-            <div className={styles.spanAll}>
+          </div>
+          </LayerPin>
+          <div className={styles.wrap}>
+            <div>
               <ImageCaption
                 tabLabel="ready-about · from above"
                 caption="Fig. 03b — The result in the game, from high above the lake."

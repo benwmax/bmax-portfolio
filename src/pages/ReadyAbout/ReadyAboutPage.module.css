@@ -767,24 +767,38 @@
   min-width: 720px;
 }
 
-/* Lake layers: tight stack at --p 0, full spacing at 1 (set by scroll). */
-.dia :global(.ly) {
-  transform: translateY(calc((1 - var(--p, 1)) * var(--i) * 78px));
+/* Lake layers, pinned scroll (LayerPin). Without the live flag (no JS, or
+   reduced motion) the CSS defaults leave the layers apart with labels shown. */
+.pin[data-live='true'] {
+  height: 260vh;
+}
+
+.pin[data-live='true'] .pinStage {
+  position: sticky;
+  top: 72px;
+  min-height: calc(100svh - 72px);
+  display: flex;
+  align-items: center;
+}
+
+.pinStage > * {
+  width: 100%;
+}
+
+.pin[data-live='true'] .dia :global(.ly) {
+  transform: translateY(calc((1 - var(--s, 1)) * (var(--i) - 1.5) * 104px));
   will-change: transform;
 }
 
-.dia :global(.ly line),
-.dia :global(.ly text) {
-  opacity: clamp(0, calc((var(--p, 1) - 0.55) * 3), 1);
+.pin[data-live='true'] .dia :global(.ly line),
+.pin[data-live='true'] .dia :global(.ly text) {
+  opacity: clamp(0, calc((var(--p, 1) - 0.3 - var(--i) * 0.15) * 8), 1);
+  transition: opacity 0.15s linear;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dia :global(.ly) {
-    transform: none;
-  }
-  .dia :global(.ly line),
-  .dia :global(.ly text) {
-    opacity: 1;
+@media (max-width: 860px) {
+  .pin[data-live='true'] {
+    height: 220vh;
   }
 }
 
