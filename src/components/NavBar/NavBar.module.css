@@ -213,3 +213,62 @@
     height: 56px;
   }
 }
+
+/* ——— Experiments dropdown (2026-12-07) ——— */
+.menuItem {
+  position: relative;
+}
+
+.menuButton {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.caret {
+  margin-left: 6px;
+  font-size: 10px;
+  transition: transform 150ms ease;
+}
+
+.menuButton[aria-expanded='true'] .caret {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm, 3px);
+  z-index: 50;
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-family: var(--font-mono-ui);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menuLink:hover,
+.menuLink.linkActive {
+  color: var(--color-green-accent);
+}
+
+.menuLink:focus-visible,
+.menuButton:focus-visible {
+  outline: 2px solid var(--color-green-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
