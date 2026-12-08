@@ -24,6 +24,9 @@ export type ImageCaptionProps = ImageCaptionBase &
     | {
         src: string;
         alt: string;
+        /** Optional responsive sources for a still (Ready About, 2026-12-07). */
+        srcSet?: string;
+        sizes?: string;
         poster?: undefined;
         children?: undefined;
         /**
@@ -40,6 +43,8 @@ export type ImageCaptionProps = ImageCaptionBase &
         /** First-frame image, shown until play. Required so a video never sits as a black box. */
         poster: string;
         onExpand?: undefined;
+        srcSet?: undefined;
+        sizes?: undefined;
         children?: undefined;
       }
     | {
@@ -54,8 +59,18 @@ export type ImageCaptionProps = ImageCaptionBase &
         alt?: undefined;
         poster?: undefined;
         onExpand?: undefined;
+        srcSet?: undefined;
+        sizes?: undefined;
       }
-    | { src?: undefined; alt?: undefined; poster?: undefined; onExpand?: undefined; children?: undefined }
+    | {
+        src?: undefined;
+        alt?: undefined;
+        poster?: undefined;
+        onExpand?: undefined;
+        srcSet?: undefined;
+        sizes?: undefined;
+        children?: undefined;
+      }
   );
 
 export function ImageCaption({
@@ -63,6 +78,8 @@ export function ImageCaption({
   caption,
   src,
   alt = '',
+  srcSet,
+  sizes,
   poster,
   onExpand,
   fit = 'cover',
@@ -100,7 +117,7 @@ export function ImageCaption({
   } else if (onExpand) {
     media = (
       <button type="button" className={styles.expand} onClick={onExpand} aria-haspopup="dialog">
-        <img src={src} alt={alt} className={mediaClass} decoding="async" />
+        <img src={src} srcSet={srcSet} sizes={sizes} alt={alt} className={mediaClass} decoding="async" />
         <span className="sr-only">(enlarge)</span>
         <span className={styles.expandHint} aria-hidden="true">
           ⤢
@@ -108,7 +125,7 @@ export function ImageCaption({
       </button>
     );
   } else {
-    media = <img src={src} alt={alt} className={mediaClass} decoding="async" />;
+    media = <img src={src} srcSet={srcSet} sizes={sizes} alt={alt} className={mediaClass} decoding="async" />;
   }
 
   return (
