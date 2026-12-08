@@ -58,6 +58,21 @@
   accent-color: var(--color-green-accent);
 }
 
+.bar {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border-subtle);
+  overflow: hidden;
+}
+
+.bar > span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-green-accent);
+  transform-origin: left center;
+}
+
 .range:focus-visible {
   outline: 2px solid var(--color-green-accent);
   outline-offset: 3px;

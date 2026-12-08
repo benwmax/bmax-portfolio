@@ -156,8 +156,17 @@ function Lightbox({ zoom, onClose }: { zoom: Zoom | null; onClose: () => void })
  * one by one, bottom layer first). No scroll-jacking: it only reads where the
  * page is. Reduced motion: no pin, layers shown apart (CSS defaults).
  */
-function LayerPin({ children }: { children: ReactNode }) {
+function LayerPin({
+  children,
+  onProgress,
+}: {
+  children: ReactNode;
+  /** Also report progress (0–1) to React, for pieces CSS can't drive. */
+  onProgress?: (p: number) => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
+  const report = useRef(onProgress);
+  report.current = onProgress;
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -171,6 +180,7 @@ function LayerPin({ children }: { children: ReactNode }) {
       const p = travel > 0 ? Math.max(0, Math.min(1, -r.top / travel)) : 1;
       el.style.setProperty('--p', p.toFixed(3));
       el.style.setProperty('--s', Math.min(1, p / 0.7).toFixed(3));
+      report.current?.(Math.round(p * 500) / 500);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(measure);
@@ -306,6 +316,8 @@ const BIRD_RULES = [
 
 export function ReadyAboutPage() {
   const [zoom, setZoom] = useState<Zoom | null>(null);
+  // Boats peel progress from its pinned scroll; null = slider (reduced motion, no JS yet).
+  const [peel, setPeel] = useState<number | null>(null);
   const openZoom = useCallback((z: Zoom) => setZoom(z), []);
   return (
     <ZoomContext.Provider value={openZoom}>
@@ -708,6 +720,7 @@ export function ReadyAboutPage() {
 
         {/* ——— 08 · BOATS ——— */}
         <section className={styles.ch} id="boats" aria-labelledby="boats-h">
+          <LayerPin onProgress={setPeel}>
           <div className={`${styles.wrap} ${styles.split}`}>
             <div>
               <div className={styles.crumb}>08 · Boats</div>
@@ -726,9 +739,10 @@ export function ReadyAboutPage() {
             </div>
             <ImageCaption
               tabLabel="ready-about · keelboat layers"
-              caption="Fig. 06 — Drag to peel back the layers: one frame of the keelboat rendered three ways, over the drawn plan. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing."
+              caption={`Fig. 06 — ${peel === null ? 'Drag' : 'Scroll'} to peel back the layers: one frame of the keelboat rendered three ways, over the drawn plan. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing.`}
             >
               <LayerPeel
+                progress={peel}
                 ariaLabel="Peel back the layers: final, light, wireframe, plan"
                 layers={[
                   {
@@ -769,6 +783,7 @@ export function ReadyAboutPage() {
               />
             </ImageCaption>
           </div>
+          </LayerPin>
         </section>
 
         {/* ——— 09 · SHAPING THE GAME ——— */}
