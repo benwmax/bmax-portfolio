@@ -875,3 +875,23 @@
   color: var(--color-text-secondary, inherit);
   font: 400 var(--text-sm) / 1.5 var(--font-mono-ui);
 }
+
+/* Map layers: near full width (Ben, 2026-12-07). The text keeps a narrow
+   column; the drawing takes the rest, capped so the pinned stage still fits
+   the screen. */
+.wide {
+  max-width: min(100%, 1760px);
+  padding-left: max(clamp(16px, 3vw, 48px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 3vw, 48px), env(safe-area-inset-right, 0px));
+  grid-template-columns: minmax(260px, 3fr) minmax(0, 9fr);
+}
+
+.wide :global(svg) {
+  max-height: calc(100svh - 72px - 150px);
+}
+
+@media (max-width: 860px) {
+  .wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -489,7 +489,7 @@ export function ReadyAboutPage() {
         {/* ——— 04 · THE PLACE ——— */}
         <section className={styles.ch} id="place" aria-labelledby="place-h">
           <LayerPin>
-          <div className={`${styles.wrap} ${styles.split}`}>
+          <div className={`${styles.wrap} ${styles.split} ${styles.wide}`}>
             <div>
               <div className={styles.crumb}>04 · The place</div>
               <h2 className={styles.h2} id="place-h">
