@@ -54,11 +54,28 @@ const MEDIA = '/ready-about';
  */
 const FULL = [1280, 1920, 2560, 3840];
 const FRAMED = [800, 1280, 1920, 2560];
+// Masters narrower than 4K: the files at the larger names are native-size
+// copies, so the srcset lists only real widths (PC export, 2026-12-07).
+const NATIVE: Record<string, number> = {
+  s09: 1200,
+  s14: 1920,
+  'pelicans-raft': 1920,
+  'pelicans-run': 1920,
+  'pelicans-air': 1920,
+};
 function rs(name: string, widths: number[] = FRAMED) {
+  const max = NATIVE[name] ?? Infinity;
+  // Keep each size below the master's width, plus the first one at or above
+  // it, labelled with the width it really has.
+  const cut = widths.findIndex((w) => w >= max);
+  const used = (cut === -1 ? widths : widths.slice(0, cut + 1)).map((w) => ({
+    file: `${MEDIA}/${name}-${w}.webp`,
+    w: Math.min(w, max),
+  }));
   return {
-    src: `${MEDIA}/${name}-${widths[1]}.webp`,
-    srcSet: widths.map((w) => `${MEDIA}/${name}-${w}.webp ${w}w`).join(', '),
-    big: `${MEDIA}/${name}-${widths[widths.length - 1]}.webp`,
+    src: used[Math.min(1, used.length - 1)].file,
+    srcSet: used.map((u) => `${u.file} ${u.w}w`).join(', '),
+    big: used[used.length - 1].file,
   };
 }
 const SIZES_FULL = '100vw';
@@ -112,9 +129,19 @@ function Diagram({
 }
 
 /** A still that opens larger. The button covers the image; the alt text stays on the img. */
-function ZoomImg({ name, alt, caption }: { name: string; alt: string; caption?: string }) {
+function ZoomImg({
+  name,
+  alt,
+  caption,
+  widths,
+}: {
+  name: string;
+  alt: string;
+  caption?: string;
+  widths?: number[];
+}) {
   const open = useContext(ZoomContext);
-  const img = rs(name);
+  const img = rs(name, widths);
   return (
     <>
       <img
@@ -335,9 +362,9 @@ const FRIGATE = [
     cap: 'From the helm',
   },
   {
-    src: 'frigate-scale',
-    alt: 'The frigate passing the keelboat, which looks tiny beside her hull.',
-    cap: 'Beside the keelboat',
+    src: 'frigate-bow',
+    alt: 'The frigate seen bow-on from low on the water, her sails stacked above the hull.',
+    cap: 'Bow on',
   },
 ];
 
@@ -496,11 +523,11 @@ export function ReadyAboutPage() {
             <ul className={styles.refs} aria-label="Game frames from three reference scenes">
               {[
                 { src: 's14', alt: 'The keelboat sailing away from the camera under fair-weather cumulus, its wake trailing.' },
-                { src: 's19', alt: 'The keelboat close-hauled under a grey, rain-heavy sky.' },
+                { src: 'p3-realday-first', widths: FULL, alt: 'The keelboat off the club shore under a darkening, rain-heavy sky.' },
                 { src: 's09', alt: "The keelboat's foredeck and mast from the cockpit, the lake shore beyond." },
               ].map((r) => (
                 <li key={r.src} className={styles.ref}>
-                  <ZoomImg name={r.src} alt={r.alt} />
+                  <ZoomImg name={r.src} alt={r.alt} widths={'widths' in r ? r.widths : undefined} />
                   <span className={styles.chip} aria-hidden="true">
                     Game
                   </span>
@@ -838,7 +865,7 @@ export function ReadyAboutPage() {
             <div className={styles.spanAll}>
               <ImageCaption
                 tabLabel="ready-about · the frigate"
-                caption="Fig. 06b — The 1797 frigate, the biggest boat in the game: under sail, from the helm, and beside the keelboat for scale."
+                caption="Fig. 06b — The 1797 frigate, the biggest boat in the game: under sail, from the helm, and bow-on."
               >
                 <ul className={styles.strip} aria-label="The frigate in three stills">
                   {FRIGATE.map((s) => (
