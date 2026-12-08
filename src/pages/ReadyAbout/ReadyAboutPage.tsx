@@ -322,8 +322,8 @@ export function ReadyAboutPage() {
               <span className="sr-only">: Sailing</span>
             </p>
             <p className={styles.heroLine}>
-              A realistic sailing simulator on a real Texas lake. One designer, directing AI
-              agents, in nine weeks.
+              A realistic sailing simulator on real Texas water, from Lake Ray Hubbard to
+              Galveston Bay. One designer, directing AI agents, in nine weeks.
             </p>
             <div className={`${styles.btns} ${styles.heroBtns}`}>
               <Button variant="primary" href="#brief">
@@ -343,7 +343,7 @@ export function ReadyAboutPage() {
               number=""
               dateRange="2026"
               crumb="Ready About · how it was built"
-              title="Building a sailing sim that teaches what my instructor teaches, without a studio."
+              title="Real wind. Real water. Real places. A sailing game that sails like the real thing."
               subtitle="I'm learning to sail on Lake Ray Hubbard. I wanted a game with the same water, wind and boat, checked against reality. I had no game team, so I ran an experiment: could I direct AI agents to build it?"
               meta={[
                 { label: 'Role', value: 'Director, designer, tester' },
