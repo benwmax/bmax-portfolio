@@ -95,7 +95,16 @@ function labelOf(svg: string) {
   return /aria-label="([^"]*)"/.exec(svg)?.[1] ?? 'Diagram';
 }
 
-function Diagram({ svg, className }: { svg: string; className?: string }) {
+function Diagram({
+  svg,
+  className,
+  noZoom,
+}: {
+  svg: string;
+  className?: string;
+  /** No enlarge button (the physics pair, Ben 2026-12-07). */
+  noZoom?: boolean;
+}) {
   const open = useContext(ZoomContext);
   return (
     <div className={styles.zoomHost}>
@@ -103,15 +112,17 @@ function Diagram({ svg, className }: { svg: string; className?: string }) {
         className={[styles.dia, className].filter(Boolean).join(' ')}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
-      <button
-        type="button"
-        className={styles.zoomCorner}
-        onClick={() => open({ kind: 'svg', html: svg, alt: labelOf(svg) })}
-        aria-haspopup="dialog"
-        aria-label="Enlarge diagram"
-      >
-        <span aria-hidden="true">⤢</span>
-      </button>
+      {!noZoom && (
+        <button
+          type="button"
+          className={styles.zoomCorner}
+          onClick={() => open({ kind: 'svg', html: svg, alt: labelOf(svg) })}
+          aria-haspopup="dialog"
+          aria-label="Enlarge diagram"
+        >
+          <span aria-hidden="true">⤢</span>
+        </button>
+      )}
     </div>
   );
 }
@@ -564,13 +575,13 @@ export function ReadyAboutPage() {
                 tabLabel="ready-about · forces"
                 caption="Fig. 02 — Forces on a close-hauled boat: the sail's lift splits into a little drive and a lot of heel, and the keel pushes back."
               >
-                <Diagram svg={physicsSvg} className={styles.diaFit} />
+                <Diagram svg={physicsSvg} className={styles.diaFit} noZoom />
               </ImageCaption>
               <ImageCaption
                 tabLabel="ready-about · polar"
                 caption="Fig. 02b — Speed at each wind angle in 6, 10 and 15 knots, game (solid) over measured (dashed). Largest gap: 8%, dead downwind in 15 knots."
               >
-                <Diagram svg={polarSvg} className={`${styles.diaFit} ${styles.polar}`} />
+                <Diagram svg={polarSvg} className={`${styles.diaFit} ${styles.polar}`} noZoom />
               </ImageCaption>
             </div>
             <Details summary="Go deeper: where the numbers come from">
