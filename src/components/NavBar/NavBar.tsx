@@ -97,6 +97,23 @@ function ExperimentsMenu({ pathname }: { pathname: string }) {
             </Link>
           </li>
         ))}
+        {/* Phones only: the Design system link moves in here, because the
+            row can't fit it next to Experiments and the theme toggle. */}
+        <li className={styles.menuPhoneOnly}>
+          <a
+            href={DESIGN_SYSTEM_URL}
+            className={styles.menuLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+          >
+            Design system
+            <span className={styles.external} aria-hidden="true">
+              ↗
+            </span>
+            <span className="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
       </ul>
     </li>
   );
@@ -149,7 +166,7 @@ export function NavBar({ activePath, className = '' }: NavBarProps) {
                 </li>
               );
             })}
-            <li>
+            <li className={styles.rowSystem}>
               <a
                 href={DESIGN_SYSTEM_URL}
                 className={styles.link}

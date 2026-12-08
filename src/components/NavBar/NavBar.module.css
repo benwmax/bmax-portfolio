@@ -272,3 +272,22 @@
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+/* Phones (≤ 480px): with Experiments added the row ran 30–56px past the edge
+   and pushed the theme toggle off screen, so the Design system link moves
+   into the Experiments dropdown there. */
+.menuPhoneOnly {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .rowSystem {
+    display: none;
+  }
+  .menuPhoneOnly {
+    display: block;
+    border-top: 1px solid var(--color-border-subtle);
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+}
