@@ -166,7 +166,10 @@ function LayerPin({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const report = useRef(onProgress);
-  report.current = onProgress;
+  // Kept fresh in an effect (not during render); runs before the scroll effect below.
+  useEffect(() => {
+    report.current = onProgress;
+  }, [onProgress]);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
