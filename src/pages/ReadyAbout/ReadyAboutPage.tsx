@@ -1067,7 +1067,7 @@ export function ReadyAboutPage() {
             </ImageCaption>
             <ImageCaption
               tabLabel="ready-about · then and now"
-              caption="Fig. 07b — The same shot from the shore, seven weeks apart."
+              caption="Fig. 07b — The same shot from the shore, seven weeks apart. The water now reflects the boat and shore, blocky clouds became soft ones, and a lawn of identical trees became reeds, a beach and a lit boathouse."
             >
               <ul className={`${styles.strip} ${styles.strip2}`} aria-label="The same shot on 18 October and 6 December">
                 {PAIR.map((s) => (
