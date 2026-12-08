@@ -834,7 +834,7 @@ export function ReadyAboutPage() {
             <WildVideo
               src={`${MEDIA}/pelicans-lift.mp4`}
               poster={rs('pelicans-air', FULL).src}
-              label="A raft of 24 white pelicans runs across the water, lifts off as a keelboat closes in, and flies away low along the bridge."
+              label="A raft of 24 white pelicans runs across the water, lifts off and flies away low along the bridge while a keelboat sails past."
             />
             <figcaption className={`${styles.wrap} ${styles.bleedCap}`}>
               Fig. 05 — 24 white pelicans on Lake Ray Hubbard, morning light. The video plays on its
@@ -849,7 +849,7 @@ export function ReadyAboutPage() {
               <ul className={styles.strip} aria-label="The lift-off in three stills">
                 {[
                   { src: 'pelicans-raft', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
-                  { src: 'pelicans-run', alt: 'The first pelicans run along the water and open their wings.', cap: 'The boat comes inside 80 m' },
+                  { src: 'pelicans-run', alt: 'The first pelicans run along the water and open their wings.', cap: 'Lift-off' },
                   { src: 'pelicans-air', alt: 'The flock flies away low over the water, along the bridge.', cap: 'Up and away' },
                 ].map((s) => (
                   <li key={s.src}>
