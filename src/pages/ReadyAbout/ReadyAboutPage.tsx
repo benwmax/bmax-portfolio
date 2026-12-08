@@ -837,7 +837,7 @@ export function ReadyAboutPage() {
           <div className={styles.wrap}>
             <div className={styles.crumb}>10 · Nine weeks</div>
             <h2 className={styles.h2} id="timeline-h">
-              Two days to a playable sim. Eight&nbsp;weeks of decisions to make it good.
+              Two days to a playable&nbsp;sim. Eight&nbsp;weeks of decisions to make it good.
             </h2>
             <p className={styles.lede}>
               Agents made it fast to build a lot. The real work was choosing what to cut, what to
