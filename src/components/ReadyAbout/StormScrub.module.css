@@ -54,7 +54,8 @@
 
 .title {
   margin: var(--space-3) 0 0;
-  font: 700 var(--text-3xl) / 1.15 var(--font-mono-display);
+  /* Same size as the page's section headings (--ra-heading on the page wrapper). */
+  font: 700 var(--ra-heading, var(--text-3xl)) / 1.15 var(--font-mono-display);
   letter-spacing: var(--tracking-tight);
   text-shadow: 0 2px 14px var(--ra-media-scrim);
   text-wrap: balance;
@@ -133,7 +134,7 @@
 
   .title {
     text-shadow: none;
-    font-size: var(--text-2xl);
+    font-size: var(--ra-heading, var(--text-2xl));
   }
 
   .stage,

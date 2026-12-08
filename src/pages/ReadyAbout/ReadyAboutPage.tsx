@@ -371,7 +371,7 @@ export function ReadyAboutPage() {
           <div className={styles.wrap}>
             <div className={styles.crumb}>01 · Studio of one</div>
             <h2 className={styles.h2} id="studio-h">
-              A studio of one: I directed, AI agents built.
+              A studio of one: I&nbsp;directed, AI agents built.
             </h2>
             <p className={styles.lede}>
               Claude agents wrote the code, the 3D models and the tests, across a Mac for physics
@@ -822,7 +822,7 @@ export function ReadyAboutPage() {
           <div className={styles.wrap}>
             <div className={styles.crumb}>10 · Nine weeks</div>
             <h2 className={styles.h2} id="timeline-h">
-              Two days to a playable sim. Eight weeks of decisions to make it good.
+              Two days to a playable sim. Eight&nbsp;weeks of decisions to make it good.
             </h2>
             <p className={styles.lede}>
               Agents made it fast to build a lot. The real work was choosing what to cut, what to
