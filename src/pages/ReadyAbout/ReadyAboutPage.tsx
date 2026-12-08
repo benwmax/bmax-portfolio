@@ -20,6 +20,7 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { scrollToId } from '../../components/ReadyAbout/scrollTo';
 import { PageHead } from '../../seo/PageHead';
 import { READY_ABOUT_META } from '../../seo/pageMeta';
 import { NavBar } from '../../components/NavBar';
@@ -337,7 +338,7 @@ export function ReadyAboutPage() {
               Galveston Bay. One designer, directing AI agents, in nine weeks.
             </p>
             <div className={`${styles.btns} ${styles.heroBtns}`}>
-              <Button variant="primary" href="#brief">
+              <Button variant="primary" onClick={() => scrollToId('brief')}>
                 How it was built ↓
               </Button>
               <Button variant="secondary" href={REPO_URL}>
