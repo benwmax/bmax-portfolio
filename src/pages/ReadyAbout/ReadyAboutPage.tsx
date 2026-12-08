@@ -743,11 +743,12 @@ export function ReadyAboutPage() {
             <div className={styles.peelFit}>
             <ImageCaption
               tabLabel="ready-about · keelboat layers"
-              caption={`Fig. 06 — ${peel === null ? 'Drag' : 'Scroll'} to peel back the layers: one frame of the keelboat rendered three ways, over the drawn plan. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing.`}
+              caption={`Fig. 06 — ${peel === null ? 'Drag' : 'Scroll'} to build the boat up: the drawn plan, then one frame of the keelboat rendered three ways. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing.`}
             >
               <LayerPeel
                 progress={peel}
-                ariaLabel="Peel back the layers: final, light, wireframe, plan"
+                ariaLabel="Build up the layers: plan, wireframe, light, final"
+                // Listed final-first, shown plan-first: the scroll builds the boat up (Bean, 2026-12-07).
                 layers={[
                   {
                     label: 'Final',
@@ -783,7 +784,7 @@ export function ReadyAboutPage() {
                     label: 'Plan',
                     node: <span className={styles.plan} dangerouslySetInnerHTML={{ __html: planSvg }} />,
                   },
-                ]}
+                ].reverse()}
               />
             </ImageCaption>
             </div>
