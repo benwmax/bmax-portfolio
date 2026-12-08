@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import styles from './HeroReel.module.css';
+import { scrollToId } from './scrollTo';
 
 export interface HeroReelProps {
   /** Still shown first, and the whole time if the video can't load. */
@@ -70,9 +71,7 @@ export function HeroReel({ poster, posterSrcSet, alt, sources, cueTarget, childr
   };
 
   const scrollOn = () => {
-    document
-      .getElementById(cueTarget)
-      ?.scrollIntoView({ behavior: prefersStill() ? 'auto' : 'smooth' });
+    scrollToId(cueTarget);
   };
 
   return (
