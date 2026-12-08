@@ -398,7 +398,7 @@ export function ReadyAboutPage() {
               tabLabel="ready-about · studio map"
               caption="Fig. 01 — Every task gets its own agent. Work reaches the game only through automated gates and my approval; testers' reports come back each morning."
             >
-              <Diagram svg={studioSvg} />
+              <Diagram svg={studioSvg} noZoom />
             </ImageCaption>
 
             <h3 className={styles.sub}>A day in the studio · Wed 18 Nov</h3>
