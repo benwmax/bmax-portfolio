@@ -457,8 +457,6 @@ export function ReadyAboutPage() {
                 { label: 'Role', value: 'Director, designer, tester' },
                 { label: 'Team', value: 'Me + Claude agents' },
                 { label: 'Timeline', value: 'Oct 11 – Dec 18, 2026' },
-                { label: 'Speed vs the real keelboat', value: '30/30 within 10%', accent: true },
-                { label: 'Automated tests', value: '572', accent: true },
               ]}
             />
           </div>
