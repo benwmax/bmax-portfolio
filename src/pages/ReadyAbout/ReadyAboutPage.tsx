@@ -965,6 +965,10 @@ export function ReadyAboutPage() {
                 ]}
               />
             </ImageCaption>
+          </div>
+          </LayerPin>
+          {/* Below the pinned peel, so the sticky stage stays one screen tall. */}
+          <div className={`${styles.wrap} ${styles.split}`}>
             <div className={styles.spanAll}>
               <ImageCaption
                 tabLabel="ready-about · the frigate"
@@ -983,7 +987,6 @@ export function ReadyAboutPage() {
               </ImageCaption>
             </div>
           </div>
-          </LayerPin>
         </section>
 
         {/* ——— 09 · SHAPING THE GAME ——— */}
