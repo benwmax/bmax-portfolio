@@ -59,9 +59,9 @@ const FRAMED = [800, 1280, 1920, 2560];
 const NATIVE: Record<string, number> = {
   s09: 1200,
   s14: 1920,
-  'pelicans-raft': 1920,
-  'pelicans-run': 1920,
-  'pelicans-air': 1920,
+  'pelicans-raft': 2560,
+  'pelicans-run': 2560,
+  'pelicans-air': 2560,
 };
 function rs(name: string, widths: number[] = FRAMED) {
   const max = NATIVE[name] ?? Infinity;
@@ -834,10 +834,10 @@ export function ReadyAboutPage() {
             <WildVideo
               src={`${MEDIA}/pelicans-lift.mp4`}
               poster={rs('pelicans-air', FULL).src}
-              label="A raft of 24 white pelicans runs across the water and takes off as a keelboat sails toward them."
+              label="A raft of 24 white pelicans runs across the water, lifts off as a keelboat closes in, and flies away low along the bridge."
             />
             <figcaption className={`${styles.wrap} ${styles.bleedCap}`}>
-              Fig. 05 — 24 white pelicans on Lake Ray Hubbard, late November. The video plays on its
+              Fig. 05 — 24 white pelicans on Lake Ray Hubbard, morning light. The video plays on its
               own as you reach it, muted, and pauses when you scroll away.
             </figcaption>
           </figure>
@@ -850,7 +850,7 @@ export function ReadyAboutPage() {
                 {[
                   { src: 'pelicans-raft', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
                   { src: 'pelicans-run', alt: 'The first pelicans run along the water and open their wings.', cap: 'The boat comes inside 80 m' },
-                  { src: 'pelicans-air', alt: 'The flock flies low over the water toward the camera.', cap: 'Up and away' },
+                  { src: 'pelicans-air', alt: 'The flock flies away low over the water, along the bridge.', cap: 'Up and away' },
                 ].map((s) => (
                   <li key={s.src}>
                     <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
