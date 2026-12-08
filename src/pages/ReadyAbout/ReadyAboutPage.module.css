@@ -2,6 +2,9 @@
    face and space is a token. Component looks live in the components. */
 
 .wrapper {
+  /* Section headings one step up from --text-2xl (Bean, 2026-12-07):
+     28px at 360 wide to 40px at 1440, between the 2xl and 3xl tokens. */
+  --ra-heading: clamp(1.75rem, 1.5rem + 1.111vw, 2.5rem);
   min-height: 100vh;
   background-color: var(--color-bg-page);
   background-image: var(--dot-grid);
@@ -96,7 +99,7 @@
   /* Was 30ch: Space Mono runs wide, so one-sentence headings broke early.
      Fluid type scale, 2026-12-07 (decisions.md). */
   max-width: 36ch;
-  font: 700 var(--text-2xl) / 1.2 var(--font-mono-display);
+  font: 700 var(--ra-heading) / 1.18 var(--font-mono-display);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
@@ -578,7 +581,7 @@
 .closeHeading {
   margin: 56px 0 var(--space-5);
   max-width: 36ch;
-  font: 700 var(--text-2xl) / 1.2 var(--font-mono-display);
+  font: 700 var(--ra-heading) / 1.18 var(--font-mono-display);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
