@@ -6,6 +6,8 @@ import { scrollToId } from './scrollTo';
 export interface HeroReelProps {
   /** Still shown first, and the whole time if the video can't load. */
   poster: string;
+  /** Optional responsive sources for the poster image. */
+  posterSrcSet?: string;
   /** What the footage shows, for screen readers. */
   alt: string;
   /** Video sources, best first — e.g. WebM then MP4. */
@@ -39,7 +41,7 @@ function prefersStill(): boolean {
  * - The pause control is 44px and keyboard reachable (WCAG 2.2.2 for motion
  *   over five seconds).
  */
-export function HeroReel({ poster, alt, sources, cueTarget, children }: HeroReelProps) {
+export function HeroReel({ poster, posterSrcSet, alt, sources, cueTarget, children }: HeroReelProps) {
   const video = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -74,7 +76,14 @@ export function HeroReel({ poster, alt, sources, cueTarget, children }: HeroReel
 
   return (
     <section className={styles.hero} aria-label="Ready About: Sailing">
-      <img className={styles.media} src={poster} alt={alt} fetchPriority="high" />
+      <img
+        className={styles.media}
+        src={poster}
+        srcSet={posterSrcSet}
+        sizes="100vw"
+        alt={alt}
+        fetchPriority="high"
+      />
       <video
         ref={video}
         className={[styles.media, ready ? styles.videoReady : styles.videoHidden].join(' ')}
