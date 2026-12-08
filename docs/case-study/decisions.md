@@ -1606,6 +1606,15 @@ against WCAG AA, tech debt criteria, and mobile readiness. Four decisions made:
   is now in ems so "CURRENT SITE" stays on one line. Verified at 360, 390, 1440, and 2560px:
   no horizontal overflow on any route. The unrouted archive pages (`HomePage`,
   `CaseStudyPage`, explorations) keep their old pixel sizes.
-- Open question: The Ready About branch has its own heading caps (`.h2` at 30ch and the footer
+- Open question (fixed on the Ready About branch, 2026-12-07): The Ready About branch has its own heading caps (`.h2` at 30ch and the footer
   heading at 20ch in `ReadyAboutPage.module.css`) that break early in the same way. Fix them on
   that branch. Its hero uses `CaseStudyHero`, so the hero gets this fix when the branch merges.
+
+## 2026-12-07 — "Experiments" dropdown in the main nav (Ben)
+- Decision: (Ben) The nav gets an "Experiments" item before About, with a dropdown that lists
+  side projects. Ready About: Sailing is the first entry. The heading-cap open question above is
+  fixed on the Ready About branch (`.h2` 36ch, footer heading 28ch, both balanced).
+- How: a disclosure button (`aria-expanded`, `aria-controls`) over a plain list of links, not
+  an ARIA menu, so Tab moves through it as normal. Escape, a click outside or focus leaving
+  closes it. The visible label shortens to "Exp" at 640px and below, like "System", because
+  the row was already full at 360px; the accessible name stays "Experiments".
