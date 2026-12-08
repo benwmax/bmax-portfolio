@@ -371,6 +371,30 @@ const FRIGATE = [
   },
 ];
 
+const COAST = [
+  {
+    src: 'galveston-channel',
+    alt: 'The Houston Ship Channel in the game, a line of red and green buoys leading away across Galveston Bay.',
+    cap: 'The ship channel',
+  },
+  {
+    src: 'galveston-above',
+    alt: 'Galveston Bay in the game from high above: the island, the jetties and the bay beyond.',
+    cap: 'From above',
+  },
+  {
+    src: 'galveston-marker',
+    alt: 'A sailboat rounding a channel marker in Galveston Bay, other boats in the distance.',
+    cap: 'At a marker',
+  },
+];
+
+const LIGHTS = [
+  { code: 'Fl G 4s', what: 'One green flash every 4 seconds: a starboard-side channel buoy.', color: 'var(--ra-light-green, #3ad17a)', anim: 'flG4' },
+  { code: 'Fl R 2.5s', what: 'One red flash every 2.5 seconds: a port-side channel buoy.', color: 'var(--ra-light-red, #ff5a4f)', anim: 'flR25' },
+  { code: 'Q W', what: 'Quick white flashes, about one a second: a hazard or a turn.', color: 'var(--ra-light-white, #f4f1e6)', anim: 'qW' },
+] as const;
+
 const BIRD_RULES = [
   { when: 'Rain', what: 'Half as many birds, a quarter in heavy rain. Swallows stay down.' },
   { when: 'Wind over 20 kn', what: 'Fewer birds, down to a quarter by 35 kn.' },
@@ -590,12 +614,12 @@ export function ReadyAboutPage() {
             <div>
               <div className={styles.crumb}>04 · The place</div>
               <h2 className={styles.h2} id="place-h">
-                A real lake, rebuilt from public data.
+                Real places, rebuilt from public data.
               </h2>
               <p className={styles.lede}>
-                Shoreline, depths, trees, docks and bridges come from government surveys and
-                OpenStreetMap, on one map centred on my sailing club. The shallows in the game are
-                the real shallows.
+                It starts on my lake. Shoreline, depths, trees, docks and bridges come from
+                government surveys and OpenStreetMap, on one map centred on my sailing club. The
+                shallows in the game are the real shallows.
               </p>
               <Details summary="Go deeper: one map for everything">
                 Every source is projected to transverse Mercator with its origin at Lakeside Yacht
@@ -642,6 +666,82 @@ export function ReadyAboutPage() {
                 }
               />
             </div>
+          </div>
+          <div className={styles.wrap}>
+            <h3 className={styles.h3}>Then the coast: Galveston Bay and the Gulf.</h3>
+            <p className={styles.lede}>
+              The bay is built the same way, from NOAA's own charts. Every buoy and beacon sits
+              where the chart puts it, lit ones flash their charted rhythm, and the water rises,
+              falls and flows on NOAA's tide predictions. Past the jetties, the open Gulf is where
+              the frigate sails.
+            </p>
+            <StatGrid cols={3}>
+              <StatBlock
+                value="733"
+                label="Buoys and beacons in the bay"
+                body="From 31 NOAA electronic chart cells. 266 of them are lit."
+              />
+              <StatBlock
+                value="5"
+                label="NOAA tide stations"
+                body="Harmonic predictions, Pier 21 to Morgans Point: the water level follows the real schedule."
+              />
+              <StatBlock
+                value="1"
+                label="NOAA current station"
+                body="Bolivar Roads. Its flood and ebb are spread across the bay and push the boat."
+              />
+              <StatBlock
+                value="44 × 48 km"
+                label="Galveston Bay, 10 m grid"
+                body="USGS elevation turned to chart depth, plus OpenStreetMap piers, marinas and buildings."
+              />
+              <StatBlock
+                value="83 × 66 km"
+                label="The Gulf passage, 50 m grid"
+                body="Out past the jetties to San Luis Pass and Freeport: 380 more navaids, 175 lit."
+              />
+              <StatBlock
+                value="55"
+                label="NOAA chart cells"
+                body="Depths, channels, bridges and docks, from the same charts sailors navigate by."
+              />
+            </StatGrid>
+            <ImageCaption
+              tabLabel="ready-about · galveston bay"
+              caption="Fig. 03c — Galveston Bay in the game: the ship channel's buoys, the bay from above, and a boat rounding a marker."
+            >
+              <ul className={styles.strip} aria-label="Galveston Bay in three stills">
+                {COAST.map((s) => (
+                  <li key={s.src}>
+                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
+                    <span className={styles.chip} aria-hidden="true">
+                      {s.cap}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </ImageCaption>
+            <ImageCaption
+              tabLabel="ready-about · chart lights"
+              caption="Fig. 03d — Three light rhythms written the way a chart writes them, flashing in real time. The game draws each lit buoy this way."
+            >
+              <ul className={styles.lights} aria-label="Three example light rhythms">
+                {LIGHTS.map((l) => (
+                  <li key={l.code}>
+                    <span className={`${styles.lamp} ${styles[l.anim]}`} style={{ '--lamp': l.color } as CSSProperties} aria-hidden="true" />
+                    <b>{l.code}</b>
+                    <span>{l.what}</span>
+                  </li>
+                ))}
+              </ul>
+            </ImageCaption>
+            <Details summary="Go deeper: the coast's data">
+              Chart cells are NOAA ENCs (S-57), read for depth areas, soundings, channels, bridges,
+              docks and navaids. Tides use NOAA CO-OPS harmonic constants with nodal corrections,
+              weighted between stations by distance, and the game checks itself against NOAA's
+              own predictions. Land is USGS 3DEP, moved from NAVD88 to chart datum (MLLW).
+            </Details>
           </div>
         </section>
 
