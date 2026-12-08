@@ -59,6 +59,8 @@ const FRAMED = [800, 1280, 1920, 2560];
 const NATIVE: Record<string, number> = {
   s09: 1200,
   s14: 1920,
+  'pair-oct18': 1920,
+  'pair-dec7': 1920,
   'pelicans-raft': 1920,
   'pelicans-run': 1920,
   'pelicans-air': 1920,
@@ -368,6 +370,19 @@ const FRIGATE = [
     src: 'frigate-bow',
     alt: 'The frigate seen bow-on from low on the water, her sails stacked above the hull.',
     cap: 'Bow on',
+  },
+];
+
+const PAIR = [
+  {
+    src: 'pair-oct18',
+    alt: 'The keelboat seen side-on from the shore, 400 m off, in the game on 18 October.',
+    cap: '18 Oct',
+  },
+  {
+    src: 'pair-dec7',
+    alt: 'The same shot, same pose, in the game on 6 December.',
+    cap: '6 Dec',
   },
 ];
 
@@ -1049,6 +1064,21 @@ export function ReadyAboutPage() {
               caption="Fig. 07 — Decisions, 11 Oct to 18 Dec 2026. The amber band is the freeze before the first release."
             >
               <Diagram svg={timelineSvg} />
+            </ImageCaption>
+            <ImageCaption
+              tabLabel="ready-about · then and now"
+              caption="Fig. 07b — The same shot from the shore, seven weeks apart."
+            >
+              <ul className={`${styles.strip} ${styles.strip2}`} aria-label="The same shot on 18 October and 6 December">
+                {PAIR.map((s) => (
+                  <li key={s.src}>
+                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
+                    <span className={styles.chip} aria-hidden="true">
+                      {s.cap}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </ImageCaption>
           </div>
         </section>
