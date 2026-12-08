@@ -724,7 +724,7 @@ export function ReadyAboutPage() {
         {/* ——— 08 · BOATS ——— */}
         <section className={styles.ch} id="boats" aria-labelledby="boats-h">
           <LayerPin onProgress={setPeel}>
-          <div className={`${styles.wrap} ${styles.split}`}>
+          <div className={`${styles.wrap} ${styles.split} ${styles.wide}`}>
             <div>
               <div className={styles.crumb}>08 · Boats</div>
               <h2 className={styles.h2} id="boats-h">
@@ -740,6 +740,7 @@ export function ReadyAboutPage() {
                 copy to stay in the frame budget.
               </Details>
             </div>
+            <div className={styles.peelFit}>
             <ImageCaption
               tabLabel="ready-about · keelboat layers"
               caption={`Fig. 06 — ${peel === null ? 'Drag' : 'Scroll'} to peel back the layers: one frame of the keelboat rendered three ways, over the drawn plan. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing.`}
@@ -785,6 +786,7 @@ export function ReadyAboutPage() {
                 ]}
               />
             </ImageCaption>
+            </div>
           </div>
           </LayerPin>
         </section>

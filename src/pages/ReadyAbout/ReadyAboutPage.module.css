@@ -893,6 +893,19 @@
   max-height: calc(100svh - 72px - 150px);
 }
 
+/* Boats peel in the wide layout: a 16:9 frame plus its controls and caption
+   (~220 px) must fit the pinned stage, so cap the width by the screen height. */
+.peelFit {
+  width: 100%;
+  max-width: calc((100svh - 72px - 220px) * 16 / 9);
+  justify-self: center;
+  min-width: 0;
+}
+
+.wide .peelFit :global(svg) {
+  max-height: none;
+}
+
 @media (max-width: 860px) {
   .wide {
     grid-template-columns: minmax(0, 1fr);
