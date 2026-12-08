@@ -895,3 +895,22 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Phones: the pinned stage (text + drawing + key) ran ~52 px taller than the
+   screen under the nav in the Retro theme, so tighten its spacing there. */
+@media (max-width: 600px) {
+  .wide {
+    gap: var(--space-3);
+  }
+  .wide .h2 {
+    margin-top: var(--space-2);
+  }
+  .wide .details {
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+  }
+  .layerKey {
+    gap: 3px;
+    padding-bottom: var(--space-2);
+  }
+}
