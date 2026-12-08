@@ -26,6 +26,7 @@ interface RadarData {
 
 export interface GameStill {
   src: string;
+  srcSet?: string;
   alt: string;
   /** First radar frame this still stands for. */
   from: number;
@@ -220,7 +221,14 @@ export function RadarReplay({ dataUrl, game, radarLabel }: RadarReplayProps) {
           </span>
         </div>
         <div className={styles.panel}>
-          <img className={styles.game} src={still.src} alt={still.alt} decoding="async" />
+          <img
+            className={styles.game}
+            src={still.src}
+            srcSet={still.srcSet}
+            sizes="(max-width: 860px) 100vw, 50vw"
+            alt={still.alt}
+            decoding="async"
+          />
           <span className={styles.clock}>Game · {clock} CDT</span>
         </div>
       </div>
