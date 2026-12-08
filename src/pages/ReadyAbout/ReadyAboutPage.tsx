@@ -47,6 +47,24 @@ import timelineSvg from './diagrams/timeline.svg?raw';
 import styles from './ReadyAboutPage.module.css';
 
 const MEDIA = '/ready-about';
+/**
+ * Responsive stills, exported from the 4K masters (Ben, 2026-12-07): each
+ * image exists as <name>-<width>.webp. FULL is for full-width images, FRAMED
+ * for images inside a frame. `src` is the fallback; `big` opens in the lightbox.
+ */
+const FULL = [1280, 1920, 2560, 3840];
+const FRAMED = [800, 1280, 1920, 2560];
+function rs(name: string, widths: number[] = FRAMED) {
+  return {
+    src: `${MEDIA}/${name}-${widths[1]}.webp`,
+    srcSet: widths.map((w) => `${MEDIA}/${name}-${w}.webp ${w}w`).join(', '),
+    big: `${MEDIA}/${name}-${widths[widths.length - 1]}.webp`,
+  };
+}
+const SIZES_FULL = '100vw';
+const SIZES_SPLIT = '(max-width: 860px) 100vw, 60vw';
+const SIZES_THIRD = '(max-width: 860px) 33vw, 360px';
+
 const REPO_URL = 'https://github.com/benwmax/sailing-sim';
 
 /**
@@ -94,15 +112,23 @@ function Diagram({
 }
 
 /** A still that opens larger. The button covers the image; the alt text stays on the img. */
-function ZoomImg({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+function ZoomImg({ name, alt, caption }: { name: string; alt: string; caption?: string }) {
   const open = useContext(ZoomContext);
+  const img = rs(name);
   return (
     <>
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
+      <img
+        src={img.src}
+        srcSet={img.srcSet}
+        sizes={SIZES_THIRD}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
       <button
         type="button"
         className={styles.zoomCover}
-        onClick={() => open({ kind: 'img', src, alt })}
+        onClick={() => open({ kind: 'img', src: img.big, alt })}
         aria-haspopup="dialog"
         aria-label={`Enlarge: ${caption ?? alt}`}
       >
@@ -300,6 +326,24 @@ const LAKE_LAYERS = [
   { i: 0, name: 'USGS 3DEP elevation', what: 'the land, as a hillshade' },
 ];
 
+const FRIGATE = [
+  {
+    src: 'frigate-sail',
+    alt: 'The 1797 frigate under full sail on open water, heeled in a steady breeze.',
+    cap: 'Under sail',
+  },
+  {
+    src: 'frigate-helm',
+    alt: "The frigate's quarterdeck from the wheel, sails and rigging rising ahead.",
+    cap: 'From the helm',
+  },
+  {
+    src: 'frigate-scale',
+    alt: 'The frigate passing the keelboat, which looks tiny beside her hull.',
+    cap: 'Beside the keelboat',
+  },
+];
+
 const BIRD_RULES = [
   { when: 'Rain', what: 'Half as many birds, a quarter in heavy rain. Swallows stay down.' },
   { when: 'Wind over 20 kn', what: 'Fewer birds, down to a quarter by 35 kn.' },
@@ -334,7 +378,8 @@ export function ReadyAboutPage() {
       <main className={styles.main} id="main-content">
         {/* ——— 0 · HERO ——— */}
         <HeroReel
-          poster={`${MEDIA}/s01.jpg`}
+          poster={rs('s01', FULL).src}
+          posterSrcSet={rs('s01', FULL).srcSet}
           alt="Sailboats moored at a club dock on a Texas lake, rendered in the game."
           sources={[
             { src: `${MEDIA}/hero-1080.webm`, type: 'video/webm' },
@@ -453,12 +498,12 @@ export function ReadyAboutPage() {
             </p>
             <ul className={styles.refs} aria-label="Game frames from three reference scenes">
               {[
-                { src: 's14.jpg', alt: 'The keelboat sailing away from the camera under fair-weather cumulus, its wake trailing.' },
-                { src: 's19.jpg', alt: 'The keelboat close-hauled under a grey, rain-heavy sky.' },
-                { src: 's09.jpg', alt: "The keelboat's foredeck and mast from the cockpit, the lake shore beyond." },
+                { src: 's14', alt: 'The keelboat sailing away from the camera under fair-weather cumulus, its wake trailing.' },
+                { src: 's19', alt: 'The keelboat close-hauled under a grey, rain-heavy sky.' },
+                { src: 's09', alt: "The keelboat's foredeck and mast from the cockpit, the lake shore beyond." },
               ].map((r) => (
                 <li key={r.src} className={styles.ref}>
-                  <ZoomImg src={`${MEDIA}/${r.src}`} alt={r.alt} />
+                  <ZoomImg name={r.src} alt={r.alt} />
                   <span className={styles.chip} aria-hidden="true">
                     Game
                   </span>
@@ -557,12 +602,14 @@ export function ReadyAboutPage() {
               <ImageCaption
                 tabLabel="ready-about · from above"
                 caption="Fig. 03b — The result in the game, from high above the lake."
-                src={`${MEDIA}/p4-topdown-only.webp`}
+                src={rs('p4-topdown-only', FULL).src}
+                srcSet={rs('p4-topdown-only', FULL).srcSet}
+                sizes={SIZES_FULL}
                 alt="The game's Lake Ray Hubbard seen from high above: the lake's arms, bridges and shoreline."
                 onExpand={() =>
                   openZoom({
                     kind: 'img',
-                    src: `${MEDIA}/p4-topdown-only.webp`,
+                    src: rs('p4-topdown-only', FULL).big,
                     alt: "The game's Lake Ray Hubbard seen from high above: the lake's arms, bridges and shoreline.",
                   })
                 }
@@ -592,17 +639,17 @@ export function ReadyAboutPage() {
                 game={[
                   {
                     from: 0,
-                    src: `${MEDIA}/p3-realday-first.webp`,
+                    ...rs('p3-realday-first', FULL),
                     alt: 'The game before the squall: a keelboat off the club shore under a darkening sky.',
                   },
                   {
                     from: 30,
-                    src: `${MEDIA}/p3-realday-mid.webp`,
+                    ...rs('p3-realday-mid', FULL),
                     alt: 'The game during the replayed squall: rain and whitecaps on the lake.',
                   },
                   {
                     from: 46,
-                    src: `${MEDIA}/p3-realday-last.webp`,
+                    ...rs('p3-realday-last', FULL),
                     alt: 'The game after the squall: rain easing over a grey, flattened lake.',
                   },
                 ]}
@@ -629,15 +676,15 @@ export function ReadyAboutPage() {
           stages={['light air, glassy', 'breeze fills in', 'shelf cloud', 'rain curtain, 30+ kn']}
           frames={[
             {
-              src: `${MEDIA}/p2-storm-first.webp`,
+              ...rs('p2-storm-first', FULL),
               alt: 'Calm: a keelboat on a quiet lake under fair-weather cloud.',
             },
             {
-              src: `${MEDIA}/p3-realday-first.webp`,
+              ...rs('p3-realday-first', FULL),
               alt: 'The front arrives: dark cloud over the club shore.',
             },
             {
-              src: `${MEDIA}/p2-storm-mid.webp`,
+              ...rs('p2-storm-mid', FULL),
               alt: 'Squall: rain and whitecaps across the lake.',
             },
           ]}
@@ -659,7 +706,7 @@ export function ReadyAboutPage() {
           <figure className={styles.bleedFig}>
             <WildVideo
               src={`${MEDIA}/pelicans-lift.mp4`}
-              poster={`${MEDIA}/pelicans-air.webp`}
+              poster={rs('pelicans-air', FULL).src}
               label="A raft of 24 white pelicans runs across the water and takes off as a keelboat sails toward them."
             />
             <figcaption className={`${styles.wrap} ${styles.bleedCap}`}>
@@ -674,12 +721,12 @@ export function ReadyAboutPage() {
             >
               <ul className={styles.strip} aria-label="The lift-off in three stills">
                 {[
-                  { src: 'pelicans-raft.webp', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
-                  { src: 'pelicans-run.webp', alt: 'The first pelicans run along the water and open their wings.', cap: 'The boat comes inside 80 m' },
-                  { src: 'pelicans-air.webp', alt: 'The flock flies low over the water toward the camera.', cap: 'Up and away' },
+                  { src: 'pelicans-raft', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
+                  { src: 'pelicans-run', alt: 'The first pelicans run along the water and open their wings.', cap: 'The boat comes inside 80 m' },
+                  { src: 'pelicans-air', alt: 'The flock flies low over the water toward the camera.', cap: 'Up and away' },
                 ].map((s) => (
                   <li key={s.src}>
-                    <ZoomImg src={`${MEDIA}/${s.src}`} alt={s.alt} caption={s.cap} />
+                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
                     <span className={styles.chip} aria-hidden="true">
                       {s.cap}
                     </span>
@@ -752,7 +799,9 @@ export function ReadyAboutPage() {
                     label: 'Final',
                     node: (
                       <img
-                        src={`${MEDIA}/p1-final.webp`}
+                        src={rs('p1-final').src}
+                        srcSet={rs('p1-final').srcSet}
+                        sizes={SIZES_SPLIT}
                         alt="Final frame: the keelboat sailing on Lake Ray Hubbard."
                         loading="lazy"
                       />
@@ -762,7 +811,9 @@ export function ReadyAboutPage() {
                     label: 'Light',
                     node: (
                       <img
-                        src={`${MEDIA}/p1-light.webp`}
+                        src={rs('p1-light').src}
+                        srcSet={rs('p1-light').srcSet}
+                        sizes={SIZES_SPLIT}
                         alt="Lighting pass: the same frame with plain materials, only light and shadow."
                         loading="lazy"
                       />
@@ -772,7 +823,9 @@ export function ReadyAboutPage() {
                     label: 'Wireframe',
                     node: (
                       <img
-                        src={`${MEDIA}/p1-wire.webp`}
+                        src={rs('p1-wire').src}
+                        srcSet={rs('p1-wire').srcSet}
+                        sizes={SIZES_SPLIT}
                         alt="Wireframe pass: the keelboat's hull and rigging as mesh lines."
                         loading="lazy"
                       />
@@ -785,6 +838,23 @@ export function ReadyAboutPage() {
                 ]}
               />
             </ImageCaption>
+            <div className={styles.spanAll}>
+              <ImageCaption
+                tabLabel="ready-about · the frigate"
+                caption="Fig. 06b — The 1797 frigate, the biggest boat in the game: under sail, from the helm, and beside the keelboat for scale."
+              >
+                <ul className={styles.strip} aria-label="The frigate in three stills">
+                  {FRIGATE.map((s) => (
+                    <li key={s.src}>
+                      <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
+                      <span className={styles.chip} aria-hidden="true">
+                        {s.cap}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </ImageCaption>
+            </div>
           </div>
           </LayerPin>
         </section>

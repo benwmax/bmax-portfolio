@@ -3,6 +3,8 @@ import styles from './StormScrub.module.css';
 
 export interface StormFrame {
   src: string;
+  /** Optional responsive sources (full-width, so sizes is 100vw). */
+  srcSet?: string;
   alt: string;
 }
 
@@ -65,6 +67,8 @@ export function StormScrub({ crumb, title, frames, stages, id }: StormScrubProps
           <figure key={fr.src} className={styles.frame}>
             <img
               src={fr.src}
+              srcSet={fr.srcSet}
+              sizes="100vw"
               alt={fr.alt}
               loading="lazy"
               decoding="async"
