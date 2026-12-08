@@ -356,12 +356,12 @@ const LAKE_LAYERS = [
 const FRIGATE = [
   {
     src: 'frigate-sail',
-    alt: 'The 1797 frigate under full sail on open water, heeled in a steady breeze.',
+    alt: 'The 1797 frigate seen broadside under full sail on open water.',
     cap: 'Under sail',
   },
   {
     src: 'frigate-helm',
-    alt: "The frigate's quarterdeck from the wheel, sails and rigging rising ahead.",
+    alt: "The frigate's wheel, with the gun deck and the rigging ahead.",
     cap: 'From the helm',
   },
   {
@@ -373,19 +373,14 @@ const FRIGATE = [
 
 const COAST = [
   {
-    src: 'galveston-channel',
-    alt: 'The Houston Ship Channel in the game, a line of red and green buoys leading away across Galveston Bay.',
-    cap: 'The ship channel',
-  },
-  {
     src: 'galveston-above',
-    alt: 'Galveston Bay in the game from high above: the island, the jetties and the bay beyond.',
+    alt: 'Galveston Island in the game from above: the towers and the beach, with the bay beyond and a low cloud base across the top.',
     cap: 'From above',
   },
   {
     src: 'galveston-marker',
-    alt: 'A sailboat rounding a channel marker in Galveston Bay, other boats in the distance.',
-    cap: 'At a marker',
+    alt: 'A keelboat sailing close-hauled past a red channel buoy in Galveston Bay, her wake behind her.',
+    cap: 'Past a red buoy',
   },
 ];
 
@@ -709,9 +704,9 @@ export function ReadyAboutPage() {
             </StatGrid>
             <ImageCaption
               tabLabel="ready-about · galveston bay"
-              caption="Fig. 03c — Galveston Bay in the game: the ship channel's buoys, the bay from above, and a boat rounding a marker."
+              caption="Fig. 03c — Galveston in the game: the island from above, and a keelboat beating past a red channel buoy."
             >
-              <ul className={styles.strip} aria-label="Galveston Bay in three stills">
+              <ul className={`${styles.strip} ${styles.strip2}`} aria-label="Galveston in two stills">
                 {COAST.map((s) => (
                   <li key={s.src}>
                     <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
