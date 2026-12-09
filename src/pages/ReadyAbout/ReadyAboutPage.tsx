@@ -557,7 +557,7 @@ export function ReadyAboutPage() {
             </p>
             <ul className={styles.refs} aria-label="Game frames from three reference scenes">
               {[
-                { src: 's14', alt: 'The keelboat sailing away from the camera under fair-weather cumulus, its wake trailing.' },
+                { src: 's14', alt: 'The keelboat heeled on a reach under fair-weather cumulus, her wake trailing astern.' },
                 { src: 'p3-realday-first', widths: FULL, alt: 'The keelboat off the club shore under a darkening, rain-heavy sky.' },
                 { src: 's09', alt: "The keelboat's foredeck and mast from the cockpit, the lake shore beyond." },
               ].map((r) => (
