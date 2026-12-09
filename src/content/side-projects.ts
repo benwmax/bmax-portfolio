@@ -33,7 +33,7 @@ export const SIDE_PROJECTS: SideProject[] = [
     href: '/ready-about',
     image: {
       src: '/ready-about/s14.jpg',
-      alt: 'The game: a keelboat heeled on a reach across Lake Ray Hubbard under fair-weather cumulus.',
+      alt: 'The game: a keelboat reaching across Lake Ray Hubbard under fair-weather cumulus.',
     },
   },
 ];
