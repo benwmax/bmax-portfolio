@@ -57,8 +57,6 @@ const FRAMED = [800, 1280, 1920, 2560];
 // Masters narrower than 4K: the files at the larger names are native-size
 // copies, so the srcset lists only real widths (PC export, 2026-12-07).
 const NATIVE: Record<string, number> = {
-  s09: 1200,
-  s14: 1920,
   'pair-oct18': 1920,
   'pair-dec7': 1920,
   'pelicans-raft': 1920,
