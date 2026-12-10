@@ -5,7 +5,7 @@ export type ThemeName = 'retro' | 'futuristic';
 const STORAGE_KEY = 'viewbens-theme';
 
 function readTheme(): ThemeName {
-  if (typeof document === 'undefined') return 'retro';
+  if (typeof document === 'undefined') return 'futuristic';
   return document.documentElement.dataset.theme === 'futuristic' ? 'futuristic' : 'retro';
 }
 
@@ -13,8 +13,11 @@ function readTheme(): ThemeName {
  * Theme state lives on <html data-theme> rather than in a React provider.
  * An inline script in index.html applies the saved theme before first paint,
  * so React only needs to read and update the attribute — no provider means
- * the toggle also works standalone in Storybook. Retro is the default; only
- * "futuristic" is ever written to the attribute or storage.
+ * the toggle also works standalone in Storybook. Futuristic is the site's
+ * default (Bean, 2026-12-10): index.html ships <html data-theme="futuristic">
+ * and drops it only for a saved "retro". Retro is the absence of the
+ * attribute, so the CSS (retro base, [data-theme='futuristic'] overrides) is
+ * unchanged.
  */
 export function useTheme() {
   const [theme, setThemeState] = useState<ThemeName>(readTheme);

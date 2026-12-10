@@ -5,8 +5,9 @@ import type { ThemeName } from '../../hooks/useTheme';
 import styles from './ThemeToggle.module.css';
 
 const OPTIONS: { value: ThemeName; label: string }[] = [
-  { value: 'retro', label: 'Retro' },
+  // Futuristic first: it is the default theme (Bean, 2026-12-10).
   { value: 'futuristic', label: 'Futuristic' },
+  { value: 'retro', label: 'Retro' },
 ];
 
 export interface ThemeToggleProps {
@@ -14,7 +15,7 @@ export interface ThemeToggleProps {
 }
 
 /**
- * Retro / Futuristic theme switch — lives at the top right of every page
+ * Futuristic / Retro theme switch — lives at the top right of every page
  * (right edge of the NavBar). A segmented control rather than an unlabeled
  * icon switch: the theme names ARE the feature, and both options being
  * visible invites the flip. Below 560px it's replaced by a single compact
