@@ -941,7 +941,8 @@ export function ReadyAboutPage() {
               poster={rs('pelicans-air', FULL).src}
               label="A raft of 24 white pelicans runs across the water and takes off as a keelboat sails toward them."
             />
-            <figcaption className={`${styles.wrap} ${styles.bleedCap}`}>
+            {/* Screen readers only (Bean, 2026-12-10): no visible caption under the clip. */}
+            <figcaption className="sr-only">
               Fig. 06 — 24 white pelicans on Lake Ray Hubbard, late November. The video plays on its
               own as you reach it, muted, and pauses when you scroll away.
             </figcaption>
