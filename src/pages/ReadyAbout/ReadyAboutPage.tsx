@@ -1,6 +1,6 @@
 // Ready About: Sailing — Ben's side project page (/ready-about), 2026-12-07.
 //
-// A realistic sailing sim on a real Texas lake, built by Ben directing AI
+// A realistic sailing sim on real lakes, bays and open water, built by Ben directing AI
 // agents. The layout is the approved mockup (v9) with Ben's launch decisions
 // of Dec 5 applied (decisions.md 2026-12-07):
 //   - no real boat or club names: "keelboat", "Lakeside Yacht Club";
@@ -507,7 +507,7 @@ export function ReadyAboutPage() {
         <HeroReel
           poster={rs('s01', FULL).src}
           posterSrcSet={rs('s01', FULL).srcSet}
-          alt="Sailboats moored at a club dock on a Texas lake, rendered in the game."
+          alt="Sailboats moored at a club dock on the game's home lake, rendered in the game."
           sources={[
             { src: `${MEDIA}/hero-1080.webm`, type: 'video/webm' },
             { src: `${MEDIA}/hero-1080.mp4`, type: 'video/mp4' },
@@ -521,8 +521,8 @@ export function ReadyAboutPage() {
               <span className="sr-only">: Sailing</span>
             </p>
             <p className={styles.heroLine}>
-              A realistic sailing simulator on real Texas water, from Lake Ray Hubbard to
-              Galveston Bay. One designer, directing AI agents, in nine weeks.
+              A realistic sailing simulator on real water, from Lake Ray Hubbard to Galveston
+              Bay and the Gulf. One designer, directing AI agents, in nine weeks.
             </p>
             <div className={`${styles.btns} ${styles.heroBtns}`}>
               <Button variant="primary" onClick={() => scrollToId('brief')}>

@@ -368,7 +368,7 @@ const TOPIC_LIST: Topic[] = [
     available: () => SIDE_PROJECTS.length > 0,
     beats: [
       {
-        text: 'His side project: a realistic sailing sim on a real Texas lake, built in nine weeks by directing AI agents. He set direction and made every call; agents wrote the code, 3D models and tests, and nothing merged without passing a gate.',
+        text: 'His side project: a realistic sailing sim on real lakes, bays and open water, built in nine weeks by directing AI agents. He set direction and made every call; agents wrote the code, 3D models and tests, and nothing merged without passing a gate.',
       },
       {
         text: "What the agents couldn't do — tell whether it felt right on the water, or decide what to cut — stayed with him. The whole story has its own page:",
@@ -395,7 +395,7 @@ const TOPIC_LIST: Topic[] = [
     available: () => SIDE_PROJECTS.length > 0,
     beats: [
       {
-        text: 'His side project: a realistic sailing sim on a real Texas lake, built in nine weeks by directing AI agents. He set direction and made every call; agents wrote the code, 3D models and tests, and nothing merged without passing a gate.',
+        text: 'His side project: a realistic sailing sim on real lakes, bays and open water, built in nine weeks by directing AI agents. He set direction and made every call; agents wrote the code, 3D models and tests, and nothing merged without passing a gate.',
       },
       {
         text: "What the agents couldn't do — tell whether it felt right on the water, or decide what to cut — stayed with him. Ask me anything about it: the physics, the real weather, or how he ran the agents.",
