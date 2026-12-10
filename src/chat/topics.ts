@@ -620,6 +620,9 @@ export const DEEP_LINK_TOPICS: Record<string, TopicId> = {
   usaa: 'usaa',
   sabre: 'sabre',
   portfolio: 'portfolio',
+  // The Ready About page's "Ask the chat about it" button (Bean, 2026-12-10):
+  // the chat opens already talking about the game.
+  'ready-about': 'ready-about',
 };
 
 /**
