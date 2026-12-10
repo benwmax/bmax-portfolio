@@ -79,6 +79,51 @@ function useDockMove(ref: { current: HTMLElement | null }, started: boolean, red
 }
 
 /**
+ * Keeps the dock still under a finger (Ben, 2026-12-10). The page itself never
+ * scrolls (a 100dvh column with the log as its scroller), but on iOS a vertical
+ * drag that starts on the dock rubber-bands the whole document, dragging the
+ * input up until release. A drag on the dock is cancelled unless something under
+ * the finger can scroll that way itself: the chip row sideways, the expanded
+ * starter list, or a long question in the input.
+ */
+function useDockTouchLock(ref: { current: HTMLElement | null }) {
+  useEffect(() => {
+    const dock = ref.current;
+    if (!dock) return;
+    let startX = 0;
+    let startY = 0;
+    const onStart = (e: TouchEvent) => {
+      startX = e.touches[0]?.clientX ?? 0;
+      startY = e.touches[0]?.clientY ?? 0;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (e.touches.length !== 1 || !e.cancelable) return;
+      const dx = (e.touches[0]?.clientX ?? 0) - startX;
+      const dy = (e.touches[0]?.clientY ?? 0) - startY;
+      const sideways = Math.abs(dx) > Math.abs(dy);
+      for (let el = e.target as HTMLElement | null; el && el !== dock; el = el.parentElement) {
+        const cs = getComputedStyle(el);
+        if (sideways) {
+          if (/(auto|scroll)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1) return;
+        } else if (
+          (/(auto|scroll)/.test(cs.overflowY) || el instanceof HTMLTextAreaElement) &&
+          el.scrollHeight > el.clientHeight + 1
+        ) {
+          return;
+        }
+      }
+      e.preventDefault();
+    };
+    dock.addEventListener('touchstart', onStart, { passive: true });
+    dock.addEventListener('touchmove', onMove, { passive: false });
+    return () => {
+      dock.removeEventListener('touchstart', onStart);
+      dock.removeEventListener('touchmove', onMove);
+    };
+  }, [ref]);
+}
+
+/**
  * The chat-first homepage (experiment, 2026-10-29).
  *
  * First load is deliberately sparse (Ben, 2026-10-29): the headline, a
@@ -110,6 +155,8 @@ export function ChatHome({ topicSlug, onChatSubmit, initialMessages = [] }: Chat
 
   const reduced = usePrefersReducedMotion();
   const dockRef = useRef<HTMLDivElement | null>(null);
+  const dockOuterRef = useRef<HTMLDivElement | null>(null);
+  useDockTouchLock(dockOuterRef);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreId = useId();
   const moreGroups = useMemo(() => moreStarterGroups(), []);
@@ -296,7 +343,7 @@ export function ChatHome({ topicSlug, onChatSubmit, initialMessages = [] }: Chat
         {/* One dock in both states, so the input keeps its text and focus while
             it moves. Idle: centered, starters below. Started: pinned to the
             bottom, follow-ups above. */}
-        <div className={styles.dock}>
+        <div className={styles.dock} ref={dockOuterRef}>
           <div className={styles.dockInner} ref={dockRef}>
             {started && chipRow}
             <ChatInput
