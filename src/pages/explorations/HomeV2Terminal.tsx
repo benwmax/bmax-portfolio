@@ -28,7 +28,9 @@ const BOOT_LINES = [
 function Scramble({ text, start, className }: { text: string; start: boolean; className?: string }) {
   const out = useScramble(text, start);
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      {/* The real text for screen readers; aria-label isn't allowed on a plain span (axe). */}
+      <span className="sr-only">{text}</span>
       <span aria-hidden>{out}</span>
     </span>
   );
@@ -135,7 +137,7 @@ export function HomeV2Terminal({
           .join(' ')}
       >
         {/* ——— HERO ——— */}
-        <header className={styles.hero}>
+        <section className={styles.hero}>
           <div className={styles.heroGrid}>
             {/* Terminal window — headline + chat live inside the prompt */}
             <div className={styles.term}>
@@ -246,7 +248,7 @@ export function HomeV2Terminal({
               </div>
             </aside>
           </div>
-        </header>
+        </section>
 
         {/* ——— WORK ——— */}
         <main id="main-content">

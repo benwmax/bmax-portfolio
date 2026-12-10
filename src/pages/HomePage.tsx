@@ -141,7 +141,7 @@ export function HomePage({ onChatSubmit, initialMessages = [] }: HomePageProps) 
           .join(' ')}
       >
         {/* ——— HERO ——— */}
-        <header className={styles.hero}>
+        <section className={styles.hero}>
           <div className={styles.heroInner}>
             {/* Identity — left column */}
             <div>
@@ -191,7 +191,7 @@ export function HomePage({ onChatSubmit, initialMessages = [] }: HomePageProps) 
               </div>
             </aside>
           </div>
-        </header>
+        </section>
 
         {/* ——— WORK ——— */}
         <main id="main-content">

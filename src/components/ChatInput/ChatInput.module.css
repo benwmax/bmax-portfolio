@@ -337,7 +337,8 @@ textarea.input {
 }
 
 .statusOffline {
-  color: var(--color-text-disabled);
+  /* Readable, not disabled: "offline" is information the visitor needs (axe, 2026-12-10). */
+  color: var(--color-text-tertiary);
 }
 
 .statusDot {

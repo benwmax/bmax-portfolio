@@ -41,6 +41,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: 'Single step',
+  // A ProcessStep is an <li>: show it inside its list, as on the site (axe listitem).
+  decorators: [
+    (Story) => (
+      <ProcessSteps>
+        <Story />
+      </ProcessSteps>
+    ),
+  ],
   parameters: {
     ai: {
       guidance:
@@ -107,6 +115,14 @@ export const List: Story = {
 
 export const FieldResearch: Story = {
   name: 'Field research step',
+  // A ProcessStep is an <li>: show it inside its list, as on the site (axe listitem).
+  decorators: [
+    (Story) => (
+      <ProcessSteps>
+        <Story />
+      </ProcessSteps>
+    ),
+  ],
   args: {
     num: 2,
     phase: 'Discover',

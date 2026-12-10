@@ -119,7 +119,8 @@
 .sidebarNum {
   font-family: var(--font-mono-display);
   font-size: 10px;
-  color: var(--color-text-disabled);
+  /* Tertiary, not disabled: the numbers label live links (axe color-contrast, 2026-12-10). */
+  color: var(--color-text-tertiary);
   flex-shrink: 0;
   transition: color var(--duration-base) var(--ease-default);
 }

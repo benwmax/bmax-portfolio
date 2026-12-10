@@ -147,7 +147,7 @@ export function HomeV3Phosphor({ onChatSubmit, initialMessages = [] }: HomeV3Pho
 
       <div className={styles.content}>
         {/* ——— HERO ——— */}
-        <header className={styles.hero}>
+        <section className={styles.hero}>
           <div className={styles.heroBadge}>
             <span className={`${styles.heroDot} cursor-blink`} aria-hidden />
             Available for Design Leader roles
@@ -223,7 +223,7 @@ export function HomeV3Phosphor({ onChatSubmit, initialMessages = [] }: HomeV3Pho
             <span>scroll</span>
             <span className={styles.scrollCueLine} />
           </div>
-        </header>
+        </section>
 
         {/* ——— WORK ——— */}
         <main id="main-content">

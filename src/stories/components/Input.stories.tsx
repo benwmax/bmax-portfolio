@@ -105,6 +105,7 @@ export const Filled: Story = {
   },
   args: {
     prompt: true,
+    'aria-label': 'Ask about my work',
     defaultValue: 'How did Sabre win the $1B contract?',
   },
 };
@@ -176,6 +177,7 @@ export const Loading: Story = {
   },
   args: {
     prompt: true,
+    'aria-label': 'Ask about my work',
     defaultValue: 'How did Sabre win the $1B contract?',
     disabled: true,
   },

@@ -48,7 +48,7 @@
 
   --color-text-primary: #ccd4b0; /* Body copy, headings */
   --color-text-secondary: #8a9478; /* Subheadings, labels, metadata */
-  --color-text-tertiary: #7a8870; /* Timestamps, captions, hints — 4.78:1; passes WCAG AA at all sizes */
+  --color-text-tertiary: #7f8d75; /* Timestamps, captions, hints — 5.4:1 on page, 4.7:1 on bg-raised; AA at all sizes (was #7a8870, 4.43 on raised, 2026-12-10) */
   --color-text-muted: #5a6050; /* Placeholder text and disabled states ONLY — exempt per WCAG 1.4.3; never for active content */
   --color-text-disabled: #3d4035; /* Truly inactive elements */
 

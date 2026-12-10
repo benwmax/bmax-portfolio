@@ -79,7 +79,7 @@ export function HomeV1Signal({ onChatSubmit, initialMessages = [] }: HomeV1Signa
 
       <div className={styles.pageContent}>
         {/* ——— HERO ——— */}
-        <header className={styles.hero} ref={heroRef}>
+        <section className={styles.hero} ref={heroRef}>
           <div className={styles.heroSpotlight} aria-hidden />
           {!reduced && <div className={styles.heroScan} aria-hidden />}
 
@@ -183,7 +183,7 @@ export function HomeV1Signal({ onChatSubmit, initialMessages = [] }: HomeV1Signa
               </div>
             </aside>
           </div>
-        </header>
+        </section>
 
         {/* ——— WORK ——— */}
         <main id="main-content">
