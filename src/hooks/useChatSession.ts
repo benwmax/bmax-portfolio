@@ -4,7 +4,7 @@ import type { ContactDraft, ContactFormStatus, ContactSubmission } from '../comp
 import { parseWidgetTags } from '../chat/widgetIds';
 import { loadChat, saveChat } from './chatPersistence';
 import type { WidgetId } from '../chat/widgetIds';
-import { getTopic, topicForPrompt } from '../chat/topics';
+import { GAME_TOPICS, gameFollowUps, getTopic, topicForPrompt } from '../chat/topics';
 import type { FollowUp, TopicId } from '../chat/topics';
 
 export interface Message {
@@ -515,6 +515,18 @@ export function useChatSession({
           replaceLastAssistant(CHAT_FALLBACK_ERROR);
         } else if (detectContactIntent(finished.text)) {
           surfaceContactCard();
+        }
+
+        // In a game conversation, offer the game questions not asked yet, the
+        // way a case study tour offers its follow-ups (Bean, 2026-12-10).
+        if (
+          !errorText &&
+          !nothingShown &&
+          pageContextRef.current &&
+          GAME_TOPICS.has(pageContextRef.current)
+        ) {
+          const asked = messagesRef.current.filter((m) => m.role === 'user').map((m) => m.text);
+          setFollowUps(gameFollowUps([...asked, text]));
         }
       } catch {
         replaceLastAssistant("The assistant isn't available right now — try again in a moment.");
