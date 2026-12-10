@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="futuristic">
   <head>
     <meta charset="UTF-8" />
     <!-- BM_ favicon. SVG for modern browsers; 32px PNG for browsers without SVG favicon
@@ -40,9 +40,10 @@
       href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <!-- Theme is applied before first paint so a saved "futuristic" preference
-         never flashes the retro dark theme. Retro is the default experience;
-         the toggle lives in the NavBar (see src/hooks/useTheme.ts).
+    <!-- Futuristic is the default (Bean, 2026-12-10): <html> ships with
+         data-theme="futuristic", and this script removes it before first paint
+         when the visitor saved "retro", so neither theme flashes. The toggle
+         lives in the NavBar (see src/hooks/useTheme.ts).
 
          CSP note: vercel.json's script-src allows this exact inline script
          via a sha256 hash (no 'unsafe-inline'). If you edit the text below,
@@ -51,8 +52,8 @@
          2026-07-18 for the compute command. -->
     <script>
       try {
-        var t = localStorage.getItem('viewbens-theme');
-        if (t === 'futuristic') document.documentElement.dataset.theme = t;
+        if (localStorage.getItem('viewbens-theme') === 'retro')
+          delete document.documentElement.dataset.theme;
       } catch (e) {}
     </script>
   </head>

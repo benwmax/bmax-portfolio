@@ -56,6 +56,14 @@
   overflow: hidden;
 }
 
+/* Custom media (children): the child sets its own size, so no fixed ratio,
+   no flex centring, and a plain surface instead of the placeholder dot grid. */
+.custom {
+  display: block;
+  aspect-ratio: auto;
+  background-image: none;
+}
+
 /* Placeholder text shown until a real screenshot is dropped in */
 .placeholder {
   font-family: var(--font-mono-ui);

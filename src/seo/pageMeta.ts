@@ -84,6 +84,20 @@ const CONTACT_META: PageMeta = {
   image: '/og/home.png',
 };
 
+// Ready About: Sailing, Ben's side project (2026-12-07). Tags from the page
+// spec's "Share image and tags"; the og:image is the page kit's 1200×630 share
+// frame, a still from the game (public/og/ready-about.jpg), not a generated card.
+const READY_ABOUT_META: PageMeta = {
+  title: 'Ready About: Sailing — Ben Maxwell',
+  description:
+    'A realistic sailing sim on a real Texas lake, built by one designer directing AI agents: research, physics, real weather, wildlife and boats.',
+  ogTitle: 'Ready About: Sailing, built by one designer and AI agents',
+  ogDescription:
+    'A realistic sailing sim on a real Texas lake: research, physics, real weather and boats, and how an AI-agent studio of one made it.',
+  path: '/ready-about',
+  image: '/og/ready-about.jpg',
+};
+
 export const NOT_FOUND_META: PageMeta = {
   title: 'Page not found — Ben Maxwell | viewbens.work',
   description: HOME_META.description,
@@ -134,6 +148,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   '/about': ABOUT_META,
   '/resume': RESUME_META,
   '/contact': CONTACT_META,
+  '/ready-about': READY_ABOUT_META,
 };
 
-export { HOME_META, ABOUT_META, RESUME_META, CONTACT_META };
+export { HOME_META, ABOUT_META, RESUME_META, CONTACT_META, READY_ABOUT_META };

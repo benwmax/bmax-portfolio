@@ -1,0 +1,118 @@
+/* Layer peel: a 16:9 frame of stacked layers, then the controls, both inside
+   ImageCaption's chrome. */
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--ra-media-bg);
+}
+
+.stack {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.layer > img,
+.layer > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ra-media-accent);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.label {
+  font: var(--text-xs) / 1 var(--font-mono-display);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.range {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--color-green-accent);
+}
+
+.bar {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border-subtle);
+  overflow: hidden;
+}
+
+.bar > span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-green-accent);
+  transform-origin: left center;
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--color-green-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.ticks {
+  grid-column: 1 / -1;
+  display: grid;
+  font: var(--text-xs) / 1 var(--font-mono-display);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.ticks span {
+  text-align: center;
+}
+
+.ticks .on {
+  color: var(--color-green-accent);
+}
+
+/* The drawn plan (an inline SVG) is paper in both themes. */
+.layer :global(.paper) {
+  fill: var(--ra-plan-paper);
+}
+.layer :global(.grid) {
+  stroke: var(--ra-plan-grid);
+}
+.layer :global(.ink) {
+  stroke: var(--ra-plan-ink);
+}
+.layer :global(.wl) {
+  stroke: var(--ra-plan-line);
+}
+.layer :global(.dim) {
+  stroke: var(--ra-plan-dim);
+}
+.layer :global(.dimt) {
+  fill: var(--ra-plan-dim);
+  font: var(--text-sm) var(--font-mono-ui);
+}

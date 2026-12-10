@@ -1167,6 +1167,19 @@ site. Lighthouse found layout shift while a tour plays: `/work/sabre` scores 76 
 that was its own inference about my process rather than something I'd said. Supplied the
 "why" for the pivot that the draft had only implied.
 
+## 2026-12-07
+**What I did:** Asked for the Ready About page to be built in this repo on a branch with a
+Vercel preview, from the launch kit (mockup v9, the spec, images, diagrams and radar data).
+**What I decided:** My Dec 5 launch rules stand: no real boat or club names, no "Get the game"
+yet, no "What I'd do differently", no AI cost or hours, release Fri Dec 18.
+**Why:** The sailing game is the biggest thing I've directed agents on, and it belongs next to
+the case studies as evidence of how I work.
+**What I'm uncertain about:** The hero loop isn't ready, so the preview shows a still. Whether
+the page reads as too long for someone hiring.
+**What Claude contributed:** The page, built from the existing components, plus five new
+pieces for what the system couldn't do (hero reel, before/after slider, layer peel, storm
+scrub, radar replay), the `--ra-*` tokens, the chat tour, the brief update and stories.
+**Where I overrode or redirected Claude:** Not yet; the preview is waiting on my review.
 
 ## 2026-12-07 — Type scale
 **What I did:** Told Claude the text was too small on many pages: captions under images, and

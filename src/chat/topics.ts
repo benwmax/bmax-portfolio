@@ -38,6 +38,8 @@ export type TopicId =
   | 'upfluent-full'
   | 'sagent-full'
   | 'portfolio-full'
+  | 'ready-about'
+  | 'ready-about-chat'
   | 'ai'
   | 'ai-limits'
   | 'leadership'
@@ -355,6 +357,54 @@ const TOPIC_LIST: Topic[] = [
   fullCaseStudy('upfluent', 'Upfluent'),
   fullCaseStudy('sagent', 'Sagent'),
   fullCaseStudy('portfolio', 'Portfolio Rebuild'),
+  // Ready About (2026-12-07): Ben's side project, with its own page at
+  // /ready-about. Two beats, one widget — the side-projects card, whose Open
+  // link is the way to the page. Facts are from the RA block in the brief.
+  {
+    id: 'ready-about',
+    prompt: 'What is Ready About: Sailing?',
+    group: 'work',
+    kicker: 'Side project',
+    available: () => SIDE_PROJECTS.length > 0,
+    beats: [
+      {
+        text: 'His side project: a realistic sailing sim on a real Texas lake, built in nine weeks by directing AI agents. He set direction and made every call; agents wrote the code, 3D models and tests, and nothing merged without passing a gate.',
+      },
+      {
+        text: 'What the agents couldn\'t do — tell whether it felt right on the water, or decide what to cut — stayed with him. The whole story has its own page:',
+        widgets: ['side-projects'],
+      },
+    ],
+    followUps: [
+      { label: 'How does AI fit his process?', topic: 'ai' },
+      { label: 'How was this site built?', topic: 'portfolio' },
+    ],
+  },
+
+  // The same subject, opened from the Ready About page's "Ask the chat about it"
+  // button (Bean, 2026-12-10). The visitor has just read the page, so no card
+  // pointing back to it: it hands the conversation to them instead. Unlisted,
+  // so menus keep only 'ready-about'.
+  {
+    id: 'ready-about-chat',
+    prompt: 'What is Ready About: Sailing?',
+    group: 'work',
+    kicker: 'Side project',
+    unlisted: true,
+    available: () => SIDE_PROJECTS.length > 0,
+    beats: [
+      {
+        text: 'His side project: a realistic sailing sim on a real Texas lake, built in nine weeks by directing AI agents. He set direction and made every call; agents wrote the code, 3D models and tests, and nothing merged without passing a gate.',
+      },
+      {
+        text: "What the agents couldn't do — tell whether it felt right on the water, or decide what to cut — stayed with him. Ask me anything about it: the physics, the real weather, or how he ran the agents.",
+      },
+    ],
+    followUps: [
+      { label: 'How does AI fit his process?', topic: 'ai' },
+      { label: 'How was this site built?', topic: 'portfolio' },
+    ],
+  },
 
   // ——— How he works ———
   {
@@ -596,6 +646,9 @@ export const DEEP_LINK_TOPICS: Record<string, TopicId> = {
   usaa: 'usaa',
   sabre: 'sabre',
   portfolio: 'portfolio',
+  // The Ready About page's "Ask the chat about it" button (Bean, 2026-12-10):
+  // the chat opens already talking about the game.
+  'ready-about': 'ready-about-chat',
 };
 
 /**

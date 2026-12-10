@@ -1543,6 +1543,43 @@ against WCAG AA, tech debt criteria, and mobile readiness. Four decisions made:
   Plex Sans added to the Google Fonts link in `index.html` and `.storybook/preview-head.html`. No
   component changes; `--font-mono-ui` keeps its name and resolves to a sans in this theme.
 
+## 2026-12-07 — Ready About: Sailing gets its own page at /ready-about
+- Decision: (Ben, Nov 24 and Dec 5–7) Ben's side project, a sailing sim on Lake Ray Hubbard
+  built by directing AI agents, gets a long scroll page at `/ready-about`, a short chat tour
+  (`ready-about`), and the first entry in `SIDE_PROJECTS`, which un-hides the "What does Ben
+  build on his own?" topic. Built on branch `claude/ready-about-page` for a Vercel preview;
+  not merged.
+- Launch rules (Ben, Dec 5): no real boat or club names on the page ("keelboat", "Lakeside
+  Yacht Club"); no "Get the game" link until a sign-up exists (GitHub top and bottom only); no
+  "What I'd do differently" section; no AI cost or time-spent numbers; first release Fri Dec 18.
+- Reasoning: It's the clearest evidence of directing AI agents on something large, and the
+  page keeps the trust signal the case studies use: an "Agents couldn't" row, and a sentence
+  saying it does not replace game designers and developers.
+- How: existing components wherever one fits (NavBar, CaseStudyHero, ImageCaption,
+  RoleCallouts, ProcessSteps, StatGrid, Tag, Button). Two small additions to existing
+  components: ImageCaption takes `children` for custom media in the same chrome (diagrams, the
+  slider, the radar canvas), and CaseStudyHero takes an optional `crumb` for a page that isn't a
+  numbered case study. Five page pieces in `src/components/ReadyAbout/` (HeroReel,
+  CompareSlider, LayerPeel, StormScrub, RadarReplay). The page kit's diagrams are inline SVGs
+  that read new `--ra-*` tokens in `tokens.css`; game sea aqua is the one new colour. The page is
+  a lazy-loaded chunk so the chat homepage doesn't carry its diagrams.
+- Open question: the hero loop isn't delivered yet. The page shows the poster still and is
+  wired to `public/ready-about/hero-1080.webm` and `.mp4`; dropping those files in is the swap.
+  The outcome grid shows "11 lake birds" where the mockup had a merged-PR count from a
+  `metrics.json` that doesn't exist yet.
+
+## 2026-12-07 — Ready About may autoplay its hero reel and scroll-scrub one storm
+- Decision: (Ben's ask, in the page spec) The system's rule is "transitions on interactive
+  state changes only", and ImageCaption videos never autoplay. This page breaks it twice on
+  purpose: the hero reel autoplays (muted, looped, with a 44px pause button), and the "Calm to
+  squall" section cross-fades three stills as you scroll through it.
+- Guard rails: reduced motion or Save-Data gets no autoplay (a "Play reel" button instead) and
+  the storm becomes a grid of captioned stills; the scroll cue is hidden. Native scroll only, no
+  scroll-jacking. Everything else (slider, peel, radar, pelican video) waits for the visitor.
+
+## 2026-12-07 — Ready About: drop the week-one vs now slider
+- Decision: Fig. 01's Oct 18 vs Nov 27 drag-to-compare slider is removed from /ready-about; later figures renumbered.
+- Reasoning: Ben's review of the preview: the two frames don't line up (different camera, panels), so it isn't a fair comparison. The CompareSlider component and its stories stay for a matched pair later.
 
 ## 2026-12-07 — Fluid type scale; wider reading columns; readable captions (Ben)
 - Decision: (Ben approved Claude's proposal) The type scale in `src/tokens/tokens.css` is now
@@ -1569,6 +1606,15 @@ against WCAG AA, tech debt criteria, and mobile readiness. Four decisions made:
   is now in ems so "CURRENT SITE" stays on one line. Verified at 360, 390, 1440, and 2560px:
   no horizontal overflow on any route. The unrouted archive pages (`HomePage`,
   `CaseStudyPage`, explorations) keep their old pixel sizes.
-- Open question: The Ready About branch has its own heading caps (`.h2` at 30ch and the footer
+- Open question (fixed on the Ready About branch, 2026-12-07): The Ready About branch has its own heading caps (`.h2` at 30ch and the footer
   heading at 20ch in `ReadyAboutPage.module.css`) that break early in the same way. Fix them on
   that branch. Its hero uses `CaseStudyHero`, so the hero gets this fix when the branch merges.
+
+## 2026-12-07 — "Experiments" dropdown in the main nav (Ben)
+- Decision: (Ben) The nav gets an "Experiments" item before About, with a dropdown that lists
+  side projects. Ready About: Sailing is the first entry. The heading-cap open question above is
+  fixed on the Ready About branch (`.h2` 36ch, footer heading 28ch, both balanced).
+- How: a disclosure button (`aria-expanded`, `aria-controls`) over a plain list of links, not
+  an ARIA menu, so Tab moves through it as normal. Escape, a click outside or focus leaving
+  closes it. The visible label shortens to "Exp" at 640px and below, like "System", because
+  the row was already full at 360px; the accessible name stays "Experiments".

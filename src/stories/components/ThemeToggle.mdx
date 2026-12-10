@@ -15,7 +15,7 @@ Implements the full ARIA APG radiogroup keyboard pattern: only the checked optio
 
 ### Default — Retro active
 
-Retro is the default and starting state for a first-time visitor, or anyone without a saved preference.
+In Storybook the toggle starts on Retro (no attribute). On the live site Futuristic is the default for a first-time visitor (index.html ships `data-theme="futuristic"`, Bean 2026-12-10); Retro shows only for a saved "retro" preference.
 
 <Canvas of={ThemeToggleStories.Default} />
 
@@ -53,7 +53,7 @@ The Retro/Futuristic theme switch. Fixed home is the top-right of the NavBar —
 **Avoid**
 - Don't wrap this in a provider — theme state lives on `document.documentElement.dataset.theme`, read/written directly by `useTheme`.
 - Don't move it out of the NavBar's top-right corner.
-- Retro is always the default; only `"futuristic"` is ever written to the attribute or localStorage.
+- Futuristic is the site default and comes first in the control; a saved `"retro"` removes the attribute before first paint.
 
 ## Props
 

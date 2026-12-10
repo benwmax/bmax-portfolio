@@ -71,7 +71,10 @@ const TOPIC_CONTEXT: Record<string, string> = {
   'design-system': "the walkthrough on this site's design system",
   career: "Ben's career timeline",
   'looking-for': 'what Ben is looking for next',
-  'side-projects': "Ben's side projects (the joint bills planner, Sailing Sim, Sailing Study)",
+  'side-projects': "Ben's side projects (Ready About: Sailing)",
+  'ready-about': 'the walkthrough on Ready About: Sailing, his side project (page at /ready-about)',
+  'ready-about-chat':
+    'the walkthrough on Ready About: Sailing, his side project, opened from its page at /ready-about (they have just read it)',
 };
 
 // Structured, single-line JSON logs — Vercel captures stdout as Function

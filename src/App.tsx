@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useParams } from 'react-router-dom';
 import { ChatHome } from './pages/ChatHome';
 import { AboutPage } from './pages/AboutPage';
@@ -7,6 +8,11 @@ import { Contact } from './components/Contact';
 import { ScrollToTop } from './components/ScrollToTop';
 import { ChatProvider } from './context/ChatContext';
 import { DEEP_LINK_TOPICS } from './chat/topics';
+
+// Ready About (2026-12-07) is a long media page with inline diagrams (one is
+// ~115 KB of embedded map imagery), so it loads as its own chunk and the chat
+// homepage doesn't carry it.
+const ReadyAboutPage = lazy(() => import('./pages/ReadyAbout/ReadyAboutPage'));
 
 // Chat-first experiment (2026-10-29): the case study pages are gone and their
 // URLs open the chat on that project's walkthrough instead, so links already
@@ -36,6 +42,14 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/contact" element={<Contact />} />
+          <Route
+            path="/ready-about"
+            element={
+              <Suspense fallback={null}>
+                <ReadyAboutPage />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </ChatProvider>

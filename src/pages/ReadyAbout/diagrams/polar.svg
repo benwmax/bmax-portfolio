@@ -1,0 +1,63 @@
+<svg viewBox="0 0 300 520" role="img" aria-label="Polar chart: keelboat speed at each true wind angle for 6, 10 and 15 knots of wind. The game's speed (solid) sits over the racing-rating prediction (dashed); all 30 points are within 10 percent, the largest gap is 8 percent.">
+<path d="M40 200.0 A50.0 50.0 0 0 1 40 300.0" class="s-rule" fill="none"/>
+<text x="34" y="204.0" class="t-muted sm" text-anchor="end">2 kn</text>
+<path d="M40 150.0 A100.0 100.0 0 0 1 40 350.0" class="s-rule" fill="none"/>
+<text x="34" y="154.0" class="t-muted sm" text-anchor="end">4 kn</text>
+<path d="M40 100.0 A150.0 150.0 0 0 1 40 400.0" class="s-rule" fill="none"/>
+<text x="34" y="104.0" class="t-muted sm" text-anchor="end">6 kn</text>
+<path d="M40 50.0 A200.0 200.0 0 0 1 40 450.0" class="s-rule" fill="none"/>
+<text x="34" y="54.0" class="t-muted sm" text-anchor="end">8 kn</text>
+<line x1="40" y1="250" x2="40.0" y2="50.0" class="s-rule"/>
+<text x="40.0" y="35.2" class="t-muted sm" text-anchor="middle">0°</text>
+<line x1="40" y1="250" x2="181.4" y2="108.6" class="s-rule"/>
+<text x="194.7" y="99.3" class="t-muted sm" text-anchor="middle">45°</text>
+<line x1="40" y1="250" x2="240.0" y2="250.0" class="s-rule"/>
+<text x="246.0" y="254.0" class="t-muted sm" text-anchor="start">90°</text>
+<line x1="40" y1="250" x2="181.4" y2="391.4" class="s-rule"/>
+<text x="194.7" y="408.7" class="t-muted sm" text-anchor="middle">135°</text>
+<line x1="40" y1="250" x2="40.0" y2="450.0" class="s-rule"/>
+<text x="40.0" y="472.8" class="t-muted sm" text-anchor="middle">180°</text>
+<path d="M107.6 178.7 L124.7 183.8 L139.6 192.5 L153.5 219.6 L162.5 250.0 L136.8 285.2 L125.5 299.4 L102.4 312.4 L77.8 315.4 L49.2 315.1" class="pl1 ref" fill="none"/>
+<path d="M105.6 180.9 L120.6 187.0 L135.3 195.0 L152.5 219.8 L158.2 250.0 L144.1 287.9 L129.4 301.6 L104.5 314.5 L76.6 313.4 L49.0 314.4" class="pl1 game" fill="none"/>
+<circle cx="105.6" cy="180.9" r="2.6" class="pd pl1"/>
+<circle cx="120.6" cy="187.0" r="2.6" class="pd pl1"/>
+<circle cx="135.3" cy="195.0" r="2.6" class="pd pl1"/>
+<circle cx="152.5" cy="219.8" r="2.6" class="pd pl1"/>
+<circle cx="158.2" cy="250.0" r="2.6" class="pd pl1"/>
+<circle cx="144.1" cy="287.9" r="2.6" class="pd pl1"/>
+<circle cx="129.4" cy="301.6" r="2.6" class="pd pl1"/>
+<circle cx="104.5" cy="314.5" r="2.6" class="pd pl1"/>
+<circle cx="76.6" cy="313.4" r="2.6" class="pd pl1"/>
+<circle cx="49.0" cy="314.4" r="2.6" class="pd pl1"/>
+<path d="M123.8 153.3 L150.3 163.8 L165.6 177.5 L182.5 211.8 L192.5 250.0 L169.7 297.2 L157.6 317.9 L132.8 342.8 L100.1 354.1 L54.7 354.5" class="pl2 ref" fill="none"/>
+<path d="M121.8 155.5 L147.4 166.1 L163.6 178.6 L183.0 211.7 L190.5 250.0 L175.3 299.3 L163.4 321.2 L134.0 344.0 L98.8 351.8 L54.5 353.5" class="pl2 game" fill="none"/>
+<circle cx="121.8" cy="155.5" r="2.6" class="pd pl2"/>
+<circle cx="147.4" cy="166.1" r="2.6" class="pd pl2"/>
+<circle cx="163.6" cy="178.6" r="2.6" class="pd pl2"/>
+<circle cx="183.0" cy="211.7" r="2.6" class="pd pl2"/>
+<circle cx="190.5" cy="250.0" r="2.6" class="pd pl2"/>
+<circle cx="175.3" cy="299.3" r="2.6" class="pd pl2"/>
+<circle cx="163.4" cy="321.2" r="2.6" class="pd pl2"/>
+<circle cx="134.0" cy="344.0" r="2.6" class="pd pl2"/>
+<circle cx="98.8" cy="351.8" r="2.6" class="pd pl2"/>
+<circle cx="54.5" cy="353.5" r="2.6" class="pd pl2"/>
+<path d="M123.8 145.1 L158.8 157.2 L174.9 172.1 L198.7 207.5 L208.8 250.0 L197.9 307.5 L188.5 335.7 L155.8 365.8 L116.0 381.6 L59.2 386.9" class="pl3 ref" fill="none"/>
+<path d="M123.6 145.3 L156.2 159.2 L172.3 173.6 L198.7 207.5 L211.2 250.0 L198.6 307.7 L195.5 339.7 L151.7 361.7 L111.2 373.4 L60.8 397.8" class="pl3 game" fill="none"/>
+<circle cx="123.6" cy="145.3" r="2.6" class="pd pl3"/>
+<circle cx="156.2" cy="159.2" r="2.6" class="pd pl3"/>
+<circle cx="172.3" cy="173.6" r="2.6" class="pd pl3"/>
+<circle cx="198.7" cy="207.5" r="2.6" class="pd pl3"/>
+<circle cx="211.2" cy="250.0" r="2.6" class="pd pl3"/>
+<circle cx="198.6" cy="307.7" r="2.6" class="pd pl3"/>
+<circle cx="195.5" cy="339.7" r="2.6" class="pd pl3"/>
+<circle cx="151.7" cy="361.7" r="2.6" class="pd pl3"/>
+<circle cx="111.2" cy="373.4" r="2.6" class="pd pl3"/>
+<circle cx="60.8" cy="397.8" r="2.6" class="pd pl3"/>
+<line x1="40" y1="488" x2="58" y2="488" class="pl1 game"/>
+<text x="64" y="492" class="t-ink sm">6 kn</text>
+<line x1="112" y1="488" x2="130" y2="488" class="pl2 game"/>
+<text x="136" y="492" class="t-ink sm">10 kn</text>
+<line x1="184" y1="488" x2="202" y2="488" class="pl3 game"/>
+<text x="208" y="492" class="t-ink sm">15 kn wind</text>
+<text x="40" y="512" class="t-muted sm">Solid: game. Dashed: rating prediction.</text>
+</svg>

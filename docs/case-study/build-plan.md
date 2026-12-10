@@ -48,6 +48,7 @@ See decisions.md 2026-07-29.
 | 4 | Site Assembly | Complete (2026-10-08) — OG images shipped as generated placeholders | — |
 | 5 | QA and Pre-Launch | In progress — Lighthouse/cross-browser/a11y/links/console/typography/dark-mode all complete; real-device testing skipped by Ben for launch (2026-10-09); image checks done 2026-11-01 | — |
 | 6 | Launch | Live 2026-10-26 — viewbens.work cut over and verified; sitemap submission (Ben) and launch journal entry remain | — |
+| — | Side project: Ready About | Built 2026-12-07 on branch `claude/ready-about-page` (Vercel preview); awaiting Ben's review and the hero loop | Ben (review), reel thread (hero loop) |
 | 7 | Meta Case Study | In progress — written 2026-07-29; hidden 2026-10-08; rewritten around the chat-first pivot and re-listed 2026-11-01; screenshots and before/after remain | — |
 
 ---
@@ -560,6 +561,24 @@ independently; only the widget's visual styling depends on those.*
       `94–100` per the "change the copy, not the number" rule — Ben's call. See decisions.md
       2026-10-08.)*
 - [ ] Write final process-journal.md entry
+
+---
+
+## Side project — Ready About: Sailing (`/ready-about`)
+*Spec: the Ready About launch kit (mockup v9 + spec, Dec 5 launch decisions win). See
+decisions.md 2026-12-07.*
+
+- [x] Page at `/ready-about` from existing components plus five page pieces (2026-12-07)
+- [x] `ROUTE_META` entry, sitemap line, share image `public/og/ready-about.jpg` (2026-12-07)
+- [x] Chat: `ready-about` tour, first `SIDE_PROJECTS` entry, brief block, `TOPIC_CONTEXT`
+      entry (2026-12-07)
+- [x] Stories: `Components/Ready About`, `Pages/Ready About`, ImageCaption custom media
+      (2026-12-07)
+- [x] Branch pushed for a Vercel preview (2026-12-07)
+- [ ] Ben reviews the preview
+- [ ] Hero loop: drop `hero-1080.webm` / `hero-1080.mp4` into `public/ready-about/`
+- [ ] Later file swaps: final reel, release-build re-shoots, frigate peel, "Get the game" link
+- [ ] Merge to main
 
 ---
 

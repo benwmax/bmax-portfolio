@@ -27,7 +27,7 @@ const meta = {
       avoid: [
         "Don't wrap this in a provider — theme state lives on document.documentElement.dataset.theme, read/written directly by useTheme.",
         "Don't move it out of the NavBar's top-right corner — that's its fixed home in every page template.",
-        'Retro is always the default; only "futuristic" is ever written to the attribute or localStorage.',
+        'Futuristic is the site default (index.html ships data-theme="futuristic"); a saved "retro" removes the attribute before first paint.',
       ],
     },
   },

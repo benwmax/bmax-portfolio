@@ -57,6 +57,8 @@ value has a CSS custom property. They are documented in `Foundations/Colors` and
 | Resume page | `ResumePage` (page component) |
 | 404 page | `NotFoundPage` (page component) |
 | Contact page | `Contact` (page component) |
+| Ready About side project page | `ReadyAboutPage` (`/ready-about`) |
+| Full-viewport hero reel, before/after slider, layer peel, storm scroll scrub, radar replay | `HeroReel`, `CompareSlider`, `LayerPeel`, `StormScrub`, `RadarReplay` — Ready About page only |
 
 ---
 
@@ -507,6 +509,7 @@ The case study page header. H1 is always a problem statement. Accent meta values
 | `title` | `string` | **Must be a problem statement:** "Modernizing X without Y" |
 | `subtitle` | `string` | 2–4 sentences of problem context |
 | `meta` | `MetaItem[]` | Array of `{ label, value, accent? }`. accent=true for hard numbers only |
+| `crumb` | `string` | Optional. Replaces the "Case study 0N · dates" eyebrow for a page that isn't a numbered case study (Ready About, 2026-12-07) |
 
 #### Content rules
 
@@ -538,6 +541,7 @@ Terminal-chrome frame for all case study screenshots. Never use a plain `<img>` 
 | `alt` | `string` | **Required whenever `src` is set** — enforced at the type level (a discriminated union), not just a convention. There is no default that lets a real screenshot silently ship as decorative. |
 | `tabLabel` | `string` | Format: "project · artifact-type" |
 | `caption` | `string` | Format: "Fig. 01 — description." |
+| `children` | `ReactNode` | Custom media in the same chrome (added 2026-12-07): an inline diagram, a slider, a canvas. Not with `src`. The body drops the 16:9 ratio and dot grid; the child sizes itself and names itself for screen readers. |
 
 #### Content rules
 
@@ -925,6 +929,26 @@ Contact page — two channel cards (email + LinkedIn) with copy-to-clipboard act
 - No contact form on this page — two channel cards are the contact method here
 - Don't change email address or timezone without checking with Ben
 - Don't confuse this with `ContactCard` — that's a separate, chat-only form that appears inline in the AI assistant on Home/case study pages, not on this page. See `ContactCard`'s section above.
+
+---
+
+### ReadyAboutPage
+
+**File:** `src/pages/ReadyAbout/ReadyAboutPage.tsx` (lazy-loaded route `/ready-about`)
+**Storybook:** `Pages/Ready About`; its five pieces in `Components/Ready About`
+(`src/components/ReadyAbout/`)
+
+Ben's side project page (2026-12-07): a hero reel, a `CaseStudyHero` brief, eleven short
+chapters and the site footer. Each chapter opens with the decision, then the evidence. Diagrams
+are inline SVGs in `src/pages/ReadyAbout/diagrams/` that read the `--ra-*` tokens; media is in
+`public/ready-about/`.
+
+**Pitfalls:**
+- No real boat or club names in copy or alt text ("keelboat", "Lakeside Yacht Club"); no "Get
+  the game" until a sign-up exists; no AI cost or hours; keep the "Agents couldn't" row
+- Text over footage uses `--ra-media-*` (light on dark in both themes), not page tokens
+- Only the hero autoplays; reduced motion gets stills. Don't add motion elsewhere
+- The hero loop is a file swap: `public/ready-about/hero-1080.webm` / `.mp4`
 
 ---
 
