@@ -1037,14 +1037,14 @@ export function ReadyAboutPage() {
               tabLabel="ready-about · the lift-off, frame by frame"
               caption="Fig. 06a — Three frames from the same take."
             >
-              <ul className={styles.strip} aria-label="The lift-off in three stills">
+              <ul className={`${styles.strip} ${styles.stripStack}`} aria-label="The lift-off in three stills">
                 {[
                   { src: 'pelicans-raft', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
                   { src: 'pelicans-run', alt: 'The first pelicans run along the water and open their wings.', cap: 'The boat comes inside 80 m' },
                   { src: 'pelicans-air', alt: 'The flock flies low over the water toward the camera.', cap: 'Up and away' },
                 ].map((s, i, all) => (
                   <li key={s.src}>
-                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} set={all} index={i} />
+                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} set={all} index={i} sizes={SIZES_THIRD_STACK} />
                     <span className={styles.chip} aria-hidden="true">
                       {s.cap}
                     </span>
@@ -1057,7 +1057,7 @@ export function ReadyAboutPage() {
                 tabLabel="ready-about · bird calendar"
                 caption="Fig. 06b — The lake's 11 birds by month, from the game's own table. Records: GBIF (iNaturalist and others), CC0 and CC BY."
               >
-                <Diagram svg={birdsSvg} className={`${styles.diaFit} ${styles.birds}`} />
+                <Diagram svg={birdsSvg} className={`${styles.diaFit} ${styles.birds}`} noZoom />
               </ImageCaption>
               <ImageCaption
                 tabLabel="ready-about · how they behave"
