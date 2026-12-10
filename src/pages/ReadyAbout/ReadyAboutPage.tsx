@@ -89,7 +89,11 @@ const REPO_URL = 'https://github.com/benwmax/sailing-sim';
  * text so they can read the --ra-* tokens (an <img> can't see page CSS) and
  * re-theme with the site. Each carries role="img" and an aria-label.
  */
-type Zoom = { kind: 'img'; src: string; alt: string } | { kind: 'svg'; html: string; alt: string };
+type ZoomShot = { src: string; alt: string; cap?: string };
+/** A still (alone, or one of a set the lightbox can step through) or a diagram. */
+type Zoom = { kind: 'img'; shots: ZoomShot[]; i: number } | { kind: 'svg'; html: string; alt: string };
+/** One still in a strip, as the strips list them. */
+type SetItem = { src: string; alt: string; cap?: string; widths?: number[] };
 const ZoomContext = createContext<(z: Zoom) => void>(() => {});
 
 function labelOf(svg: string) {
@@ -128,17 +132,25 @@ function Diagram({
   );
 }
 
-/** A still that opens larger. The button covers the image; the alt text stays on the img. */
+/**
+ * A still that opens larger. The button covers the image; the alt text stays
+ * on the img. Given its strip (`set`) and place in it, the lightbox can step
+ * to the strip's other stills (Bean, 2026-12-10).
+ */
 function ZoomImg({
   name,
   alt,
   caption,
   widths,
+  set,
+  index = 0,
 }: {
   name: string;
   alt: string;
   caption?: string;
   widths?: number[];
+  set?: readonly SetItem[];
+  index?: number;
 }) {
   const open = useContext(ZoomContext);
   const img = rs(name, widths);
@@ -155,7 +167,17 @@ function ZoomImg({
       <button
         type="button"
         className={styles.zoomCover}
-        onClick={() => open({ kind: 'img', src: img.big, alt })}
+        onClick={() =>
+          open(
+            set && set.length > 1
+              ? {
+                  kind: 'img',
+                  shots: set.map((s) => ({ src: rs(s.src, s.widths ?? widths).big, alt: s.alt, cap: s.cap })),
+                  i: index,
+                }
+              : { kind: 'img', shots: [{ src: img.big, alt, cap: caption }], i: 0 },
+          )
+        }
         aria-haspopup="dialog"
         aria-label={`Enlarge: ${caption ?? alt}`}
       >
@@ -167,35 +189,73 @@ function ZoomImg({
   );
 }
 
-/** One modal for every enlargeable still and diagram. Esc, the backdrop and Close all dismiss it. */
+/**
+ * One modal for every enlargeable still and diagram. Esc, the backdrop and
+ * Close all dismiss it. A still from a strip gets Previous / Next buttons, the
+ * arrow keys and a count, wrapping at the ends.
+ */
 function Lightbox({ zoom, onClose }: { zoom: Zoom | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [i, setI] = useState(0);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (zoom && !d.open) d.showModal();
     if (!zoom && d.open) d.close();
   }, [zoom]);
+  useEffect(() => {
+    if (zoom?.kind === 'img') setI(zoom.i);
+  }, [zoom]);
+  const shots = zoom?.kind === 'img' ? zoom.shots : [];
+  const n = shots.length;
+  const shot = shots[Math.min(i, n - 1)];
+  const step = (d: number) => setI((v) => (v + d + n) % n);
   return (
     <dialog
       ref={ref}
       className={styles.lightbox}
-      aria-label={zoom?.alt ?? 'Enlarged view'}
+      aria-label={zoom?.kind === 'svg' ? zoom.alt : (shot?.alt ?? 'Enlarged view')}
       onClose={onClose}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
+      onKeyDown={(e) => {
+        if (n < 2) return;
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          step(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          step(-1);
+        }
+      }}
     >
       {zoom && (
         <div className={styles.lbInner}>
-          <button type="button" className={styles.lbClose} onClick={onClose}>
-            Close ✕
-          </button>
-          {zoom.kind === 'img' ? (
-            <img className={styles.lbImg} src={zoom.src} alt={zoom.alt} />
-          ) : (
+          <div className={styles.lbBar}>
+            {n > 1 && (
+              <div className={styles.lbNav}>
+                <button type="button" className={styles.lbBtn} onClick={() => step(-1)} aria-label="Previous image">
+                  ← Prev
+                </button>
+                <span className={styles.lbCount} aria-live="polite">
+                  {i + 1} / {n}
+                  {shot?.cap ? ` · ${shot.cap}` : ''}
+                </span>
+                <button type="button" className={styles.lbBtn} onClick={() => step(1)} aria-label="Next image">
+                  Next →
+                </button>
+              </div>
+            )}
+            <button type="button" className={styles.lbClose} onClick={onClose}>
+              Close ✕
+            </button>
+          </div>
+          {zoom.kind === 'img' && shot ? (
+            <img className={styles.lbImg} src={shot.src} alt={shot.alt} />
+          ) : zoom.kind === 'svg' ? (
             <div className={`${styles.dia} ${styles.lbDia}`} dangerouslySetInnerHTML={{ __html: zoom.html }} />
-          )}
+          ) : null}
         </div>
       )}
     </dialog>
@@ -560,9 +620,9 @@ export function ReadyAboutPage() {
                 { src: 's14', alt: 'The keelboat reaching across the frame under fair-weather cumulus, its wake trailing.' },
                 { src: 'p3-realday-first', widths: FULL, alt: 'The keelboat off the club shore under a darkening, rain-heavy sky.' },
                 { src: 's09', alt: "The keelboat's foredeck and mast from the cockpit, the lake shore beyond." },
-              ].map((r) => (
+              ].map((r, i, all) => (
                 <li key={r.src} className={styles.ref}>
-                  <ZoomImg name={r.src} alt={r.alt} widths={'widths' in r ? r.widths : undefined} />
+                  <ZoomImg name={r.src} alt={r.alt} widths={'widths' in r ? r.widths : undefined} set={all} index={i} />
                   <span className={styles.chip} aria-hidden="true">
                     Game
                   </span>
@@ -720,9 +780,9 @@ export function ReadyAboutPage() {
               caption="Fig. 03c — Galveston in the game: the island from above, and a keelboat beating past a red channel buoy."
             >
               <ul className={`${styles.strip} ${styles.strip2}`} aria-label="Galveston in two stills">
-                {COAST.map((s) => (
+                {COAST.map((s, i, all) => (
                   <li key={s.src}>
-                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
+                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} set={all} index={i} />
                     <span className={styles.chip} aria-hidden="true">
                       {s.cap}
                     </span>
@@ -908,9 +968,9 @@ export function ReadyAboutPage() {
                 caption="Fig. 05b — The 1797 frigate, the biggest boat in the game: under sail, from the helm, and bow-on."
               >
                 <ul className={styles.strip} aria-label="The frigate in three stills">
-                  {FRIGATE.map((s) => (
+                  {FRIGATE.map((s, i, all) => (
                     <li key={s.src}>
-                      <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
+                      <ZoomImg name={s.src} alt={s.alt} caption={s.cap} set={all} index={i} />
                       <span className={styles.chip} aria-hidden="true">
                         {s.cap}
                       </span>
@@ -957,9 +1017,9 @@ export function ReadyAboutPage() {
                   { src: 'pelicans-raft', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
                   { src: 'pelicans-run', alt: 'The first pelicans run along the water and open their wings.', cap: 'The boat comes inside 80 m' },
                   { src: 'pelicans-air', alt: 'The flock flies low over the water toward the camera.', cap: 'Up and away' },
-                ].map((s) => (
+                ].map((s, i, all) => (
                   <li key={s.src}>
-                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
+                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} set={all} index={i} />
                     <span className={styles.chip} aria-hidden="true">
                       {s.cap}
                     </span>
@@ -1062,16 +1122,16 @@ export function ReadyAboutPage() {
               tabLabel="ready-about · decisions"
               caption="Fig. 07 — Decisions, 11 Oct to 18 Dec 2026. The amber band is the freeze before the first release."
             >
-              <Diagram svg={timelineSvg} />
+              <Diagram svg={timelineSvg} noZoom />
             </ImageCaption>
             <ImageCaption
               tabLabel="ready-about · then and now"
               caption="Fig. 07b — The same shot from the shore, seven weeks apart. The water now reflects the boat and shore, blocky clouds became soft ones, and a lawn of identical trees became reeds, a beach and a lit boathouse."
             >
               <ul className={`${styles.strip} ${styles.strip2}`} aria-label="The same shot on 18 October and 6 December">
-                {PAIR.map((s) => (
+                {PAIR.map((s, i, all) => (
                   <li key={s.src}>
-                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
+                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} set={all} index={i} />
                     <span className={styles.chip} aria-hidden="true">
                       {s.cap}
                     </span>
