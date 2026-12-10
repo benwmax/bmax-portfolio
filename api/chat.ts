@@ -2,6 +2,7 @@ import { readJsonCapped } from './lib/body';
 import { corsHeaders, isOriginAllowed } from './lib/cors';
 import { checkRateLimit } from './lib/rate-limit';
 import { SYSTEM_PROMPT } from './lib/system-prompt';
+import { GAME_KNOWLEDGE, wantsGameKnowledge } from './lib/game-knowledge';
 import {
   getSessionId,
   loadSession,
@@ -269,9 +270,27 @@ export default async function handler(req: Request): Promise<Response> {
 
   // Ephemeral, per-call addendum — never written to session history, so it
   // can't accumulate or drift from whatever page the visitor is on right now.
-  const systemPrompt = pageContext
-    ? `${SYSTEM_PROMPT}\n\n---\n\nCURRENT CONTEXT\n\nThe visitor was just shown ${TOPIC_CONTEXT[pageContext]}, as a pre-built walkthrough in this chat. You did not write it, but it used only facts from this brief. If their question is ambiguous or refers to "this," "that," or "this project" without naming one, assume they mean that topic unless they clearly indicate otherwise. Don't repeat the walkthrough back to them; add to it.`
-    : SYSTEM_PROMPT;
+  //
+  // System blocks, in cache order: the brief (cached), the game's deeper
+  // brief when this is a game conversation (cached as a second prefix), then
+  // the uncached per-call context line. Prompt caching cuts the cost and
+  // latency of resending the large, unchanging blocks on every turn.
+  const gameTalk = wantsGameKnowledge(
+    pageContext,
+    trimmed.filter((m) => m.role === 'user').map((m) => m.content),
+  );
+  const system: Array<{ type: 'text'; text: string; cache_control?: { type: 'ephemeral' } }> = [
+    { type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } },
+  ];
+  if (gameTalk) {
+    system.push({ type: 'text', text: GAME_KNOWLEDGE, cache_control: { type: 'ephemeral' } });
+  }
+  if (pageContext) {
+    system.push({
+      type: 'text',
+      text: `CURRENT CONTEXT\n\nThe visitor was just shown ${TOPIC_CONTEXT[pageContext]}, as a pre-built walkthrough in this chat. You did not write it, but it used only facts from this brief. If their question is ambiguous or refers to "this," "that," or "this project" without naming one, assume they mean that topic unless they clearly indicate otherwise. Don't repeat the walkthrough back to them; add to it.`,
+    });
+  }
 
   const requestStart = Date.now();
 
@@ -292,7 +311,7 @@ export default async function handler(req: Request): Promise<Response> {
       body: JSON.stringify({
         model: 'claude-haiku-4-5-20251001',
         max_tokens: MAX_OUTPUT_TOKENS,
-        system: systemPrompt,
+        system,
         messages: trimmed,
         stream: true,
       }),
@@ -397,6 +416,7 @@ export default async function handler(req: Request): Promise<Response> {
         stopReason,
         streamError,
         pageContext,
+        gameKnowledge: gameTalk,
       });
     },
   });
