@@ -28,7 +28,7 @@ export const SIDE_PROJECTS: SideProject[] = [
     title: 'Ready About: Sailing',
     year: '2026',
     summary:
-      'A realistic sailing sim on a real Texas lake, built by directing AI agents. I set direction and made every call; agents wrote the code, models and tests.',
+      'A realistic sailing sim on real lakes, bays and open water, built by directing AI agents. I set direction and made every call; agents wrote the code, models and tests.',
     tags: ['AI Collaboration', 'Directing agents', 'Simulation'],
     href: '/ready-about',
     image: {

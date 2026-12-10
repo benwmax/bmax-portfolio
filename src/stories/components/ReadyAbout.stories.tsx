@@ -59,7 +59,7 @@ export const Hero: Story = {
   render: () => (
     <HeroReel
       poster={`${M}/s01.jpg`}
-      alt="Sailboats moored at a club dock on a Texas lake, rendered in the game."
+      alt="Sailboats moored at a club dock on the game's home lake, rendered in the game."
       sources={[
         { src: `${M}/hero-1080.webm`, type: 'video/webm' },
         { src: `${M}/hero-1080.mp4`, type: 'video/mp4' },
