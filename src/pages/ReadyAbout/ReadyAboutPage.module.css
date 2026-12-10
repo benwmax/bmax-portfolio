@@ -141,10 +141,6 @@
   max-width: 760px;
 }
 
-.steps {
-  margin-top: var(--space-6);
-}
-
 .stats {
   margin-top: var(--space-6);
 }

@@ -10,7 +10,7 @@
 //   - first release Fri Dec 18.
 //
 // Built from existing components wherever one fits (NavBar, CaseStudyHero,
-// ImageCaption, RoleCallouts, ProcessSteps, StatGrid, Tag, Button). The five
+// ImageCaption, RoleCallouts, StatGrid, Tag, Button). The five
 // pieces nothing in the system could do live in src/components/ReadyAbout/.
 //
 // Media is in public/ready-about/. The hero loop is not delivered yet: the
@@ -29,7 +29,6 @@ import { Tag } from '../../components/Tag';
 import { CaseStudyHero } from '../../components/CaseStudyHero';
 import { ImageCaption } from '../../components/ImageCaption';
 import { RoleCallout, RoleCallouts } from '../../components/RoleCallout';
-import { ProcessStep, ProcessSteps } from '../../components/ProcessStep';
 import { StatBlock, StatGrid } from '../../components/StatBlock';
 import {
   HeroReel,
@@ -1063,56 +1062,10 @@ export function ReadyAboutPage() {
           </div>
         </section>
 
-        {/* ——— 09 · SHAPING THE GAME ——— */}
-        <section className={styles.ch} id="shaping" aria-labelledby="shaping-h">
-          <div className={styles.wrap}>
-            <div className={styles.crumb}>09 · Shaping the game</div>
-            <h2 className={styles.h2} id="shaping-h">
-              Testers report, agents fix, I decide.
-            </h2>
-            <p className={styles.lede}>
-              Feel and design changes wait for me, never for an agent. Everything else runs as a
-              loop.
-            </p>
-            <div className={styles.steps}>
-              <ProcessSteps>
-                <ProcessStep
-                  num={1}
-                  phase="Report"
-                  title="From inside the game"
-                  body="One key opens a form that attaches a screenshot and the game's state to a public feedback board."
-                  artifact="In-game form · Sentry"
-                />
-                <ProcessStep
-                  num={2}
-                  phase="Triage"
-                  title="A digest at 7:44 every morning"
-                  body="New reports, grouped and ranked. I pick what gets worked."
-                  artifact="Daily digest"
-                />
-                <ProcessStep
-                  num={3}
-                  phase="Fix"
-                  title="One agent per bug"
-                  body="It writes the fix and a test, then runs the gates on both machines."
-                  artifact="Tests · fps floor · screenshots"
-                />
-                <ProcessStep
-                  num={4}
-                  phase="Ship"
-                  title="A Friday build for testers"
-                  body="A packaged Windows build, with notes on what changed."
-                  artifact="Windows package"
-                />
-              </ProcessSteps>
-            </div>
-          </div>
-        </section>
-
-        {/* ——— 10 · NINE WEEKS ——— */}
+        {/* ——— 09 · NINE WEEKS ——— */}
         <section className={styles.ch} id="timeline" aria-labelledby="timeline-h">
           <div className={styles.wrap}>
-            <div className={styles.crumb}>10 · Nine weeks</div>
+            <div className={styles.crumb}>09 · Nine weeks</div>
             <h2 className={styles.h2} id="timeline-h">
               Two days to a playable&nbsp;sim. Eight&nbsp;weeks of decisions to make it good.
             </h2>
@@ -1144,10 +1097,10 @@ export function ReadyAboutPage() {
           </div>
         </section>
 
-        {/* ——— 11 · OUTCOMES + CLOSE ——— */}
+        {/* ——— 10 · OUTCOMES + CLOSE ——— */}
         <section className={styles.ch} id="close" aria-labelledby="close-h">
           <div className={styles.wrap}>
-            <div className={styles.crumb}>11 · Outcomes</div>
+            <div className={styles.crumb}>10 · Outcomes</div>
             <h2 className="sr-only" id="close-h">
               Outcomes
             </h2>
