@@ -585,8 +585,9 @@
 .highlight {
   width: 100%;
   display: grid;
-  grid-template-columns: 150px 1fr auto;
+  grid-template-columns: 240px 1fr auto;
   grid-template-areas:
+    'name main go'
     'stat main go'
     'statLabel main go';
   column-gap: var(--space-5);
@@ -630,9 +631,10 @@
   grid-area: stat;
   font-family: var(--font-mono-display);
   font-weight: 700;
-  font-size: var(--text-3xl);
-  letter-spacing: -0.02em;
-  line-height: 1;
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin-top: var(--space-2);
   color: var(--color-green-accent);
 }
 
@@ -640,7 +642,7 @@
   grid-area: statLabel;
   align-self: start;
   font-family: var(--font-sans);
-  font-size: var(--text-md);
+  font-size: var(--text-base);
   line-height: var(--leading-snug);
   color: var(--color-text-secondary);
 }
@@ -653,12 +655,12 @@
 }
 
 .highlightName {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-3);
+  grid-area: name;
   font-family: var(--font-mono-display);
-  font-size: var(--text-xl);
+  font-weight: 700;
+  font-size: var(--text-3xl);
+  letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--color-text-primary);
 }
 
@@ -1153,6 +1155,7 @@
   .highlight {
     grid-template-columns: 1fr auto;
     grid-template-areas:
+      'name go'
       'stat go'
       'statLabel go'
       'main go';
