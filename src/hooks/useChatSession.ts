@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import type { ChatWidgetStatus } from '../components/ChatInput';
 import type { ContactDraft, ContactFormStatus, ContactSubmission } from '../components/ContactCard';
 import { parseWidgetTags } from '../chat/widgetIds';
+import { loadChat, saveChat } from './chatPersistence';
 import type { WidgetId } from '../chat/widgetIds';
 import { getTopic, topicForPrompt } from '../chat/topics';
 import type { FollowUp, TopicId } from '../chat/topics';
@@ -184,6 +185,12 @@ export interface UseChatSessionOptions {
   /** Storybook / test — intercepts submit instead of calling /api/chat. */
   onSubmit?: (text: string) => void;
   initialMessages?: Message[];
+  /**
+   * Save the conversation to sessionStorage and restore it on load, so a
+   * refresh keeps the chat (src/hooks/chatPersistence.ts). Only the app's one
+   * shared session (ChatProvider) sets it; stories and fallbacks don't.
+   */
+  persist?: boolean;
 }
 
 export interface UseChatSession {
@@ -245,8 +252,11 @@ export interface UseChatSession {
 export function useChatSession({
   onSubmit,
   initialMessages = [],
+  persist = false,
 }: UseChatSessionOptions = {}): UseChatSession {
-  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  // Read once, on the first render, so a refresh starts where it left off.
+  const [restored] = useState(() => (persist ? loadChat() : null));
+  const [messages, setMessages] = useState<Message[]>(restored?.messages ?? initialMessages);
   const [chatStatus, setChatStatus] = useState<ChatWidgetStatus>('online');
   const [activeSuggestions, setActiveSuggestions] = useState<string[]>([]);
   const [fabRevealed, setFabRevealed] = useState(false);
@@ -259,8 +269,10 @@ export function useChatSession({
   const showContactCard = contactCardAfter !== null;
   const [contactFormStatus, setContactFormStatus] = useState<ContactFormStatus>('idle');
   const [contactErrorText, setContactErrorText] = useState<string | undefined>(undefined);
-  const [followUps, setFollowUps] = useState<FollowUp[]>([]);
-  const [playedTopics, setPlayedTopics] = useState<ReadonlySet<string>>(() => new Set());
+  const [followUps, setFollowUps] = useState<FollowUp[]>(restored?.followUps ?? []);
+  const [playedTopics, setPlayedTopics] = useState<ReadonlySet<string>>(
+    () => new Set(restored?.playedTopics ?? []),
+  );
 
   // A failed send left status 'error' behind, so a card surfaced again later opened
   // blank but still showing the old error. Dismissing clears it, unless the message
@@ -293,7 +305,7 @@ export function useChatSession({
   }, []);
 
   // Refs, not state — read at submit time, shouldn't themselves trigger renders.
-  const pageContextRef = useRef<string | null>(null);
+  const pageContextRef = useRef<string | null>(restored?.pageContext ?? null);
   const announcedRef = useRef<Set<string>>(new Set());
   // Mirrors `messages` so handleSubmit can work out where the contact card
   // should land without closing over the array — depending on it would rebuild
@@ -301,10 +313,22 @@ export function useChatSession({
   // current at submit time: a submit can't begin while one is in flight
   // (submittingRef below), and nothing else appends between the click and this
   // read.
-  const messagesRef = useRef<Message[]>(initialMessages);
+  const messagesRef = useRef<Message[]>(restored?.messages ?? initialMessages);
   useEffect(() => {
     messagesRef.current = messages;
   }, [messages]);
+
+  // Keep the saved copy current. Streaming updates land here too, so a refresh
+  // mid-reply keeps what had arrived (an empty bubble is dropped on load).
+  useEffect(() => {
+    if (!persist) return;
+    saveChat({
+      messages,
+      playedTopics: [...playedTopics],
+      followUps,
+      pageContext: pageContextRef.current,
+    });
+  }, [persist, messages, playedTopics, followUps]);
   // Synchronous submit lock: `chatStatus` is React state and updates on the
   // next render, so a fast double-trigger (e.g. Enter then a stray click)
   // before that render could otherwise pass the isLoading check twice and
