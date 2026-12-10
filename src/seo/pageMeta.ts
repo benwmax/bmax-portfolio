@@ -90,10 +90,10 @@ const CONTACT_META: PageMeta = {
 const READY_ABOUT_META: PageMeta = {
   title: 'Ready About: Sailing — Ben Maxwell',
   description:
-    'A realistic sailing sim on a real Texas lake, built by one designer directing AI agents: research, physics, real weather, wildlife and boats.',
+    'A realistic sailing sim on real lakes, bays and open water, built by one designer directing AI agents: research, physics, real weather, wildlife and boats.',
   ogTitle: 'Ready About: Sailing, built by one designer and AI agents',
   ogDescription:
-    'A realistic sailing sim on a real Texas lake: research, physics, real weather and boats, and how an AI-agent studio of one made it.',
+    'A realistic sailing sim on real lakes, bays and open water: research, physics, real weather and boats, and how an AI-agent studio of one made it.',
   path: '/ready-about',
   image: '/og/ready-about.jpg',
 };
