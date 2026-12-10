@@ -371,13 +371,14 @@ const TOPIC_LIST: Topic[] = [
         text: 'His side project: a realistic sailing sim on a real Texas lake, built in nine weeks by directing AI agents. He set direction and made every call; agents wrote the code, 3D models and tests, and nothing merged without passing a gate.',
       },
       {
-        text: 'What the agents couldn\'t do — tell whether it felt right on the water, or decide what to cut — stayed with him. The whole story has its own page:',
+        text: "What the agents couldn't do — tell whether it felt right on the water, or decide what to cut — stayed with him. The whole story has its own page:",
         widgets: ['side-projects'],
       },
     ],
     followUps: [
-      { label: 'How does AI fit his process?', topic: 'ai' },
-      { label: 'How was this site built?', topic: 'portfolio' },
+      { label: 'How do the waves work?' },
+      { label: 'How did he run the AI agents?' },
+      { label: 'How does the boat sail on real physics?' },
     ],
   },
 
@@ -401,8 +402,9 @@ const TOPIC_LIST: Topic[] = [
       },
     ],
     followUps: [
-      { label: 'How does AI fit his process?', topic: 'ai' },
-      { label: 'How was this site built?', topic: 'portfolio' },
+      { label: 'How do the waves work?' },
+      { label: 'How do the storms work?' },
+      { label: 'How did he run the AI agents?' },
     ],
   },
 
@@ -655,6 +657,37 @@ export const DEEP_LINK_TOPICS: Record<string, TopicId> = {
  * Unplayed topics to offer when a tour or reply has no follow-ups of its own,
  * so the visitor is never left at a dead end.
  */
+// Ready About (Bean, 2026-12-10): suggested questions about the game, like the
+// case studies' follow-ups. No topic, so a chip sends its label to the model,
+// which answers from the game brief (api/lib/game-knowledge.ts). Each answer
+// in a game conversation offers the questions not asked yet
+// (useChatSession). Keep every one answerable from that brief.
+export const GAME_QUESTIONS: readonly string[] = [
+  'How do the waves work?',
+  'How does the boat sail on real physics?',
+  'How do the storms work?',
+  'How did he check it was realistic?',
+  'How did he run the AI agents?',
+  'How was the lake rebuilt?',
+  "What couldn't the agents do?",
+  'How were the boats built?',
+];
+
+/** Topic ids whose conversation is about the game. */
+export const GAME_TOPICS: ReadonlySet<string> = new Set([
+  'ready-about',
+  'ready-about-chat',
+  'side-projects',
+]);
+
+/** The next game questions the visitor hasn't asked, as follow-up chips. */
+export function gameFollowUps(asked: readonly string[], count = 3): FollowUp[] {
+  const done = new Set(asked.map((a) => a.trim().toLowerCase()));
+  return GAME_QUESTIONS.filter((q) => !done.has(q.toLowerCase()))
+    .slice(0, count)
+    .map((label) => ({ label }));
+}
+
 export function suggestNextTopics(played: ReadonlySet<string>, count = 3): FollowUp[] {
   return visibleTopics()
     .filter((t) => !played.has(t.id) && t.id !== 'contact' && t.id !== 'resume')
