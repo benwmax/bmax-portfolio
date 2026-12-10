@@ -827,90 +827,12 @@ export function ReadyAboutPage() {
           ]}
         />
 
-        {/* ——— 07 · WILDLIFE ——— */}
-        <section className={styles.ch} id="wildlife" aria-labelledby="wildlife-h">
-          <div className={styles.wrap}>
-            <div className={styles.crumb}>07 · Wildlife</div>
-            <h2 className={styles.h2} id="wildlife-h">
-              The birds keep the lake's real calendar.
-            </h2>
-            <p className={styles.lede}>
-              Every bird comes from public sighting records: the right species for the month, the
-              hour and the weather. White pelicans arrive in October, leave in April, and lift off
-              if you sail too close.
-            </p>
-          </div>
-          <figure className={styles.bleedFig}>
-            <WildVideo
-              src={`${MEDIA}/pelicans-lift.mp4`}
-              poster={rs('pelicans-air', FULL).src}
-              label="A raft of 24 white pelicans runs across the water and takes off as a keelboat sails toward them."
-            />
-            <figcaption className={`${styles.wrap} ${styles.bleedCap}`}>
-              Fig. 05 — 24 white pelicans on Lake Ray Hubbard, late November. The video plays on its
-              own as you reach it, muted, and pauses when you scroll away.
-            </figcaption>
-          </figure>
-          <div className={styles.wrap}>
-            <ImageCaption
-              tabLabel="ready-about · the lift-off, frame by frame"
-              caption="Fig. 05a — Three frames from the same take."
-            >
-              <ul className={styles.strip} aria-label="The lift-off in three stills">
-                {[
-                  { src: 'pelicans-raft', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
-                  { src: 'pelicans-run', alt: 'The first pelicans run along the water and open their wings.', cap: 'The boat comes inside 80 m' },
-                  { src: 'pelicans-air', alt: 'The flock flies low over the water toward the camera.', cap: 'Up and away' },
-                ].map((s) => (
-                  <li key={s.src}>
-                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
-                    <span className={styles.chip} aria-hidden="true">
-                      {s.cap}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </ImageCaption>
-            <div className={styles.wild}>
-              <ImageCaption
-                tabLabel="ready-about · bird calendar"
-                caption="Fig. 05b — The lake's 11 birds by month, from the game's own table. Records: GBIF (iNaturalist and others), CC0 and CC BY."
-              >
-                <Diagram svg={birdsSvg} className={`${styles.diaFit} ${styles.birds}`} />
-              </ImageCaption>
-              <ImageCaption
-                tabLabel="ready-about · how they behave"
-                caption="Fig. 05c — Five rules the birds follow in the game."
-              >
-                <ul className={styles.rules}>
-                  {BIRD_RULES.map((r) => (
-                    <li key={r.when}>
-                      <b>{r.when}</b>
-                      {r.what}
-                    </li>
-                  ))}
-                </ul>
-              </ImageCaption>
-            </div>
-            <div className={styles.tags}>
-              <Tag variant="green" label="11 lake birds" />
-              <Tag variant="green" label="5 sailing areas" />
-              <Tag variant="green" label="No eBird data" />
-            </div>
-            <Details summary="Go deeper: where the birds come from">
-              Each sailing area has its own table, built from public sighting records with licences
-              that allow a game to be sold. Birds are the first phase; more wildlife comes after
-              the first release.
-            </Details>
-          </div>
-        </section>
-
-        {/* ——— 08 · BOATS ——— */}
+        {/* ——— 07 · BOATS ——— */}
         <section className={styles.ch} id="boats" aria-labelledby="boats-h">
           <LayerPin onProgress={setPeel}>
           <div className={`${styles.wrap} ${styles.split} ${styles.wide}`}>
             <div>
-              <div className={styles.crumb}>08 · Boats</div>
+              <div className={styles.crumb}>07 · Boats</div>
               <h2 className={styles.h2} id="boats-h">
                 Every boat goes through the same four passes.
               </h2>
@@ -927,7 +849,7 @@ export function ReadyAboutPage() {
             <div className={styles.peelFit}>
             <ImageCaption
               tabLabel="ready-about · keelboat layers"
-              caption={`Fig. 06 — ${peel === null ? 'Drag' : 'Scroll'} to build the boat up: the drawn plan, then one frame of the keelboat rendered three ways. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing.`}
+              caption={`Fig. 05 — ${peel === null ? 'Drag' : 'Scroll'} to build the boat up: the drawn plan, then one frame of the keelboat rendered three ways. The wireframe view skips sail cloth, so only the rig lines show. The plan layer is a drawing.`}
             >
               <LayerPeel
                 progress={peel}
@@ -985,7 +907,7 @@ export function ReadyAboutPage() {
             <div className={styles.spanAll}>
               <ImageCaption
                 tabLabel="ready-about · the frigate"
-                caption="Fig. 06b — The 1797 frigate, the biggest boat in the game: under sail, from the helm, and bow-on."
+                caption="Fig. 05b — The 1797 frigate, the biggest boat in the game: under sail, from the helm, and bow-on."
               >
                 <ul className={styles.strip} aria-label="The frigate in three stills">
                   {FRIGATE.map((s) => (
@@ -999,6 +921,84 @@ export function ReadyAboutPage() {
                 </ul>
               </ImageCaption>
             </div>
+          </div>
+        </section>
+
+        {/* ——— 08 · WILDLIFE ——— */}
+        <section className={styles.ch} id="wildlife" aria-labelledby="wildlife-h">
+          <div className={styles.wrap}>
+            <div className={styles.crumb}>08 · Wildlife</div>
+            <h2 className={styles.h2} id="wildlife-h">
+              The birds keep the lake's real calendar.
+            </h2>
+            <p className={styles.lede}>
+              Every bird comes from public sighting records: the right species for the month, the
+              hour and the weather. White pelicans arrive in October, leave in April, and lift off
+              if you sail too close.
+            </p>
+          </div>
+          <figure className={styles.bleedFig}>
+            <WildVideo
+              src={`${MEDIA}/pelicans-lift.mp4`}
+              poster={rs('pelicans-air', FULL).src}
+              label="A raft of 24 white pelicans runs across the water and takes off as a keelboat sails toward them."
+            />
+            <figcaption className={`${styles.wrap} ${styles.bleedCap}`}>
+              Fig. 06 — 24 white pelicans on Lake Ray Hubbard, late November. The video plays on its
+              own as you reach it, muted, and pauses when you scroll away.
+            </figcaption>
+          </figure>
+          <div className={styles.wrap}>
+            <ImageCaption
+              tabLabel="ready-about · the lift-off, frame by frame"
+              caption="Fig. 06a — Three frames from the same take."
+            >
+              <ul className={styles.strip} aria-label="The lift-off in three stills">
+                {[
+                  { src: 'pelicans-raft', alt: 'White pelicans resting in a line on the lake.', cap: 'Resting' },
+                  { src: 'pelicans-run', alt: 'The first pelicans run along the water and open their wings.', cap: 'The boat comes inside 80 m' },
+                  { src: 'pelicans-air', alt: 'The flock flies low over the water toward the camera.', cap: 'Up and away' },
+                ].map((s) => (
+                  <li key={s.src}>
+                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} />
+                    <span className={styles.chip} aria-hidden="true">
+                      {s.cap}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </ImageCaption>
+            <div className={styles.wild}>
+              <ImageCaption
+                tabLabel="ready-about · bird calendar"
+                caption="Fig. 06b — The lake's 11 birds by month, from the game's own table. Records: GBIF (iNaturalist and others), CC0 and CC BY."
+              >
+                <Diagram svg={birdsSvg} className={`${styles.diaFit} ${styles.birds}`} />
+              </ImageCaption>
+              <ImageCaption
+                tabLabel="ready-about · how they behave"
+                caption="Fig. 06c — Five rules the birds follow in the game."
+              >
+                <ul className={styles.rules}>
+                  {BIRD_RULES.map((r) => (
+                    <li key={r.when}>
+                      <b>{r.when}</b>
+                      {r.what}
+                    </li>
+                  ))}
+                </ul>
+              </ImageCaption>
+            </div>
+            <div className={styles.tags}>
+              <Tag variant="green" label="11 lake birds" />
+              <Tag variant="green" label="5 sailing areas" />
+              <Tag variant="green" label="No eBird data" />
+            </div>
+            <Details summary="Go deeper: where the birds come from">
+              Each sailing area has its own table, built from public sighting records with licences
+              that allow a game to be sold. Birds are the first phase; more wildlife comes after
+              the first release.
+            </Details>
           </div>
         </section>
 
