@@ -195,22 +195,27 @@ function ZoomImg({
  * Close all dismiss it. A still from a strip gets Previous / Next buttons, the
  * arrow keys and a count, wrapping at the ends.
  */
-function Lightbox({ zoom, onClose }: { zoom: Zoom | null; onClose: () => void }) {
+function Lightbox({
+  zoom,
+  onClose,
+  onStep,
+}: {
+  zoom: Zoom | null;
+  onClose: () => void;
+  onStep: (d: number) => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [i, setI] = useState(0);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (zoom && !d.open) d.showModal();
     if (!zoom && d.open) d.close();
   }, [zoom]);
-  useEffect(() => {
-    if (zoom?.kind === 'img') setI(zoom.i);
-  }, [zoom]);
   const shots = zoom?.kind === 'img' ? zoom.shots : [];
   const n = shots.length;
-  const shot = shots[Math.min(i, n - 1)];
-  const step = (d: number) => setI((v) => (v + d + n) % n);
+  const i = zoom?.kind === 'img' ? zoom.i : 0;
+  const shot = shots[i];
+  const step = onStep;
   return (
     <dialog
       ref={ref}
@@ -1170,7 +1175,13 @@ export function ReadyAboutPage() {
           <span>© 2026 Ben Maxwell · viewbens.work</span>
         </div>
       </footer>
-      <Lightbox zoom={zoom} onClose={() => setZoom(null)} />
+      <Lightbox
+        zoom={zoom}
+        onClose={() => setZoom(null)}
+        onStep={(d) =>
+          setZoom((z) => (z?.kind === 'img' ? { ...z, i: (z.i + d + z.shots.length) % z.shots.length } : z))
+        }
+      />
     </div>
     </ZoomContext.Provider>
   );
