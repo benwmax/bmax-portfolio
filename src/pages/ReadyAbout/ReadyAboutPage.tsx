@@ -656,7 +656,8 @@ export function ReadyAboutPage() {
             </h2>
             <p className={styles.lede}>
               Sail and keel forces drive the keelboat, not canned animation. I checked its speed
-              against measured racing data: all 30 test points land within 10% of the real boat.
+              against the real boat's racing-rating predictions: all 30 test points land within
+              10%.
             </p>
             <div className={styles.phys}>
               <ImageCaption
@@ -667,14 +668,14 @@ export function ReadyAboutPage() {
               </ImageCaption>
               <ImageCaption
                 tabLabel="ready-about · polar"
-                caption="Fig. 02b — Speed at each wind angle in 6, 10 and 15 knots, game (solid) over measured (dashed). Largest gap: 8%, dead downwind in 15 knots."
+                caption="Fig. 02b — Speed at each wind angle in 6, 10 and 15 knots, game (solid) over the rating prediction (dashed). Largest gap: 8%, dead downwind in 15 knots."
               >
                 <Diagram svg={polarSvg} className={`${styles.diaFit} ${styles.polar}`} noZoom />
               </ImageCaption>
             </div>
             <Details summary="Go deeper: where the numbers come from">
               The reference is the median of 13 race certificates for this 22-foot one-design
-              keelboat from the Offshore Racing Congress's prediction program. The physics is plain
+              keelboat from the Offshore Racing Congress's velocity prediction program. The physics is plain
               C++ that builds outside Unreal, and a test fails the build if any point drifts past
               10%.
             </Details>
@@ -734,8 +735,13 @@ export function ReadyAboutPage() {
                 onExpand={() =>
                   openZoom({
                     kind: 'img',
-                    src: rs('p4-topdown-only', FULL).big,
-                    alt: "The game's Lake Ray Hubbard seen from high above: the lake's arms, bridges and shoreline.",
+                    i: 0,
+                    shots: [
+                      {
+                        src: rs('p4-topdown-only', FULL).big,
+                        alt: "The game's Lake Ray Hubbard seen from high above: the lake's arms, bridges and shoreline.",
+                      },
+                    ],
                   })
                 }
               />
@@ -828,7 +834,8 @@ export function ReadyAboutPage() {
             </h2>
             <p className={styles.lede}>
               Pick a date and the game rebuilds that day's wind from NOAA models and radar. On 11
-              June 2023 a squall crossed the lake with 41-knot gusts; the game replays it.
+              June 2023 a squall crossed the lake, and a nearby airport station logged a 41-knot
+              gust; the game replays it.
             </p>
             <ImageCaption
               tabLabel="ready-about · 2023-06-11 replay"
@@ -862,8 +869,8 @@ export function ReadyAboutPage() {
               <Tag variant="green" label="HRRR · MRMS · ASOS" />
             </div>
             <Details summary="Go deeper: the storm model">
-              The downburst uses Vicroy's NASA model (1991), the one flight simulators use for wind
-              shear. The gust front moves as a current of cold air, its speed set by the outflow's
+              The downburst uses Vicroy's NASA model (1991), built to simulate the wind shear
+              aircraft meet near the ground. The gust front moves as a current of cold air, its speed set by the outflow's
               depth and coldness.
             </Details>
           </div>
@@ -1057,7 +1064,7 @@ export function ReadyAboutPage() {
             <div className={styles.tags}>
               <Tag variant="green" label="11 lake birds" />
               <Tag variant="green" label="5 sailing areas" />
-              <Tag variant="green" label="No eBird data" />
+              <Tag variant="green" label="Open-licence records" />
             </div>
             <Details summary="Go deeper: where the birds come from">
               Each sailing area has its own table, built from public sighting records with licences
@@ -1133,9 +1140,14 @@ export function ReadyAboutPage() {
               </Button>
             </div>
             <p className={styles.credits}>
-              Data: USGS 3DEP, Texas Water Development Board, OpenStreetMap contributors, NOAA
-              (HRRR, MRMS, ASOS, ENC, CO-OPS), Offshore Racing Congress; bird records from GBIF
-              (iNaturalist and others). Built with Unreal Engine.
+              Data: USGS 3DEP, Texas Water Development Board,{' '}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+                © OpenStreetMap contributors
+              </a>{' '}
+              (ODbL), NOAA (HRRR, MRMS, ASOS, ENC, CO-OPS), Offshore Racing Congress; bird records
+              from GBIF (iNaturalist and others, CC0 and CC BY). No agency or organisation named
+              here endorses the game. Its charts and tides are for play, not navigation. Built with
+              Unreal Engine; Unreal Engine is a trademark of Epic Games, Inc.
             </p>
           </div>
         </section>
