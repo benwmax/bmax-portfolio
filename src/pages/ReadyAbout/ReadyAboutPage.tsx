@@ -1128,7 +1128,7 @@ export function ReadyAboutPage() {
               <Button variant="primary" href={REPO_URL}>
                 View the code ↗<span className="sr-only"> (opens in new tab)</span>
               </Button>
-              <Button variant="ghost" href="/">
+              <Button variant="ghost" href="/work/ready-about">
                 Ask the chat about it ›
               </Button>
             </div>
