@@ -42,14 +42,14 @@ export function Highlights() {
                     <CaseStudyArt variant={art} wash={false} />
                   </span>
                 )}
+                {/* The company leads; its headline number sits under it, smaller
+                    (Ben, 2026-12-10). */}
+                <span className={styles.highlightName}>{name}</span>
                 <span className={styles.highlightStat}>{stat.value}</span>
                 <span className={styles.highlightStatLabel}>{stat.label}</span>
                 <span className={styles.highlightMain}>
-                  <span className={styles.highlightName}>
-                    {name}
-                    <span className={styles.highlightTag}>
-                      {tag} · {card?.year ?? content.dateRange}
-                    </span>
+                  <span className={styles.highlightTag}>
+                    {tag} · {card?.year ?? content.dateRange}
                   </span>
                   <span className={styles.highlightDesc}>{card?.desc ?? content.heroTitle}</span>
                 </span>
