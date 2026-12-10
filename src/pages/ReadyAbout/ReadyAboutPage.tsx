@@ -56,8 +56,6 @@ const FRAMED = [800, 1280, 1920, 2560];
 // Masters narrower than 4K: the files at the larger names are native-size
 // copies, so the srcset lists only real widths (PC export, 2026-12-07).
 const NATIVE: Record<string, number> = {
-  'pair-oct18': 1920,
-  'pair-dec7': 1920,
   'pelicans-raft': 1920,
   'pelicans-run': 1920,
   'pelicans-air': 1920,
@@ -439,18 +437,35 @@ const FRIGATE = [
   },
 ];
 
-const PAIR = [
+// Then and now, matched camera, time and weather: 18 Oct build c439f5e16 vs
+// 10 Dec main 8d20769b7 (PC THENNOW, Ben picked A, B, E 2026-12-10).
+const THEN_NOW = [
   {
-    src: 'pair-oct18',
-    alt: 'The keelboat seen side-on from the shore, 400 m off, in the game on 18 October.',
-    cap: '18 Oct',
+    key: 'a',
+    label: 'Bow and wake',
+    shots: [
+      { src: 'tn-a-oct18', alt: 'Low view beside the keelboat\'s bow on 18 October: blobby clouds and smooth, glossy water.', cap: '18 Oct' },
+      { src: 'tn-a-dec10', alt: 'The same view on 10 December: soft cumulus, real chop, a bow wave and spray.', cap: '10 Dec' },
+    ],
   },
   {
-    src: 'pair-dec7',
-    alt: 'The same shot, same pose, in the game on 6 December.',
-    cap: '6 Dec',
+    key: 'b',
+    label: 'Sails and sky',
+    shots: [
+      { src: 'tn-b-oct18', alt: 'Looking up past the keelboat\'s sails on 18 October under lumpy, clay-like clouds.', cap: '18 Oct' },
+      { src: 'tn-b-dec10', alt: 'The same view on 10 December: billowing cumulus, sharper sail cloth and rigging.', cap: '10 Dec' },
+    ],
+  },
+  {
+    key: 'e',
+    label: 'Into the sun',
+    shots: [
+      { src: 'tn-e-oct18', alt: 'The keelboat sailing toward a low sun on 18 October, under flat grey cloud shapes.', cap: '18 Oct' },
+      { src: 'tn-e-dec10', alt: 'The same shot on 10 December: warm light, a sun path on the water and backlit clouds.', cap: '10 Dec' },
+    ],
   },
 ];
+const THEN_NOW_ALL = THEN_NOW.flatMap((p) => p.shots.map((s) => ({ ...s, cap: `${p.label} · ${s.cap}` })));
 
 const COAST = [
   {
@@ -1105,18 +1120,24 @@ export function ReadyAboutPage() {
             </ImageCaption>
             <ImageCaption
               tabLabel="ready-about · then and now"
-              caption="Fig. 07b — The same shot from the shore, seven weeks apart. The water now reflects the boat and shore, blocky clouds became soft ones, and a lawn of identical trees became reeds, a beach and a lit boathouse."
+              caption="Fig. 07b — The same three shots, eight weeks apart: same camera, time and weather. The water gained chop, a bow wave and spray, the clouds went from clay to soft cumulus, and low sun now warms the sky and lays a path on the water."
             >
-              <ul className={`${styles.strip} ${styles.strip2}`} aria-label="The same shot on 18 October and 6 December">
-                {PAIR.map((s, i, all) => (
-                  <li key={s.src}>
-                    <ZoomImg name={s.src} alt={s.alt} caption={s.cap} set={all} index={i} />
-                    <span className={styles.chip} aria-hidden="true">
-                      {s.cap}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              {THEN_NOW.map((pair, p) => (
+                <ul
+                  key={pair.key}
+                  className={`${styles.strip} ${styles.strip2}`}
+                  aria-label={`${pair.label}, 18 October and 10 December`}
+                >
+                  {pair.shots.map((s, i) => (
+                    <li key={s.src}>
+                      <ZoomImg name={s.src} alt={s.alt} caption={`${pair.label} · ${s.cap}`} set={THEN_NOW_ALL} index={p * 2 + i} />
+                      <span className={styles.chip} aria-hidden="true">
+                        {s.cap}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
             </ImageCaption>
           </div>
         </section>
