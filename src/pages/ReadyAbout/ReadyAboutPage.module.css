@@ -533,6 +533,14 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* The frigate strip: three across were too small to read on a phone (Ben,
+   2026-12-10), so it stacks one still per row there. */
+@media (max-width: 600px) {
+  .stripStack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .wild {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

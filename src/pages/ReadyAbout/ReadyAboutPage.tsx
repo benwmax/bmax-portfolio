@@ -80,6 +80,8 @@ function rs(name: string, widths: number[] = FRAMED) {
 const SIZES_FULL = '100vw';
 const SIZES_SPLIT = '(max-width: 860px) 100vw, 60vw';
 const SIZES_THIRD = '(max-width: 860px) 33vw, 360px';
+// A strip that stacks on phones (.stripStack): one still per row there.
+const SIZES_THIRD_STACK = '(max-width: 600px) 100vw, (max-width: 860px) 33vw, 360px';
 
 const REPO_URL = 'https://github.com/benwmax/sailing-sim';
 
@@ -143,6 +145,7 @@ function ZoomImg({
   widths,
   set,
   index = 0,
+  sizes = SIZES_THIRD,
 }: {
   name: string;
   alt: string;
@@ -150,6 +153,7 @@ function ZoomImg({
   widths?: number[];
   set?: readonly SetItem[];
   index?: number;
+  sizes?: string;
 }) {
   const open = useContext(ZoomContext);
   const img = rs(name, widths);
@@ -158,7 +162,7 @@ function ZoomImg({
       <img
         src={img.src}
         srcSet={img.srcSet}
-        sizes={SIZES_THIRD}
+        sizes={sizes}
         alt={alt}
         loading="lazy"
         decoding="async"
@@ -978,10 +982,20 @@ export function ReadyAboutPage() {
                 tabLabel="ready-about · the frigate"
                 caption="Fig. 05b — The 1797 frigate, the biggest boat in the game: under sail, from the helm, and bow-on."
               >
-                <ul className={styles.strip} aria-label="The frigate in three stills">
+                <ul
+                  className={`${styles.strip} ${styles.stripStack}`}
+                  aria-label="The frigate in three stills"
+                >
                   {FRIGATE.map((s, i, all) => (
                     <li key={s.src}>
-                      <ZoomImg name={s.src} alt={s.alt} caption={s.cap} set={all} index={i} />
+                      <ZoomImg
+                        name={s.src}
+                        alt={s.alt}
+                        caption={s.cap}
+                        set={all}
+                        index={i}
+                        sizes={SIZES_THIRD_STACK}
+                      />
                       <span className={styles.chip} aria-hidden="true">
                         {s.cap}
                       </span>
