@@ -10,8 +10,8 @@ const meta = {
       description: {
         component:
           "Ready About: Sailing — Ben's side project page (/ready-about, 2026-12-07). A hero reel, " +
-          'a CaseStudyHero brief, eleven short chapters (studio of one, research, physics, the ' +
-          'lake, real weather, wildlife, boats, water and sky, shaping the game, the timeline, ' +
+          'a CaseStudyHero brief, ten short chapters (studio of one, research, physics, the ' +
+          'lake, real weather, water and sky, boats, wildlife, the timeline, ' +
           'outcomes) and the site footer. Copy is embedded in ReadyAboutPage.tsx.',
       },
     },
