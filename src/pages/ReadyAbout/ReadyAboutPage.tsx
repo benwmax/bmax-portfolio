@@ -327,7 +327,18 @@ function LayerPin({
  * Full-width, muted, looping clip that plays while it is on screen and pauses
  * when it leaves. Reduced motion or Save-Data: no autoplay, native controls.
  */
-function WildVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+function WildVideo({
+  src,
+  sources,
+  poster,
+  label,
+}: {
+  src?: string;
+  /** Formats in order of preference (webm first); used instead of src. */
+  sources?: { src: string; type: string }[];
+  poster: string;
+  label: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [still] = useState(() => {
     if (typeof window === 'undefined') return true;
@@ -352,7 +363,7 @@ function WildVideo({ src, poster, label }: { src: string; poster: string; label:
     <video
       ref={ref}
       className={styles.bleedVideo}
-      src={src}
+      src={sources ? undefined : src}
       poster={poster}
       aria-label={label}
       muted
@@ -360,7 +371,9 @@ function WildVideo({ src, poster, label }: { src: string; poster: string; label:
       playsInline
       controls={still}
       preload={still ? 'none' : 'metadata'}
-    />
+    >
+      {sources?.map((s) => <source key={s.src} src={s.src} type={s.type} />)}
+    </video>
   );
 }
 
@@ -566,6 +579,25 @@ export function ReadyAboutPage() {
               ]}
             />
           </div>
+        </section>
+
+        {/* ——— PLAY: 30 s of the game as a player sees it (Bean, 2026-12-10) ——— */}
+        <section className={styles.ch} id="play" aria-label="Gameplay">
+          <figure className={styles.bleedFig}>
+            <WildVideo
+              sources={[
+                { src: `${MEDIA}/playclip-1080.webm`, type: 'video/webm' },
+                { src: `${MEDIA}/playclip-1080.mp4`, type: 'video/mp4' },
+              ]}
+              poster={`${MEDIA}/playclip-poster.jpg`}
+              label="Thirty seconds of play: the keelboat tacks in the chase, helm and wide views, with the game's tips, compass, speed and sail telltales on screen."
+            />
+            {/* Screen readers only, like the pelican clip: no visible caption. */}
+            <figcaption className="sr-only">
+              Fig. 00 — Thirty seconds of play, as a player sees it: tacking from the chase, helm and
+              wide views, with learning tips on. The video plays muted as you reach it.
+            </figcaption>
+          </figure>
         </section>
 
         {/* ——— 01 · STUDIO OF ONE ——— */}
